@@ -146,14 +146,116 @@ test('when nobody posts together an explicit instruction, not a passing mention,
 test('one comment needs corroboration to be taken unprompted; several kinds count', () => {
   const state = danmaku => { const [segment] = detect(danmaku); return segment ? (segment.requiresConfirmation ? 'manual' : 'auto') : null; };
   assert.equal(state([comment('空降3:10')]), 'manual');
-  assert.equal(state([comment('3:10')]), null);
-  assert.equal(state([comment('3:10'), comment('3:10', 75)]), null, 'a repeated bare time is not several witnesses');
-  assert.equal(state(Array.from({ length: 4 }, (_, index) => comment('3:10', 74 + index))), 'manual');
+  assert.equal(state([comment('看看3:10')]), null);
+  assert.equal(state([comment('看看3:10'), comment('看看3:10', 75)]), null, 'a repeated bare time is not several witnesses');
+  assert.equal(state(Array.from({ length: 4 }, (_, index) => comment('看看3:10', 74 + index))), 'manual');
   assert.equal(state([comment('空降3:10'), comment('3:11', 76)]), 'auto');
   assert.equal(state([comment('空降3:10'), comment('感谢3分10侠', 191)]), 'auto');
   assert.equal(state([comment('空降3:10'), comment('恭喜接广', 78)]), 'auto');
   assert.equal(state([comment('空降3:10'), comment('恭喜接广', 180)]), 'manual', 'a reaction two minutes later is not about this jump');
   assert.equal(state([comment('跳过广告3:10')]), 'auto', 'the instruction itself names the ad');
+});
+
+test('a time posted with nothing else is an instruction to offer, never one to follow unprompted', () => {
+  // BilibiliSponsorBlock archive, 926 development videos: a comment nobody echoes
+  // that is only a time, 30 s or more into the video and jumping at most two
+  // minutes, names the end of a community-marked ad 31 times in 37; a time inside
+  // a remark does 11 times in 27, and a time with a jump word 39 times in 71.
+  // (eval/experiments/bsb-archive-20261210/singles.cjs)
+  const state = (danmaku, extra) => { const [segment] = detect(danmaku, extra); return segment ? (segment.requiresConfirmation ? 'manual' : 'auto') : null; };
+  for (const text of ['3:10', '3.10', '03：10', '三分十秒', '《3:10》', '3:10！！']) assert.equal(state([comment(text)]), 'manual', text);
+  for (const text of ['看看3:10的细节', '3:10这里好帅', '3.10打卡']) assert.equal(state([comment(text)]), null, text);
+  assert.equal(read('3:10').pointer.alone, true);
+  assert.equal(read('看看3:10').pointer.alone, false);
+  // Still no instruction word: however often it is repeated, or reacted to, the viewer decides.
+  assert.equal(state([comment('3:10'), comment('3:10', 75)]), 'manual');
+  assert.equal(state([comment('3:10'), comment('恭喜接广', 78), comment('感谢金主', 79), comment('欢迎回来', 191)]), 'manual');
+  // Longer than a usual sponsor read, or from the opening seconds: not offered on this alone.
+  assert.equal(state([comment('5:10')]), null);
+  assert.equal(state([comment('1:10', 20)]), null);
+  // A transcript that covers the jump and says nothing commercial outweighs it.
+  const subtitles = Array.from({ length: 30 }, (_, index) => ({ from: 70 + index * 4, to: 74 + index * 4, content: '接下来我们继续讲这个故事' }));
+  assert.equal(state([comment('3:10')], { subtitles }), null);
+});
+
+test('a number without a separator is a witness for a second somebody named, never a destination by itself', () => {
+  // Viewers disguise destinations to get past the comment filter. Alone, such a
+  // number names a community-marked ad end one time in seven (87 of 632); next
+  // to a comment that names the same second, 202 times in 210.
+  for (const text of ['我是1047号驱逐舰', '412是个好瞄准镜', '前方216国道', 'G215次列车', '0644', '259']) {
+    const result = read(text, 20);
+    assert.equal(result.pointer, undefined, text);
+    assert.equal(result.witnesses.length, 1, text);
+  }
+  assert.deepEqual(read('我是1047号驱逐舰', 538).witnesses, [{ time: 538, destination: 647 }]);
+  // Chants, laughter and round sums are not times at all.
+  for (const text of ['+500', '233', '哈哈2333', '111', '一个开关600', '666', '1999']) assert.equal(read(text, 20).witnesses, undefined, text);
+  const clusters = danmaku => signals.pointerClusters(signals.collectSignals(danmaku), 900);
+  const [ad] = clusters([comment('空降10:47', 540), comment('我是1047号驱逐舰', 538), comment('前方1046', 544), comment('我是1047号驱逐舰', 546),
+    comment('1047', 400)]);
+  assert.deepEqual([ad.end, ad.count, ad.cueCount], [647, 3, 1], 'the same words twice are one witness; one posted minutes apart is none');
+  assert.equal(ad.start, 538, 'a witness posted before the instruction moves the start');
+  // Agreement among bare numbers alone proves nothing: prices, years and models agree too.
+  assert.deepEqual(clusters([comment('公元140年', 59), comment('公元142', 61), comment('140', 63)]), []);
+  assert.deepEqual(detect([comment('我是G403', 23), comment('G403用户路过', 25), comment('狗403用户', 40)]), []);
+});
+
+test('a bare number that viewers thank by name on landing was an instruction after all', () => {
+  // 69 such destinations in the development videos, every one the end of a
+  // community-marked ad. Reduced from BV118ub6mE4v: the ad runs 5:19–6:42.
+  const danmaku = [comment('643是我的学号', 321), comment('恭喜接广', 325), comment('感谢643工程', 402), comment('感谢643学号同学的同学提醒', 404)];
+  const [cluster] = signals.pointerClusters(signals.collectSignals(danmaku), 2235);
+  assert.deepEqual([cluster.start, cluster.end, cluster.cueCount, cluster.arrivals], [321, 403, 1, 2]);
+  const [segment] = detect(danmaku, { duration: 2235 });
+  assert.deepEqual([segment.start, segment.end, segment.requiresConfirmation], [321, 403, false]);
+  // Thanks and praise typed on landing name where the jump ended.
+  for (const [text, time, destination] of [['感谢353号机长', 234, 233], ['353是个好工程', 236, 233], ['谢谢302寝室', 182, 182], ['wz110是台好车', 69, 70]]) {
+    assert.equal(read(text, time).arrival.destination, destination, text);
+  }
+  // Typed anywhere else, thanks say nothing about a number.
+  assert.equal(read('感谢353号机长', 100).arrival, undefined);
+  assert.equal(read('感谢353号机长', 100).witnesses, undefined);
+  // Praise is also how viewers talk about a model: it confirms, it does not instruct.
+  assert.deepEqual(detect([comment('A320没法放油', 64), comment('A320是架好飞机', 205)]), []);
+});
+
+test('a number the video keeps mentioning is its topic, not a time', () => {
+  // Reduced from BV1xddSBWEuh (an airliner video; reviewed ad 1:20–1:50): "320"
+  // read as 3:20 from a minute in, with a dozen "witnesses", skipped 96 s of the video.
+  const topic = [comment('空降3:20', 100), comment('A320没法放油', 64), comment('320压根没有空中放油装置', 65), comment('谁家A320能放油', 74)];
+  const count = danmaku => signals.pointerClusters(signals.collectSignals(danmaku), 600)[0].count;
+  assert.equal(count(topic), 4);
+  assert.equal(count([...topic, comment('还是A320好看', 400)]), 1, 'mentioned again long after 3:20: none of the mentions is a time');
+  assert.equal(count([...topic, comment('感谢320', 203)]), 4, 'thanks on landing are where a destination is expected');
+  // Years are the commonest case: "2025年" reads as 20:25 in any video that long.
+  const years = [comment('2025年了还在看', 12), comment('空降20:25', 1100), comment('直到2025年我才开始玩', 1095)];
+  assert.equal(signals.pointerClusters(signals.collectSignals(years), 1500)[0].count, 1);
+});
+
+test('key presses are also counted without naming the arrow', () => {
+  for (const [text, time, destination] of [['按18下', 100, 190], ['电脑17下', 318, 403], ['有键盘的按18下', 215, 305], ['PC端按7下', 20, 55],
+    ['快进点7下', 20, 55], ['电脑按16下', 20, 100]]) {
+    const { pointer } = read(text, time);
+    assert.equal(pointer.kind, 'presses', text);
+    assert.ok(Math.abs(pointer.destination - destination) < 1e-6, text);
+  }
+  // A few presses, a report of what somebody did, a count with nothing to press, a longer remark.
+  for (const text of ['按3下', '敲了2下桌子', '我按了19下', '20下', '27下真牛', '攻击10下就死',
+    '答案是带货影响剧情，ZZZ要按出4下超必杀，完成剧中表现和玩具玩法的对应']) {
+    assert.equal(read(text, 20).pointer, undefined, text);
+  }
+  assert.ok(read('感谢按8下君', 120).arrival);
+});
+
+test('more ways of saying "go there", "thank you" and "that is an ad"', () => {
+  for (const text of ['跳跃时间吧！绯红之王！01:36', '绯红之王! 02:50', '我是1分30秒仙人', '我是2分35秒man', '我是第2分35秒的人']) {
+    assert.ok(read(text, 20).pointer?.cue, text);
+  }
+  // "我是" introduces the poster only directly before the time.
+  assert.equal(read('我是觉得3:20那里不对', 20).pointer.cue, null);
+  for (const text of ['谢谢你，绯红之王', '感谢指挥部']) assert.ok(read(text).arrival, text);
+  for (const text of ['谢甲催', '让他恰', '让她恰！', '让UP恰']) assert.equal(read(text).adReaction, true, text);
+  for (const text of ['让我恰一口', '丝滑', '触发连招']) assert.equal(read(text).adReaction, false, text);
 });
 
 test('a list of jump targets is a table of contents: single comments are left to the viewer', () => {
@@ -178,7 +280,7 @@ test('line features are character pairs and Latin words; digits never leak in', 
   assert.deepEqual([...signals.lineFeatures(null)], []);
 });
 
-test('the pitch table only shapes extent: scores add its weights, clipped, plus phrase bonuses', () => {
+test('block scores add the table\'s weights, clipped, plus phrase bonuses', () => {
   const model = { bias: -1, unit: 0.1, pairs: { 20: '按摩热敷', '-30': '战役' }, words: { sponsor: 15 } };
   const [pitch, story, cta, loud] = signals.scoreLines([
     { from: 0, to: 2, content: '这款按摩仪可以热敷' }, { from: 2, to: 4, content: '说回那场战役' },

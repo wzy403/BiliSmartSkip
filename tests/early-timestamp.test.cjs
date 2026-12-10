@@ -22,10 +22,32 @@ test('real early advertisement: explicit ad + skip instruction survives the open
 
 test('opening guard still applies to general jumps, bare times and negated ads', async () => {
   for (const text of ['空降1:32', '1:32', '不是广告，跳伞1:32', '不要跳过广告1:32', '非恰饭，空降1:32', '非赞助，空降1:32', '广告里讲的游戏，空降01:32看操作']) {
-    const h = createHarness({ danmaku: [timestamp(text, 34.751)] });
+    const h = createHarness({ danmaku: [timestamp(text, 24.751)] });
     assert.equal(await h.detectAndAttach(), null, text);
-    h.tick(40);
+    h.tick(30);
     assert.deepEqual(h.video.seeks, [], text);
+  }
+});
+
+test('from thirty seconds on a jump with no sign of an ad is offered, never taken', async () => {
+  // Jumps that start 30–60 s in end on an ad as often as later ones: 21 of 23 on
+  // the reviewed benchmark and 33 of 37 on the BilibiliSponsorBlock archive
+  // sample, against 14 of 62 for the first thirty seconds. In uploads of series
+  // the same jumps skip the opening song, so the viewer decides.
+  for (const danmaku of [[timestamp('空降1:32', 34.751)], [timestamp('1:32', 34.751)],
+    [timestamp('空降1:32', 34.751), timestamp('跳伞01:32', 36), timestamp('感谢1分32秒侠', 93)]]) {
+    const h = createHarness({ danmaku });
+    const segment = await h.detectAndAttach();
+    assert.deepEqual([segment.start, segment.end, segment.requiresConfirmation], [34.751, 92, true], danmaku[0].textContent);
+    h.tick(40);
+    assert.deepEqual(h.video.seeks, []);
+  }
+  // The same comments a minute in are trusted as before.
+  const later = await createHarness({ danmaku: [timestamp('空降2:32', 64.751), timestamp('跳伞02:32', 66)] }).detectAndAttach();
+  assert.equal(later.requiresConfirmation, false);
+  // A denial is still no instruction, wherever it is posted.
+  for (const text of ['不是广告，跳伞1:32', '不要跳过广告1:32']) {
+    assert.equal(await createHarness({ danmaku: [timestamp(text, 34.751)] }).detectAndAttach(), null, text);
   }
 });
 
