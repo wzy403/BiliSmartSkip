@@ -12,13 +12,15 @@
   const LIMITS = Object.freeze({
     // Viewer comments naming a jump destination
     minSeconds: 10, maxSeconds: 300,   // plausible length of one jump over a sponsor read
+    usualSeconds: 120,                 // ...and nineteen in twenty community-marked reads are shorter than this
     destinationTolerance: 3,           // comments this close name the same destination
     pressTolerance: 20,                // ...and a count of key presses is this imprecise
     pairGapSeconds: 12,                // two comments further apart: the first was posted in anticipation
+    landingSeconds: 40,                // thanks that name a second are typed within this long after it
     reactionLeadSeconds: 6,            // "恭喜接广" this soon before the first timestamp marks the start
     reactionSeconds: 60,               // reactions count as support only near the start of the jump
-    introSeconds: 60,                  // a jump this early needs evidence that it skips an ad, not an intro
-    openingSeconds: 30, openingMaxSeconds: 120, // ...and one this early is never taken unprompted
+    introSeconds: 60,                  // a jump this early is only offered, unless something says it skips an ad, not an intro
+    openingSeconds: 30, openingMaxSeconds: 120, // ...and one this early needs that to be offered at all, and is never taken unprompted
     breaksPerVideo: 3,                 // more jump targets than this read as a table of contents
     // Commercial passages in the transcript
     anchorGapSeconds: 30,              // commercial phrases this close belong to one read
@@ -71,10 +73,34 @@
     }
     return null;
   }
+  // "353", "0353": to get past the comment filter viewers write a destination
+  // with no separator and dress it up ("我是1047号驱逐舰", "412是个好瞄准镜",
+  // "前方216国道"). On its own such a number is a price, a score or a model
+  // far more often than a time, so it never names a destination by itself: it
+  // is one more witness for a second somebody else named, or an instruction
+  // once viewers thank it by name on landing ("感谢1047号驱逐舰", "412是个好
+  // 瞄准镜" again). Chants, laughter and round sums are never times.
+  const BARE = /(?<![\d.:：∶;；])(\d{1,2})([0-5]\d)(?![\d.:：∶;；])/g;
+  const NOT_A_TIME = /^(?:(\d)\1+|2333?|\d{1,2}00)$/;
+  const PRAISE = /\d{3,4}.{0,6}?是(?:一)?(?:个|款|架|台|辆|艘|把|位|只|条|道|名)?好/;
+  function bareNumbers(text) {
+    const seconds = [];
+    for (const match of text.matchAll(BARE)) if (!NOT_A_TIME.test(match[0])) seconds.push(match[1] * 60 + +match[2]);
+    return seconds;
+  }
   // One press of the right arrow key seeks five seconds in the web player.
   // "左右各10次" and "方向键左5下" are not that.
   const ARROW_PRESSES = /(?<!左)(?:向右|右方向键?|右键|右边|右|→|方向键右|按右)[^\d左]{0,3}?(\d{1,2})\s*(?:下|次)/;
-  const JUMP = /空降|跳伞|跳过|跳转|跳到|跳至|快进到?|指路|传送|直达|折跃|跃迁|降落|工程|认证|省流|正片|进度条|拖到|拉到|广告结束|广告完|恰饭结束|我是.{0,8}(?:君|郎|侠|喵)|不用谢|不谢|无需谢/;
+  // Viewers also leave the arrow out: "按18下", "电脑17下". A few presses,
+  // presses inside a longer remark and a report of what somebody did ("我按了
+  // 19下") are something else.
+  const KEY_PRESSES = /^.{0,6}(?:按|摁|快进|键盘|电脑端?|pc端?)[^\d左了]{0,4}?(\d{1,2})\s*下.{0,3}$/i;
+  const MIN_PRESSES = 4;
+  // "跳跃时间吧！绯红之王" borrows a character who skips time.
+  const JUMP = /空降|跳伞|跳过|跳转|跳到|跳至|跳跃时间|快进到?|指路|传送|直达|折跃|跃迁|降落|工程|认证|省流|正片|进度条|拖到|拉到|广告结束|广告完|恰饭结束|绯红之王|我是.{0,8}(?:君|郎|侠|喵)|不用谢|不谢|无需谢/;
+  // "我是1分30秒仙人": whoever posts the destination introduces themselves,
+  // under any title, directly before the time.
+  const SELF = /我是第?$/;
   // "不要跳过 2:00", "这不是广告" tell viewers to stay. A bare 不 does not:
   // "7.20工程真不错" is an ordinary instruction, and so is one that ends in a
   // courtesy ("3分35不用谢"). 别 inside 特别/识别 is not a prohibition.
@@ -83,18 +109,19 @@
   const STAY = new RegExp(`(?:${DONT}).{0,3}(?:跳|空降|传送|指路|快进|拖|拉)|(?:不是|并非|没有?).{0,4}(?:广告|恰饭|推广|赞助|商单)`);
   const THANKS = /感谢|谢谢|多谢|谢了|蟹蟹|thank/i;
   // Thanks addressed to whoever pointed the way, as opposed to thanks in general.
-  const GUIDE = /空降|跳伞|指路|带路|课代表|省流|工程|[君郎侠]$/;
+  const GUIDE = /空降|跳伞|指路|带路|课代表|省流|工程|指挥部|绯红之王|[君郎侠]$/;
   const RETURNED = /欢迎回来|安全着陆|成功着陆|空降成功|跳伞成功|降落成功|已跳过|广告结束|广告完了|恰饭结束|正片开始/;
   // A unit glued to the digits makes it a date, price or score, not a playback time.
   const NOT_PLAYBACK = /\d\s*(?:年|月|日|号|点|时|元|块|亿|万|千|度|岁|米|公里|斤|克|寸|倍|折|%|％|w|k|g|cm|mm)|(?:年|月|日|号)\s*\d|[¥￥$]|比分|赔率|[-+]\s*\d/i;
-  const AD_WORD = /广告|广子|恰饭|接广|商单|金主|甲方|赞助|硬广|软广|带货|植入|(?:接|恰|是|这|的)推广|推广(?:位|来了|时间)/;
+  const AD_WORD = /广告|广子|恰饭|接广|商单|金主|甲方|谢甲|赞助|硬广|软广|带货|植入|让(?:他|她|[Uu][Pp]主?)恰|(?:接|恰|是|这|的)推广|推广(?:位|来了|时间)/;
   const AD_DENIED = /(?:没|无|不是|不算|没有|居然没|竟然没|哪有|没接|非|拒绝|不含)(?:任何)?(?:广告|广子|恰饭|推广|赞助|商单)|以为.{0,8}(?:广告|广子|恰饭)|(?:广告|广子)(?:呢|吗|在哪|里|中|上)|是不是|可能/;
 
   function readComment(comment) {
     const time = comment?.time, text = tidy(comment?.textContent);
     if (!Number.isFinite(time) || time < 0 || !text || text.length > 40) return null;
     const read = { time, text, adReaction: AD_WORD.test(text) && !AD_DENIED.test(text) };
-    const thanks = THANKS.test(text), presses = text.match(ARROW_PRESSES);
+    const thanks = THANKS.test(text), keys = text.match(KEY_PRESSES);
+    const presses = text.match(ARROW_PRESSES) || (keys?.[1] >= MIN_PRESSES ? keys : null);
     if (presses) {
       const wait = text.match(/等\s*(\d{1,2})\s*秒/);
       if (thanks) read.arrival = { time };
@@ -104,6 +131,17 @@
     const clock = parseClock(text);
     if (!clock) {
       if ((thanks && GUIDE.test(text)) || RETURNED.test(text)) read.arrival = { time };
+      const numbers = bareNumbers(text);
+      if (!numbers.length) return read;
+      read.numbers = numbers;
+      // "感谢353号机长", "353是个好工程": typed on landing, it names where the
+      // jump ended. Thanks typed anywhere else say nothing about a number, and
+      // praise is also how viewers talk about a model ("A320是架好飞机").
+      const landed = numbers.find(seconds => time >= seconds - 5 && time <= seconds + LIMITS.landingSeconds);
+      if (landed !== undefined && (thanks || PRAISE.test(text))) read.arrival = { time, destination: landed, bare: true, thanks };
+      if (!thanks && !read.arrival && !STAY.test(text.replace(COURTESY, ' '))) {
+        read.witnesses = numbers.map(destination => ({ time, destination }));
+      }
       return read;
     }
     // "感谢 3分10秒侠" is posted on arrival: it confirms a destination, it is
@@ -111,7 +149,7 @@
     if (thanks && time >= clock.seconds - 5) { read.arrival = { time, destination: clock.seconds }; return read; }
     // Telling viewers to stay is no witness for the jump.
     if (STAY.test(text.replace(COURTESY, ' '))) return read;
-    const cue = text.match(JUMP);
+    const cue = text.match(JUMP) || text.slice(0, text.indexOf(clock.reference)).match(SELF);
     // Thanking "9.10" from further back names a guide, not a place to go.
     if (thanks && !cue) return read;
     // A decimal is a clock only when it stands alone or carries a jump cue,
@@ -119,21 +157,32 @@
     const decimal = clock.kind === 'decimal';
     if ((decimal || !cue) && NOT_PLAYBACK.test(text)) return read;
     if (decimal && !cue && !/^\D{0,2}\d{1,2}\s*[.．,，·]\s*\d{2}\D{0,2}$/.test(text)) return read;
-    read.pointer = { time, destination: clock.seconds, kind: clock.kind, cue: cue ? cue[0] : null };
+    read.pointer = { time, destination: clock.seconds, kind: clock.kind, cue: cue ? cue[0] : null,
+      // "5:30" and nothing else: not a remark about the video, only where to go.
+      alone: !text.replace(clock.reference, '').replace(/[^\p{L}\p{N}]/gu, '') };
     return read;
   }
 
   function collectSignals(danmaku) {
-    const pointers = [], arrivals = [], adReactions = [];
+    const pointers = [], arrivals = [], adReactions = [], witnesses = [], mentions = [];
     for (const comment of Array.isArray(danmaku) ? danmaku : []) {
       const read = readComment(comment);
       if (!read) continue;
+      for (const seconds of read.numbers || []) mentions.push({ time: read.time, seconds });
       if (read.pointer) pointers.push({ ...read.pointer, text: read.text });
+      for (const witness of read.witnesses || []) witnesses.push({ ...witness, kind: 'bare', cue: null, text: read.text });
       if (read.arrival) arrivals.push(read.arrival);
       if (read.adReaction) adReactions.push({ time: read.time, text: read.text });
     }
+    // A number that also turns up where it could neither send anyone ahead nor
+    // thank a guide is what the video is about ("A320", "G502", "2025年"), and
+    // none of its mentions is a time.
+    const topical = new Set(mentions.filter(({ time, seconds }) => time < seconds - LIMITS.maxSeconds
+      || time > seconds + LIMITS.landingSeconds).map(mention => mention.seconds));
+    const meant = item => !topical.has(item.destination);
     const byTime = (a, b) => a.time - b.time;
-    return { pointers: pointers.sort(byTime), arrivals: arrivals.sort(byTime), adReactions: adReactions.sort(byTime) };
+    return { pointers: pointers.sort(byTime), arrivals: arrivals.filter(arrival => !arrival.bare || meant(arrival)).sort(byTime),
+      adReactions: adReactions.sort(byTime), witnesses: witnesses.filter(meant).sort(byTime) };
   }
 
   // A count of key presses lands within a few presses of the destination; every
@@ -162,8 +211,15 @@
     return { start, burst: true };
   }
   function pointerClusters(signals, duration) {
-    const valid = signals.pointers.filter(p => p.destination - p.time >= LIMITS.minSeconds
-      && p.destination - p.time <= LIMITS.maxSeconds && p.destination <= duration + 2)
+    const plausible = p => p.destination - p.time >= LIMITS.minSeconds
+      && p.destination - p.time <= LIMITS.maxSeconds && p.destination <= duration + 2;
+    // A bare number that viewers go on to thank by name was an instruction
+    // after all ("643是我的学号", then "感谢643学号同学").
+    const thanked = witness => signals.arrivals.some(arrival => arrival.destination !== undefined && arrival.thanks !== false
+      && Math.abs(arrival.destination - witness.destination) <= LIMITS.destinationTolerance
+      && arrival.time >= witness.destination - 5 && arrival.time <= witness.destination + LIMITS.landingSeconds);
+    const witnesses = (signals.witnesses || []).filter(plausible);
+    const valid = [...signals.pointers.filter(plausible), ...witnesses.filter(thanked).map(witness => ({ ...witness, cue: '感谢' }))]
       .sort((a, b) => a.destination - b.destination);
     const group = (pointers, tolerance) => {
       const groups = [];
@@ -184,6 +240,16 @@
         .sort((a, b) => Math.abs(a[0].destination - pointer.destination) - Math.abs(b[0].destination - pointer.destination))[0];
       if (near) near.push(pointer); else loose.push(pointer);
     }
+    // A bare number that lands on a second viewers named around the same time
+    // is one more of them; the same words twice are one witness.
+    for (const members of groups) {
+      const named = members.filter(exact);
+      for (const witness of witnesses) {
+        if (named.some(member => Math.abs(member.destination - witness.destination) <= LIMITS.destinationTolerance)
+          && named.some(member => Math.abs(member.time - witness.time) <= LIMITS.reactionSeconds)
+          && !members.some(member => member.text === witness.text)) members.push(witness);
+      }
+    }
     groups.push(...group(loose, LIMITS.pressTolerance / 2));
     return groups.map(members => {
       const named = members.filter(exact), votes = new Map();
@@ -196,10 +262,11 @@
       if (!usable.length) return null;
       const { start, burst } = startFromComments(usable);
       const arrivals = signals.arrivals.filter(arrival => arrival.destination !== undefined
-        ? Math.abs(arrival.destination - end) <= 4 && arrival.time >= end - 5 && arrival.time <= end + 40
+        ? Math.abs(arrival.destination - end) <= 4 && arrival.time >= end - 5 && arrival.time <= end + LIMITS.landingSeconds
         : arrival.time >= end - 2 && arrival.time <= end + 10).length;
       return { start, end, burst, count: members.length, arrivals,
         cues: [...new Set(members.filter(p => p.cue).map(p => p.cue))], cueCount: members.filter(p => p.cue).length,
+        aloneCount: members.filter(p => p.alone).length,
         references: members.slice(0, 6).map(p => ({ time: p.time, text: p.text.slice(0, 60) })) };
     }).filter(Boolean);
   }
@@ -387,22 +454,26 @@
       // repeated bare timestamp is not several witnesses.
       const support = (cluster.cueCount ? 2 : 0) + Math.min(3, cluster.count - 1) + Math.min(2, cluster.arrivals)
         + Math.min(2, adReactions) + Math.min(3, decisive) + (strong >= 2 ? 1 : 0);
-      // The first minute draws "skip the intro" comments: require a sign of an ad,
-      // and treat a long jump from the opening seconds as navigation.
-      if (cluster.start < LIMITS.introSeconds && adReactions + decisive === 0) continue;
-      const opening = cluster.start < LIMITS.openingSeconds;
-      if (opening && end - start > LIMITS.openingMaxSeconds) continue;
+      // The first minute draws "skip the intro" comments. From the opening
+      // seconds require a sign of an ad, and treat a long jump as navigation;
+      // after them a jump without such a sign is offered, never taken.
+      const opening = cluster.start < LIMITS.openingSeconds, unsigned = adReactions + decisive === 0;
+      if (opening && (unsigned || end - start > LIMITS.openingMaxSeconds)) continue;
+      const intro = cluster.start < LIMITS.introSeconds && unsigned;
       // A transcript that covers the jump and says nothing commercial raises
       // the bar, unless viewers (the instruction itself included: "跳过广告
       // 5:30") call it an ad.
       const transcriptSilent = body.length >= 2 && decisive + strong === 0 && adReactions === 0;
       const supported = support >= (transcriptSilent ? 4 : 3) || (cluster.count >= 3 && !opening);
       // Without a transcript one explicit instruction is all a viewer can
-      // offer: keep it visible, but never seek on it unprompted.
-      const unverifiable = cluster.cueCount > 0 && body.length === 0 && !opening;
+      // offer: keep it visible, but never seek on it unprompted. A time posted
+      // with nothing else is an instruction too, when the jump is no longer
+      // than a usual sponsor read.
+      const instructed = cluster.cueCount > 0 || (cluster.aloneCount > 0 && end - start <= LIMITS.usualSeconds);
+      const unverifiable = instructed && body.length === 0 && !opening;
       if (!supported && !unverifiable) continue;
       const corroborated = cluster.arrivals > 0 || adReactions > 0 || decisive > 0 || cluster.count >= 2;
-      const auto = cluster.cueCount > 0 && corroborated && support >= 3 && !transcriptSilent && !opening;
+      const auto = cluster.cueCount > 0 && corroborated && support >= 3 && !transcriptSilent && !opening && !intro;
       proposals.push({ start, end, source: 'danmaku-time', requiresConfirmation: !auto,
         confidence: auto ? 'high' : 'low',
         reason: cluster.cueCount ? 'explicit-danmaku-skip' : 'corroborated-time-reference',
