@@ -1,7 +1,14 @@
 // == BiliSmartSkip: API & Data Fetching ==
 
 function getBvidFromPage() {
-  return window.location.pathname.match(/^\/video\/(BV[\da-zA-Z]+)(?:\/|$)/)?.[1] || null;
+  const path = window.location.pathname;
+  const fromPath = path.match(/^\/video\/(BV[\da-zA-Z]+)(?:\/|$)/)?.[1];
+  if (fromPath) return fromPath;
+  // Playlist pages (watch later, favourites, an uploader's videos) keep one path
+  // for the whole list and name the playing video in the query.
+  if (!path.startsWith('/list/')) return null;
+  const bvid = new URLSearchParams(window.location.search).get('bvid') || '';
+  return /^BV[\da-zA-Z]+$/.test(bvid) ? bvid : null;
 }
 
 function getVideoPage() {
