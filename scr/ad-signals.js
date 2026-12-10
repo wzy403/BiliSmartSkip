@@ -30,6 +30,8 @@
     // Sponsor passages read out of the transcript by the table
     silenceSeconds: 20,                // a pause this long ends a passage
     typicalSpeechSeconds: 180,         // speech needed before a video's typical line says anything about its subject
+    lateStartSeconds: 12,              // a passage beginning later than this after the viewers' first comment missed the lead-in
+    namedDestination: 2,               // a destination this many viewers named stands against the transcript
     trustedPassage: Object.freeze({ decisive: 2, reactions: 1 }) // commercial phrases and viewer reactions a passage needs to be skipped unprompted
   });
   const overlaps = (a, b) => Math.max(a.start, b.start) < Math.min(a.end, b.end);
@@ -345,7 +347,7 @@
         clip: Number(rule.clip) || 6, switchCost: rule.switchCost, minScore: Number(rule.minScore) || 0,
         plainScore: Number(rule.plainScore) || 0, tailFloor: Number.isFinite(rule.tailFloor) ? rule.tailFloor : -Infinity,
         ownLevel: Number.isFinite(rule.ownLevel) ? rule.ownLevel : Infinity,
-        trustScore: Number(rule.trustScore) || Infinity } : null };
+        within: Number(rule.within) || 0, trustScore: Number(rule.trustScore) || Infinity } : null };
     decoded.set(model, table);
     return table;
   }
@@ -388,9 +390,9 @@
   // read, chosen so that the evidence adds up best. A line adds its table
   // score, clipped so that one odd line neither opens nor closes a passage;
   // opening and closing a passage costs `switchCost`; a long silence closes
-  // whatever is open. Returns line index ranges with the evidence they
-  // gathered.
-  function passages(lines, rule) {
+  // whatever is open. `support` adds evidence from outside the transcript,
+  // line by line. Returns line index ranges with the evidence they gathered.
+  function passages(lines, rule, support = null) {
     const n = lines.length;
     if (!rule || !n) return [];
     // A video about a product reads like a pitch from end to end. A sponsor
@@ -401,7 +403,7 @@
     const spoken = lines.reduce((total, line) => total + line.to - line.from, 0);
     const typical = spoken >= LIMITS.typicalSpeechSeconds ? lines.map(line => line.logit).sort((a, b) => a - b)[n >> 1] : -Infinity;
     const level = rule.shift + Math.max(0, typical - rule.ownLevel);
-    const evidence = lines.map(line => Math.max(-rule.clip, Math.min(rule.clip, line.logit)) - level);
+    const evidence = lines.map((line, index) => Math.max(-rule.clip, Math.min(rule.clip, line.logit)) - level + (support ? support[index] : 0));
     const half = rule.switchCost / 2;
     const out = new Float64Array(n), inside = new Float64Array(n), outFromInside = new Uint8Array(n), stayed = new Uint8Array(n);
     inside[0] = evidence[0] - half;
@@ -498,12 +500,36 @@
     const proposals = [];
     const clusters = pointerClusters(signals, duration);
     for (const cluster of clusters) {
-      const from = proposedStart(cluster, lines, signals), start = from.time, end = cluster.end;
+      const from = proposedStart(cluster, lines, signals);
+      let start = from.time, end = cluster.end, bounds = { start: from.kind, end: 'danmaku-destination' };
       if (end - start < LIMITS.minSeconds) continue;
       // The table reads a sponsor passage over most of this jump (or the jump
-      // covers most of one): the transcript agrees with the viewers.
+      // covers most of one): the transcript agrees with the viewers, and says
+      // more exactly where the read lies. A comment is typed a little early or
+      // late, and a destination is sometimes a round figure.
       const agreed = !!rule && read.some(passage => Math.min(passage.end, end) - Math.max(passage.start, start)
         >= 0.5 * Math.min(passage.end - passage.start, end - start));
+      const reading = agreed && rule.within > 0 ? readWithin(signals, lines, duration, rule, start, end) : null;
+      if (reading) {
+        // A comment is typed once the ad is under way, and the table hears
+        // the pitch only once the lead-in is over. A passage beginning a
+        // little after the comment puts the start on the line midway between
+        // the two; one beginning well after it missed the lead-in, and the
+        // comment keeps the start. A destination several viewers named
+        // stands, unless they are heard arriving elsewhere.
+        if (reading.landed || cluster.count + cluster.arrivals < LIMITS.namedDestination) {
+          end = reading.end; bounds.end = reading.landed ? 'danmaku-arrival' : 'last-passage-line';
+        }
+        let begin = start, kind = bounds.start;
+        if (reading.start <= start) { begin = reading.start; kind = 'first-passage-line'; }
+        else if (reading.start <= start + LIMITS.lateStartSeconds) {
+          const middle = (start + reading.start) / 2;
+          const between = lines.map(line => line.from).filter(time => time > start && time <= reading.start + 0.01
+            && Math.abs(time - middle) < Math.abs(start - middle) - 0.01).sort((a, b) => Math.abs(a - middle) - Math.abs(b - middle))[0];
+          if (between !== undefined) { begin = between; kind = 'between-comment-and-passage'; }
+        }
+        if (end - begin >= LIMITS.minSeconds) { start = begin; bounds.start = kind; }
+      }
       const body = lines.filter(line => line.from < end && line.to > start);
       const decisive = body.reduce((total, line) => total + line.decisive, 0);
       const strong = body.reduce((total, line) => total + line.strong, 0);
@@ -542,8 +568,8 @@
         support, referenceCount: cluster.count, explicitCount: cluster.cueCount,
         arrivalCount: cluster.arrivals, adReactionCount: adReactions,
         earlyAdEvidence: cluster.start < LIMITS.introSeconds,
-        boundaryEvidence: { start: { kind: from.kind, time: start, commentTime: cluster.start },
-          end: { kind: 'danmaku-destination', time: end }, timeReferences: cluster.references } });
+        boundaryEvidence: { start: { kind: bounds.start, time: start, commentTime: cluster.start },
+          end: { kind: bounds.end, time: end, destination: cluster.end }, timeReferences: cluster.references } });
     }
     // One video rarely carries more than three sponsor breaks. A longer list of
     // jump targets is a table of contents: leave single comments to the viewer.
@@ -598,6 +624,18 @@
     const start = lines[passage.first].from, last = lines[passage.last].to;
     const landed = landingEnd(signals, lines, Math.max(start + LIMITS.minSeconds, last - LIMITS.pressTolerance), last);
     return { start, end: Math.min(landed ?? last, duration), landed: landed !== null };
+  }
+  // The transcript read once more with a jump the viewers named counted as
+  // evidence: lines inside it gain, lines just outside it lose. Returns where
+  // the passage then lies, or null when none takes shape there.
+  function readWithin(signals, lines, duration, rule, start, end) {
+    const support = lines.map(line => (line.to > start && line.from < end ? rule.within
+      : line.to > start - LIMITS.anchorGapSeconds && line.from < end + LIMITS.anchorGapSeconds ? -rule.within : 0));
+    const shared = passage => Math.min(lines[passage.last].to, end) - Math.max(lines[passage.first].from, start);
+    const best = passages(lines, rule, support).filter(passage => shared(passage) > 0).sort((a, b) => shared(b) - shared(a))[0];
+    if (!best) return null;
+    const extent = passageExtent(signals, lines, duration, best);
+    return extent.end - extent.start >= LIMITS.minSeconds && extent.end - extent.start <= LIMITS.maxSeconds ? extent : null;
   }
 
   // Passages the table reads out of the transcript. Like a block of commercial
