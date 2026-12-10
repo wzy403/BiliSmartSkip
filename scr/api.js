@@ -1,7 +1,8 @@
 // == BiliSmartSkip: API & Data Fetching ==
 
 function getBvidFromPage() {
-  const path = window.location.pathname;
+  // Bilibili may put a language code in front of the path: /zh-Hans/video/BV….
+  const path = window.location.pathname.replace(/^\/[a-z]{2,3}(?:-[A-Za-z]+)?(?=\/)/, '');
   const fromPath = path.match(/^\/video\/(BV[\da-zA-Z]+)(?:\/|$)/)?.[1];
   if (fromPath) return fromPath;
   // Playlist pages (watch later, favourites, an uploader's videos) keep one path
