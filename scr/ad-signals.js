@@ -26,7 +26,11 @@
     anchorGapSeconds: 30,              // commercial phrases this close belong to one read
     growBackSeconds: 240, growForwardSeconds: 45,
     wrapSeconds: 1.5,                  // rows this close may be one wrapped sentence
-    minBlockSeconds: 8, signOffSeconds: 45, creditBodyScore: 2
+    minBlockSeconds: 8, signOffSeconds: 45, creditBodyScore: 2,
+    // Sponsor passages read out of the transcript by the table
+    silenceSeconds: 20,                // a pause this long ends a passage
+    typicalSpeechSeconds: 180,         // speech needed before a video's typical line says anything about its subject
+    trustedPassage: Object.freeze({ decisive: 2, reactions: 1 }) // commercial phrases and viewer reactions a passage needs to be skipped unprompted
   });
   const overlaps = (a, b) => Math.max(a.start, b.start) < Math.min(a.end, b.end);
 
@@ -333,23 +337,31 @@
       for (let i = 0; i + 2 <= pairs.length; i += 2) weights.set(pairs.slice(i, i + 2), weight * unit);
     }
     for (const [word, weight] of Object.entries(model.words || {})) weights.set(word, weight * unit);
-    const table = { bias: Number(model.bias) || 0, weights };
+    const rule = model.passage && typeof model.passage === 'object' ? model.passage : null;
+    const table = { bias: Number(model.bias) || 0, weights,
+      // How line scores become passages is fitted together with the table,
+      // and is measured in the table's own units.
+      passage: rule && Number.isFinite(rule.switchCost) && rule.switchCost > 0 ? { shift: Number(rule.shift) || 0,
+        clip: Number(rule.clip) || 6, switchCost: rule.switchCost, minScore: Number(rule.minScore) || 0,
+        plainScore: Number(rule.plainScore) || 0, tailFloor: Number.isFinite(rule.tailFloor) ? rule.tailFloor : -Infinity,
+        ownLevel: Number.isFinite(rule.ownLevel) ? rule.ownLevel : Infinity,
+        trustScore: Number(rule.trustScore) || Infinity } : null };
     decoded.set(model, table);
     return table;
   }
-  // Positive when a line reads like part of a sponsor pitch. The table's
-  // contribution is clipped so that one unusual line can neither open nor
-  // close a passage on its own; a commercial phrase always counts. Without a
-  // table every other line is neutral-to-negative and passages stay at their
-  // commercial phrases.
-  function pitchScore(text, evidence, table) {
-    let logit = -2;
-    if (table) {
-      logit = table.bias;
-      for (const feature of lineFeatures(text)) logit += table.weights.get(feature) || 0;
-    }
-    return Math.max(-4, Math.min(4, logit)) + 0.3 + (evidence.decisive ? 3 : 0) + (evidence.strong ? 1.5 : 0);
+  // What the table makes of one line: positive when it reads like part of a
+  // sponsor pitch.
+  function lineLogit(text, table) {
+    if (!table) return -2;
+    let logit = table.bias;
+    for (const feature of lineFeatures(text)) logit += table.weights.get(feature) || 0;
+    return logit;
   }
+  // The score that grows a block of commercial phrases outwards. The table's
+  // part is clipped so that one unusual line can neither extend nor cut a
+  // block on its own; a commercial phrase always counts. Without a table
+  // every other line is neutral-to-negative and blocks stay at their phrases.
+  const pitchScore = (logit, evidence) => Math.max(-4, Math.min(4, logit)) + 0.3 + (evidence.decisive ? 3 : 0) + (evidence.strong ? 1.5 : 0);
   function scoreLines(subtitles, duration, model) {
     const table = decodeModel(model);
     return (Array.isArray(subtitles) ? subtitles : []).filter(line => line && Number.isFinite(line.from)
@@ -368,8 +380,53 @@
             evidence.matched.push(...joined.matched.filter(text => !evidence.matched.includes(text) && !alone.matched.includes(text)));
           }
         }
-        return { ...line, index, ...evidence, score: pitchScore(line.content, evidence, table) };
+        const logit = lineLogit(line.content, table);
+        return { ...line, index, ...evidence, logit, score: pitchScore(logit, evidence) };
       });
+  }
+  // The transcript read as a whole: each line is either the video or a sponsor
+  // read, chosen so that the evidence adds up best. A line adds its table
+  // score, clipped so that one odd line neither opens nor closes a passage;
+  // opening and closing a passage costs `switchCost`; a long silence closes
+  // whatever is open. Returns line index ranges with the evidence they
+  // gathered.
+  function passages(lines, rule) {
+    const n = lines.length;
+    if (!rule || !n) return [];
+    // A video about a product reads like a pitch from end to end. A sponsor
+    // read has to stand out from its own video: whatever the typical line
+    // scores above `ownLevel` is taken off every line. A few minutes of
+    // speech are needed to say what is typical; in a short clip the read may
+    // be most of what is said.
+    const spoken = lines.reduce((total, line) => total + line.to - line.from, 0);
+    const typical = spoken >= LIMITS.typicalSpeechSeconds ? lines.map(line => line.logit).sort((a, b) => a - b)[n >> 1] : -Infinity;
+    const level = rule.shift + Math.max(0, typical - rule.ownLevel);
+    const evidence = lines.map(line => Math.max(-rule.clip, Math.min(rule.clip, line.logit)) - level);
+    const half = rule.switchCost / 2;
+    const out = new Float64Array(n), inside = new Float64Array(n), outFromInside = new Uint8Array(n), stayed = new Uint8Array(n);
+    inside[0] = evidence[0] - half;
+    for (let i = 1; i < n; i++) {
+      const silence = lines[i].from - lines[i - 1].to > LIMITS.silenceSeconds, leave = inside[i - 1] - half;
+      if (leave > out[i - 1]) { out[i] = leave; outFromInside[i] = 1; } else out[i] = out[i - 1];
+      const stay = silence ? -Infinity : inside[i - 1], enter = Math.max(out[i - 1], silence ? leave : -Infinity) - half;
+      if (stay >= enter) { inside[i] = stay + evidence[i]; stayed[i] = 1; } else inside[i] = enter + evidence[i];
+    }
+    const found = [];
+    let reading = inside[n - 1] - half > out[n - 1], last = n - 1, score = 0;
+    for (let i = n - 1; i >= 0; i--) {
+      if (!reading) { reading = outFromInside[i] === 1; last = i - 1; score = 0; continue; }
+      score += evidence[i];
+      if (stayed[i]) continue;
+      // A read ends on its call to action; lines after it that the table does
+      // not take for a pitch were only carried along by the ones before.
+      let end = last;
+      while (end > i && lines[end].logit < rule.tailFloor && !lines[end].decisive) score -= evidence[end--];
+      found.push({ first: i, last: end, score });
+      // A passage that opened straight after a silence closed the one before it.
+      reading = i > 0 && lines[i].from - lines[i - 1].to > LIMITS.silenceSeconds && inside[i - 1] - half > out[i - 1];
+      last = i - 1; score = 0;
+    }
+    return found.reverse();
   }
   // Extend while the running pitch score keeps reaching new highs; stop once
   // it has fallen `patience` below zero. Returns the index of the best extent.
@@ -437,12 +494,16 @@
     if (at < 0 || (!lead && cluster.burst)) return { time, kind: 'time-instruction' };
     return { time: lines[at].from, kind: 'subtitle-at-time-instruction' };
   }
-  function pointerProposals(signals, lines, duration) {
+  function pointerProposals(signals, lines, duration, read = [], rule = null) {
     const proposals = [];
     const clusters = pointerClusters(signals, duration);
     for (const cluster of clusters) {
       const from = proposedStart(cluster, lines, signals), start = from.time, end = cluster.end;
       if (end - start < LIMITS.minSeconds) continue;
+      // The table reads a sponsor passage over most of this jump (or the jump
+      // covers most of one): the transcript agrees with the viewers.
+      const agreed = !!rule && read.some(passage => Math.min(passage.end, end) - Math.max(passage.start, start)
+        >= 0.5 * Math.min(passage.end - passage.start, end - start));
       const body = lines.filter(line => line.from < end && line.to > start);
       const decisive = body.reduce((total, line) => total + line.decisive, 0);
       const strong = body.reduce((total, line) => total + line.strong, 0);
@@ -457,13 +518,13 @@
       // The first minute draws "skip the intro" comments. From the opening
       // seconds require a sign of an ad, and treat a long jump as navigation;
       // after them a jump without such a sign is offered, never taken.
-      const opening = cluster.start < LIMITS.openingSeconds, unsigned = adReactions + decisive === 0;
+      const opening = cluster.start < LIMITS.openingSeconds, unsigned = adReactions + decisive === 0 && !agreed;
       if (opening && (unsigned || end - start > LIMITS.openingMaxSeconds)) continue;
       const intro = cluster.start < LIMITS.introSeconds && unsigned;
       // A transcript that covers the jump and says nothing commercial raises
       // the bar, unless viewers (the instruction itself included: "跳过广告
       // 5:30") call it an ad.
-      const transcriptSilent = body.length >= 2 && decisive + strong === 0 && adReactions === 0;
+      const transcriptSilent = body.length >= 2 && decisive + strong === 0 && adReactions === 0 && !agreed;
       const supported = support >= (transcriptSilent ? 4 : 3) || (cluster.count >= 3 && !opening);
       // Without a transcript one explicit instruction is all a viewer can
       // offer: keep it visible, but never seek on it unprompted. A time posted
@@ -472,7 +533,7 @@
       const instructed = cluster.cueCount > 0 || (cluster.aloneCount > 0 && end - start <= LIMITS.usualSeconds);
       const unverifiable = instructed && body.length === 0 && !opening;
       if (!supported && !unverifiable) continue;
-      const corroborated = cluster.arrivals > 0 || adReactions > 0 || decisive > 0 || cluster.count >= 2;
+      const corroborated = cluster.arrivals > 0 || adReactions > 0 || decisive > 0 || cluster.count >= 2 || agreed;
       const auto = cluster.cueCount > 0 && corroborated && support >= 3 && !transcriptSilent && !opening && !intro;
       proposals.push({ start, end, source: 'danmaku-time', requiresConfirmation: !auto,
         confidence: auto ? 'high' : 'low',
@@ -493,21 +554,25 @@
     }
     return proposals;
   }
+  // "感谢 x 分 xx 侠" and "回来了" burst at the exact return to the video: the
+  // end of the subtitle line spoken as they arrive, when viewers were heard
+  // from `since` on. Null when they were not.
+  function landingEnd(signals, lines, since, end) {
+    const arrivals = signals.arrivals.filter(arrival => arrival.time >= since - 2 && arrival.time <= end + 12);
+    const burst = arrivals.find(arrival => arrivals.filter(other => other.time >= arrival.time
+      && other.time <= arrival.time + 5).length >= 2);
+    if (!burst) return null;
+    const target = burst.time - 0.5;
+    return lines.filter(candidate => candidate.to >= since - 0.5 && Math.abs(candidate.to - target) <= 3)
+      .sort((a, b) => Math.abs(a.to - target) - Math.abs(b.to - target))[0]?.to ?? null;
+  }
   function blockProposals(signals, lines, duration) {
     const proposals = [];
     for (const block of commercialBlocks(lines)) {
       const start = lines[block.first].from;
       let end = lines[block.last].to, endKind = 'last-pitch-line';
-      // "感谢 x 分 xx 侠" and "回来了" burst at the exact return to the video.
-      const arrivals = signals.arrivals.filter(arrival => arrival.time >= block.lastAnchorEnd - 2 && arrival.time <= end + 12);
-      const burst = arrivals.find(arrival => arrivals.filter(other => other.time >= arrival.time
-        && other.time <= arrival.time + 5).length >= 2);
-      if (burst) {
-        const target = burst.time - 0.5;
-        const line = lines.filter(candidate => candidate.to >= block.lastAnchorEnd - 0.5 && Math.abs(candidate.to - target) <= 3)
-          .sort((a, b) => Math.abs(a.to - target) - Math.abs(b.to - target))[0];
-        if (line) { end = line.to; endKind = 'danmaku-arrival'; }
-      }
+      const landed = landingEnd(signals, lines, block.lastAnchorEnd, end);
+      if (landed !== null) { end = landed; endKind = 'danmaku-arrival'; }
       end = Math.min(end, duration);
       // One commercial sentence is a credit ("感谢某品牌的赞助"), not a read:
       // require a second commercial line or a clearly pitch-like surrounding.
@@ -527,16 +592,60 @@
     return proposals;
   }
 
+  // Where a passage ends once the viewers are heard: arriving together, they
+  // say where the read stopped, within its last stretch.
+  function passageExtent(signals, lines, duration, passage) {
+    const start = lines[passage.first].from, last = lines[passage.last].to;
+    const landed = landingEnd(signals, lines, Math.max(start + LIMITS.minSeconds, last - LIMITS.pressTolerance), last);
+    return { start, end: Math.min(landed ?? last, duration), landed: landed !== null };
+  }
+
+  // Passages the table reads out of the transcript. Like a block of commercial
+  // phrases, one is shown for the viewer to confirm; it is taken unprompted
+  // only when the viewers said so too.
+  function passageProposals(signals, lines, duration, rule) {
+    if (!rule) return [];
+    const proposals = [], found = passages(lines, rule).filter(passage => passage.score >= rule.minScore);
+    for (const passage of found) {
+      const body = lines.slice(passage.first, passage.last + 1), { start, end, landed } = passageExtent(signals, lines, duration, passage);
+      if (end - start < LIMITS.minSeconds || end - start > LIMITS.maxSeconds) continue;
+      const decisive = body.reduce((total, line) => total + line.decisive, 0), strong = body.reduce((total, line) => total + line.strong, 0);
+      // A stretch that reads like a pitch but never names a link, a price or
+      // a sponsor is as often the video's own subject as a read to skip.
+      if (decisive + strong === 0 && passage.score < rule.plainScore) continue;
+      const reactions = signals.adReactions.filter(reaction => reaction.time >= start - 10 && reaction.time <= Math.min(end, start + 30)).length;
+      // Two families agree: the transcript states the offer more than once,
+      // and viewers called it an ad as it began.
+      const trusted = passage.score >= rule.trustScore && decisive >= LIMITS.trustedPassage.decisive
+        && reactions >= LIMITS.trustedPassage.reactions && start >= LIMITS.openingSeconds;
+      proposals.push({ start, end, source: 'subtitles', requiresConfirmation: !trusted, confidence: trusted ? 'high' : 'low',
+        reason: 'sponsor-passage', matchedKeywords: [...new Set(body.flatMap(line => line.matched))].slice(0, 24),
+        support: decisive * 2 + strong, decisiveCount: decisive, strongCount: strong, adReactionCount: reactions,
+        passageScore: Math.round(passage.score * 10) / 10,
+        boundaryEvidence: { start: { kind: 'first-passage-line', time: start },
+          end: { kind: landed ? 'danmaku-arrival' : 'last-passage-line', time: end } } });
+    }
+    return proposals;
+  }
+
   function detect(input, options = {}) {
     if (!input || !Number.isFinite(input.duration) || input.duration <= 0) return [];
     const signals = collectSignals(input.danmaku), lines = scoreLines(input.subtitles, input.duration, options.model);
     // An explicit, corroborated instruction outranks any number of bare timestamps.
     // When viewers named different seconds, the destination with more witnesses wins.
     const witnesses = proposal => proposal.referenceCount + proposal.arrivalCount;
-    const pointers = pointerProposals(signals, lines, input.duration)
+    // The table reads the whole transcript. The phrase rule still speaks
+    // where the table read no passage (a recap, a sign-off, a read with
+    // little speech in it), unless the table takes those very lines for the
+    // video's own talk; and alone when the table carries no passage rule.
+    const rule = decodeModel(options.model)?.passage, read = passageProposals(signals, lines, input.duration, rule);
+    const ownTalk = block => lines.filter(line => line.from < block.end && line.to > block.start)
+      .reduce((total, line) => total + Math.max(-rule.clip, Math.min(rule.clip, line.logit)), 0) < 0;
+    const pointers = pointerProposals(signals, lines, input.duration, read, rule)
       .sort((a, b) => Number(a.requiresConfirmation) - Number(b.requiresConfirmation) || b.support - a.support
         || witnesses(b) - witnesses(a));
-    const blocks = blockProposals(signals, lines, input.duration).sort((a, b) => b.support - a.support);
+    const blocks = [...read, ...blockProposals(signals, lines, input.duration).filter(block => !read.some(passage => overlaps(passage, block))
+      && !(rule && ownTalk(block)))].sort((a, b) => b.support - a.support);
     const accepted = [];
     for (const proposal of pointers) if (!accepted.some(other => overlaps(other, proposal))) accepted.push(proposal);
     for (const block of blocks) {
@@ -550,5 +659,5 @@
   }
 
   return { LIMITS, parseClock, readComment, collectSignals, pointerClusters, commercialEvidence, lineFeatures,
-    scoreLines, commercialBlocks, detect };
+    scoreLines, commercialBlocks, passages, detect };
 });
