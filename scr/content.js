@@ -202,15 +202,16 @@ async function loadDetectionInputs() {
 }
 
 // Lower rank wins an overlap. An author's own label outranks inference; a
-// complete sponsor break and a corroborated community destination outrank
-// anything that still needs confirmation; among those, intervals with an
-// observed start and end outrank transcript wording alone.
+// complete sponsor break, a corroborated community destination and a sponsor
+// passage the viewers reacted to outrank anything that still needs
+// confirmation; among those, intervals with an observed start and end outrank
+// transcript wording alone.
 function proposalRank(segment) {
   const trusted = segment.requiresConfirmation === false;
   if (segment.source === 'chapters' || segment.source === 'description') return trusted ? 0 : 6;
   if (segment.source === 'segment-detector') return trusted ? 1 : 4;
   if (segment.source === 'danmaku-time') return trusted ? 2 : 3;
-  return 5;
+  return trusted ? 2 : 5;
 }
 
 function reconcileSegments(proposals) {
@@ -221,6 +222,9 @@ function reconcileSegments(proposals) {
   const conflict = (kept, other) => ({ requiresConfirmation: true, autoEligible: false, confidence: 'low',
     reason: 'cross-source-boundary-conflict',
     conflictingSegment: { start: other.start, end: other.end, source: other.source } });
+  // A jump placed by the transcript still carries the second its viewers typed.
+  const typed = segment => segment.boundaryEvidence?.end?.destination ?? segment.end;
+  const near = (a, b) => Math.abs(a - b) <= 5;
   const selected = [];
   for (const proposal of usable.slice().sort((a, b) => proposalRank(a) - proposalRank(b)
     || (b.support || 0) - (a.support || 0) || a.start - b.start)) {
@@ -229,14 +233,18 @@ function reconcileSegments(proposals) {
     for (const rival of rivals) {
       // An author's own label stands regardless of what anyone else observed.
       if (proposalRank(rival) === 0 || rival.source === proposal.source) continue;
-      if (proposal.boundaryEvidence?.end?.kind === 'explicit-return' && rival.end - proposal.end > 5) {
+      if (proposal.boundaryEvidence?.end?.kind === 'explicit-return' && near(typed(rival), proposal.end)) {
+        // The speaker says the video resumes where the viewers said it would:
+        // their figure stands, whatever the transcript read in between.
+        rival.end = typed(rival);
+      } else if (proposal.boundaryEvidence?.end?.kind === 'explicit-return' && rival.end - proposal.end > 5) {
         // The speaker said the video resumes here. A destination typed by
         // viewers that lands beyond it is not followed, trusted or not: show
         // the interval the transcript bounds (when it fits between the others).
         if (rivals.length === 1) selected[selected.indexOf(rival)] = { ...proposal, ...conflict(proposal, rival) };
         else Object.assign(rival, conflict(rival, proposal));
       } else if (rival.requiresConfirmation === false && proposal.requiresConfirmation === false
-        && Math.abs(rival.end - proposal.end) > 5) {
+        && !near(rival.end, proposal.end) && !near(rival.end, typed(proposal)) && !near(typed(rival), proposal.end)) {
         // Two trusted inferences cannot both be right about where the ad ends:
         // keep the better-ranked interval visible, but do not seek on it.
         Object.assign(rival, conflict(rival, proposal));
