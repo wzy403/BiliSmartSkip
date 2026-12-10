@@ -71,13 +71,46 @@ test('training examples use reviewed lines only and never the validation split',
   assert.ok(video.lines.length <= rows[0].source.subtitles.length);
 });
 
-test('the shipped table is exactly what the frozen development split produces', { skip }, () => {
-  const state = loadBenchmark();
-  const model = train(examples(trainingRows(state), loadFeatures(sourceDir)));
-  const text = serialize(model, { benchmark: state.manifestSha256.slice(0, 16), split: 'development',
-    videos: model.videos, lines: model.lines, options: model.options });
-  assert.equal(fs.readFileSync(path.join(sourceDir, 'pitch-model.js'), 'utf8'), text,
-    'regenerate with: node eval/train-pitch-model.cjs <branch>');
+// Two generations of table. Version 1 was fitted on the reviewed benchmark's
+// development split. Version 2 is fitted on transcripts collected for the
+// BilibiliSponsorBlock sample (experiments/bsb-archive-20261210); those are
+// not in the repository, so that check runs where they have been collected.
+const shipped = hasTable ? fs.readFileSync(path.join(sourceDir, 'pitch-model.js'), 'utf8') : '';
+const generation = hasTable ? parse(shipped).version : 0;
+
+test('a version 1 table is exactly what the frozen development split produces',
+  { skip: skip || (generation === 1 ? false : 'the source ships a later generation of table') }, () => {
+    const state = loadBenchmark();
+    const model = train(examples(trainingRows(state), loadFeatures(sourceDir)));
+    const text = serialize(model, { benchmark: state.manifestSha256.slice(0, 16), split: 'development',
+      videos: model.videos, lines: model.lines, options: model.options });
+    assert.equal(shipped, text, 'regenerate with: node eval/train-pitch-model.cjs <branch>');
+  });
+
+const experiment = path.join(__dirname, 'experiments', 'bsb-archive-20261210');
+const corpus = process.env.BILISMARTSKIP_BSB_CORPUS || path.join(__dirname, 'data', 'bsb-fresh-20261210');
+const recorded = path.join(experiment, 'table-corpus.json');
+const collected = fs.existsSync(path.join(corpus, 'player')) && fs.existsSync(recorded);
+
+test('a version 2 table is exactly what its recorded corpus produces',
+  { skip: skip || (generation !== 2 ? 'the source ships another generation of table'
+    : collected ? false : 'the BilibiliSponsorBlock transcripts are not collected here') }, () => {
+    const { build } = require(path.join(experiment, 'train-table.cjs'));
+    const { seeds, train: options, parts } = JSON.parse(fs.readFileSync(recorded, 'utf8'));
+    const built = build(sourceDir, `${path.join(corpus, 'videos')},${path.join(corpus, 'player')}`,
+      seeds.map(name => path.join(corpus, name)), { train: options, passage: parse(shipped).passage }, parts);
+    assert.ok(built, 'a recorded part is missing from the collected transcripts, or its transcript changed');
+    assert.equal(shipped, built.text, 'regenerate with experiments/bsb-archive-20261210/train-table.cjs');
+  });
+
+test('a version 2 table carries the rule that turns its line scores into passages', { skip: skip || (generation !== 2 ? 'the source ships another generation of table' : false) }, () => {
+  const { passage } = parse(shipped);
+  for (const name of ['shift', 'clip', 'switchCost', 'minScore', 'plainScore', 'tailFloor', 'ownLevel', 'within', 'trustScore']) {
+    assert.ok(Number.isFinite(passage[name]), name);
+  }
+  assert.ok(passage.switchCost > 0 && passage.trustScore >= passage.plainScore && passage.plainScore >= passage.minScore);
+  // The benchmark's uploaders and the holdout uploaders are left out of the fit by train-table.cjs.
+  assert.match(shipped, /"uploadersHeldOut":"holdout split and reviewed benchmark"/);
 });
 
 test('cross-validation keeps every creator on one side of each fold', () => {

@@ -67,7 +67,9 @@ test('a sponsor read with an offer is one manual candidate from its first to its
   const segments = plain(await h.detectAllAndAttach());
   assert.equal(segments.length, 1);
   assert.equal(segments[0].source, 'subtitles');
-  assert.equal(segments[0].reason, 'commercial-subtitle-block');
+  // Read by the line table as a sponsor passage since 2026-12-10; the phrase
+  // rule alone called the same stretch a commercial block.
+  assert.equal(segments[0].reason, 'sponsor-passage');
   assert.ok(segments[0].start >= 100 && segments[0].start <= 102, `start ${segments[0].start}`);
   assert.equal(segments[0].end, 110);
   assert.equal(segments[0].requiresConfirmation, true);

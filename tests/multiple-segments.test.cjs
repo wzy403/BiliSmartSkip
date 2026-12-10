@@ -128,7 +128,10 @@ test('a timestamp conflicting with an explicit return cannot silently override s
   assert.equal(result[0].reason, 'cross-source-boundary-conflict');
   assert.equal(result[0].start, 70);
   assert.equal(result[0].end, 95);
-  assert.equal(result[0].conflictingSegment.end, 180);
+  // The one viewer's 3:00 no longer stands by itself: the transcript reads
+  // the sponsor passage as ending at 104, and the jump is placed there. That
+  // still lies beyond the speaker's own return, so the conflict remains.
+  assert.equal(result[0].conflictingSegment.end, 104);
   h.tick(79);
   assert.deepEqual(h.video.seeks, []);
   h.button.click();
@@ -168,7 +171,7 @@ test('an explicit return remains contrary end evidence when subtitle continuity 
   assert.equal(result[0].end, 118);
   assert.equal(result[0].requiresConfirmation, true);
   assert.equal(result[0].reason, 'cross-source-boundary-conflict');
-  assert.equal(result[0].conflictingSegment.end, 180);
+  assert.equal(result[0].conflictingSegment.end, 124, 'the jump placed by the transcript, not the 3:00 its one viewer typed');
   h.tick(90);
   h.tick(130);
   assert.deepEqual(h.video.seeks, [], 'a typed destination cannot carry the viewer past the speaker\'s own return');

@@ -141,7 +141,10 @@ test('a single comment starts the skip at the subtitle line being spoken, never 
     { from: 83.2, to: 88, content: '新用户可以领取优惠券' },
     { from: 88, to: 94, content: '这款产品可以完成多种功能' },
     { from: 94, to: 100, content: '点击评论区链接领取优惠' },
-    { from: 100, to: 120, content: '接着介绍本次活动的细节' },
+    // (Until 2026-12-10 this line read "接着介绍本次活动的细节". A lone viewer's
+    // destination now yields to where the transcript reads the passage as
+    // ending, so the fixture says plainly that the read goes on to 2:00.)
+    { from: 100, to: 120, content: '这次活动的价格是全年最低' },
     { from: 120, to: 126, content: '我们继续讲故事' }
   ];
   const h = harness({ subtitles, danmaku: [{ time: 80.4, textContent: '跳过广告2:00' }] });
