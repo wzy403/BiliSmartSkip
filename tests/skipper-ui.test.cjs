@@ -516,3 +516,26 @@ test('a replacement player inside an ad that was already skipped offers the butt
   assert.equal(h.button.textContent, '跳过广告');
   assert.deepEqual(h.video.seeks, [160.05]);
 });
+
+// Seen on playlist pages (issue #18): the player keeps its element for the next
+// video, empties it and reports 0:00 about a second before the address changes.
+test('an emptied player reporting 0:00 is not inside an ad that starts at zero', () => {
+  const opening = [{ start: 0, end: 30, source: 'fixture', requiresConfirmation: false }];
+  const auto = attachSegments(opening, { mode: 'auto', initialTime: 60 });
+  auto.video.readyState = 0;
+  auto.tick(0);
+  assert.deepEqual(auto.video.seeks, [], 'the next video must not start where the previous ad ended');
+  assert.equal(auto.button.parentElement, null);
+  // The same video loaded again (a quality switch): its ad at zero still counts.
+  auto.video.readyState = 4;
+  auto.tick(0);
+  assert.deepEqual(auto.video.seeks, [30.05]);
+
+  const manual = attachSegments(opening, { mode: 'manual', initialTime: 10 });
+  assert.ok(manual.button.parentElement, 'inside the ad the button is on screen');
+  manual.video.readyState = 0;
+  manual.tick(0);
+  assert.equal(manual.button.parentElement, null, 'a button of the previous video must not stay over the next one');
+  pressShortcut(manual);
+  assert.deepEqual(manual.video.seeks, []);
+});

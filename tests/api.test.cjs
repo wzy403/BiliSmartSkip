@@ -223,3 +223,91 @@ for (const sourceName of ['chapters', 'description']) {
     assert.ok(h.requests.some(request => request.url.endsWith('.xml')), 'the XML fallback was tried');
   });
 }
+
+// Issue #18: watch later plays at /list/watchlater?bvid=…, not under /video/.
+// Favourites (/list/ml…) and an uploader's videos (/list/<mid>) are the same page.
+function playingAt(h, pathname, search = '') {
+  Object.assign(h.location, { pathname, search });
+  return h.context.getBvidFromPage();
+}
+
+// Whether the manifest injects the content script at an address. A match pattern
+// compares scheme, host and path with query; * is any run of characters.
+function injection() {
+  const manifest = JSON.parse(readFileSync(path.join(require('./source-directory.cjs'), '..', 'manifest.json'), 'utf8'));
+  const patterns = manifest.content_scripts.flatMap(script => script.matches)
+    .map(pattern => new RegExp(`^${pattern.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*')}$`));
+  return url => patterns.some(pattern => pattern.test(url));
+}
+
+test('a playlist page names the playing video in its query', () => {
+  const h = harness();
+  assert.equal(playingAt(h, `/video/${bvid}/`), bvid);
+  assert.equal(playingAt(h, `/video/${bvid}`, '?p=2'), bvid);
+  assert.equal(playingAt(h, '/list/watchlater', `?oid=12345&bvid=${bvid}`), bvid);
+  assert.equal(playingAt(h, '/list/watchlater/', `?bvid=${bvid}&oid=12345&p=2`), bvid);
+  assert.equal(playingAt(h, '/list/ml123', `?oid=12345&bvid=${bvid}`), bvid);
+  assert.equal(playingAt(h, '/list/2', `?bvid=${bvid}`), bvid);
+  // The list has not put its video in the address yet, or the value is not a BV id.
+  assert.equal(playingAt(h, '/list/watchlater'), null);
+  assert.equal(playingAt(h, '/list/watchlater', '?oid=12345'), null);
+  assert.equal(playingAt(h, '/list/watchlater', '?bvid=av12345'), null);
+  // A bvid parameter means nothing on other pages.
+  assert.equal(playingAt(h, '/festival/demo', `?bvid=${bvid}`), null);
+  assert.equal(playingAt(h, '/video/av12345/', `?bvid=${bvid}`), null);
+  assert.equal(playingAt(h, '/', `?bvid=${bvid}`), null);
+});
+
+test('a part of a video in a playlist is selected by the same p parameter', async () => {
+  const h = harness({ search: `?oid=12345&bvid=${bvid}&p=2` });
+  h.location.pathname = '/list/watchlater';
+  const playing = h.context.getBvidFromPage();
+  assert.equal(playing, bvid);
+  assert.deepEqual(plain(await h.context.fetchVideoInfo(playing)), {
+    cid: 102, title: 'Video', desc: '', duration: 360
+  });
+  assert.equal(h.requests.length, 0);
+});
+
+test('the manifest injects the content script on playlist pages as well as video pages', () => {
+  const injected = injection();
+  for (const url of [
+    `https://www.bilibili.com/video/${bvid}/`,
+    `https://www.bilibili.com/list/watchlater?oid=12345&bvid=${bvid}`,
+    'https://www.bilibili.com/list/watchlater',
+    `https://www.bilibili.com/list/ml123?oid=12345&bvid=${bvid}`,
+    `https://www.bilibili.com/list/2?bvid=${bvid}`
+  ]) assert.equal(injected(url), true, url);
+  for (const url of ['https://www.bilibili.com/', 'https://www.bilibili.com/watchlater/list',
+    'https://www.bilibili.com/bangumi/play/ep1', 'https://space.bilibili.com/2/lists']) {
+    assert.equal(injected(url), false, url);
+  }
+});
+
+// Bilibili also serves both pages under a language code: /zh-Hans/video/BV….
+test('a language code in front of the path leaves the page what it is', () => {
+  const h = harness();
+  assert.equal(playingAt(h, `/zh-Hans/video/${bvid}/`), bvid);
+  assert.equal(playingAt(h, `/en/video/${bvid}`, '?p=2'), bvid);
+  assert.equal(playingAt(h, '/zh-Hans/list/watchlater', `?bvid=${bvid}`), bvid);
+  assert.equal(playingAt(h, '/zh-Hant/list/ml123', `?oid=12345&bvid=${bvid}`), bvid);
+  assert.equal(playingAt(h, '/en/list/2', `?bvid=${bvid}`), bvid);
+  assert.equal(playingAt(h, '/zh-Hans/video/av12345/', `?bvid=${bvid}`), null);
+  assert.equal(playingAt(h, '/zh-Hans/list/watchlater'), null);
+  // Only a language code may come first.
+  assert.equal(playingAt(h, `/a/b/video/${bvid}/`), null);
+  assert.equal(playingAt(h, `/embed/video/${bvid}/`), null);
+  assert.equal(playingAt(h, '/a/b/list/watchlater', `?bvid=${bvid}`), null);
+  assert.equal(playingAt(h, '/embed/list/watchlater', `?bvid=${bvid}`), null);
+  assert.equal(playingAt(h, '/zh-Hans', `?bvid=${bvid}`), null);
+});
+
+test('the manifest injects the content script under a language code too', () => {
+  const injected = injection();
+  for (const url of [
+    `https://www.bilibili.com/zh-Hans/video/${bvid}/?p=2`,
+    `https://www.bilibili.com/zh-Hans/list/watchlater?bvid=${bvid}`,
+    `https://www.bilibili.com/zh-Hant/list/ml123?oid=12345&bvid=${bvid}`,
+    `https://www.bilibili.com/en/list/2?bvid=${bvid}`
+  ]) assert.equal(injected(url), true, url);
+});
