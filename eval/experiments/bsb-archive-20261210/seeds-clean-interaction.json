@@ -1,0 +1,8154 @@
+{
+ "kind": "bsb-archive-presumed-clean-seeds",
+ "archive": {
+  "file": "sponsorTimes.csv (database.zip, exported 2026-11-21)",
+  "sha256": "7ff75dbba4b26c78b3497ae4581582ed6b3fc2467a74f988ec3470d21c7b6e84"
+ },
+ "pool": 1468,
+ "skipped": {
+  "known": 34,
+  "commercial": 262900,
+  "thin": 63281,
+  "short": 174,
+  "otherKind": 7580
+ },
+ "policy": "Parts where one user marked at least two non-commercial categories and no sponsor, selfpromo or exclusive_access row exists for the video in any state. Presumed, not verified, to contain no sponsor segment.",
+ "videos": [
+  {
+   "bvid": "BV1TJSzB2EjL",
+   "cid": "34402600673",
+   "videoDuration": 1293,
+   "stratum": "presumed-clean-interaction",
+   "order": "0011f7918e2dd70f61c9de8f6abd3c62630049b449f67d94d0dbba2741371b91",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 1275.975,
+     "end": 1292.301,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 75.214,
+     "end": 85.445,
+     "category": "intro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV18bc8ebENV",
+   "cid": "27866171845",
+   "videoDuration": 687,
+   "stratum": "presumed-clean-interaction",
+   "order": "00120603f216fb4c5ed89276d6a938d19cfd30deea073ee30f2d3665885e46d4",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 661.384,
+     "end": 663.074,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 666.601,
+     "end": 675.021,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 675.021,
+     "end": 686.784,
+     "category": "filler",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1NM4y1N74b",
+   "cid": "381111488",
+   "videoDuration": 415,
+   "stratum": "presumed-clean-interaction",
+   "order": "0025fff7c844ba678c70626e2425953d3ec0b3d5ebadfd30dfbde551729ce0a6",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 409.716,
+     "end": 414.36,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 34.952,
+     "end": 42.733,
+     "category": "intro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1sZVi6jEFQ",
+   "cid": "38793184805",
+   "videoDuration": 305.7,
+   "stratum": "presumed-clean-interaction",
+   "order": "00bc81d193816a10d27f9d3a4ff6a229eeb137b8a1137cd378268513f95d1560",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 11,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 155.433,
+     "end": 305.7,
+     "category": "filler",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1vrggzhEFR",
+   "cid": "31115905634",
+   "videoDuration": 571,
+   "stratum": "presumed-clean-interaction",
+   "order": "00d50a6065fbda2f56b5538c75b38b0702bbfab90782fc0652b5a0d8b7886e43",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 37.925,
+     "end": 39.655,
+     "category": "preview",
+     "state": "live"
+    },
+    {
+     "start": 551,
+     "end": 567.6,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 551.05,
+     "end": 555.435,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 567.6,
+     "end": 570.049,
+     "category": "filler",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV172421Z7Lb",
+   "cid": "1655321115",
+   "videoDuration": 1262,
+   "stratum": "presumed-clean-interaction",
+   "order": "00e66135ffc7ae81df2f1577e2a9266e79aa800156298e13a24eaec3371219b0",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 1232.052,
+     "end": 1240.332,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 0,
+     "end": 4.142,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 85.523,
+     "end": 96.624,
+     "category": "intro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV11BiTe2End",
+   "cid": "500001635562304",
+   "videoDuration": 661,
+   "stratum": "presumed-clean-interaction",
+   "order": "0141c191d4793fee43a6b34c05057e2508b3803099de0320ed610b0cb8c7636a",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 644.535,
+     "end": 657.905,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 650.618,
+     "end": 660.021,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1GaxCewEcH",
+   "cid": "26046300225",
+   "videoDuration": 1133,
+   "stratum": "presumed-clean-interaction",
+   "order": "0145feec2a3c6f30d3b1c9f6c1e1a0fe8b4a7eaf895402fc64985bdb8149e399",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 12.88,
+     "end": 42.367,
+     "category": "preview",
+     "state": "live"
+    },
+    {
+     "start": 0,
+     "end": 42.43,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 0,
+     "end": 12.88,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 1074.427,
+     "end": 1082.204,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1EAygBTE4c",
+   "cid": "34088618802",
+   "videoDuration": 953.44,
+   "stratum": "presumed-clean-interaction",
+   "order": "0207dc04891dbc4304a872911b49505c4329cb3103c93f63951fea05a4c96d09",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 950.663,
+     "end": 953.44,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 107.152,
+     "end": 109.939,
+     "category": "intro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1VxAaziEt3",
+   "cid": "36356294133",
+   "videoDuration": 443,
+   "stratum": "presumed-clean-interaction",
+   "order": "029175862ee294d58c157259811b71765113b69e60c805d17d5b3d7230bd8111",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 426.449,
+     "end": 442,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 417.436,
+     "end": 426.449,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1U7h9zbE74",
+   "cid": "32025673764",
+   "videoDuration": 408,
+   "stratum": "presumed-clean-interaction",
+   "order": "032b9dffda92a1609a881c280d5b85106330aff50636728878be2c71634a692d",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 8.014,
+     "category": "preview",
+     "state": "live"
+    },
+    {
+     "start": 67.147,
+     "end": 69.166,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 403.678,
+     "end": 407.04,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1Br4y1h7Yv",
+   "cid": "506065999",
+   "videoDuration": 474,
+   "stratum": "presumed-clean-interaction",
+   "order": "03555653d02e90a0a7489c12622aee34c317dd62933e8b5bc635d8b5742278cc",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 21.545,
+     "end": 34.881,
+     "category": "filler",
+     "state": "live"
+    },
+    {
+     "start": 34.951,
+     "end": 41,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 279,
+     "end": 281.55,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 0,
+     "end": 3.471,
+     "category": "intro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1dUU5BdE6Q",
+   "cid": "34153696305",
+   "videoDuration": 780,
+   "stratum": "presumed-clean-interaction",
+   "order": "036ce3e24067890277d66071a58d12ad8521ea0e6ded1a962a6ff9160f45312c",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 37.169,
+     "end": 43.528,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 770.336,
+     "end": 775.289,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1Ws421w7Ss",
+   "cid": "1553632089",
+   "videoDuration": 192,
+   "stratum": "presumed-clean-interaction",
+   "order": "03ba5d50c10546ea15b07ec56ba8ee7bf961ed7bf2a0c757e19cee41bd8bcfff",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 4.793,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 4.668,
+     "end": 10.219,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 167.505,
+     "end": 171.663,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 171.544,
+     "end": 191.461,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1bv4y1x79E",
+   "cid": "1009817644",
+   "videoDuration": 279,
+   "stratum": "presumed-clean-interaction",
+   "order": "03d8c143657ae89e7e85d8508d31b29bbff1ce8afd636524bc7e747c1906e755",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 79.324,
+     "end": 95.805,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 258.676,
+     "end": 278.389,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1Wz4y1f7L9",
+   "cid": "225651166",
+   "videoDuration": 1792.788,
+   "stratum": "presumed-clean-interaction",
+   "order": "0409ea020962e0d9b28f38c3fe521f1a4f60ec7d98d15313a64e4bd63f5b1ac0",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 161,
+     "end": 467,
+     "category": "preview",
+     "state": "live"
+    },
+    {
+     "start": 98,
+     "end": 106,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 112,
+     "end": 169,
+     "category": "intro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV19rW4zkE6P",
+   "cid": "33180683132",
+   "videoDuration": 481,
+   "stratum": "presumed-clean-interaction",
+   "order": "044006cfae1166902d86f1269480eae5cfc4090676c0311d14539376d9b45c1e",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 9.804,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 469.739,
+     "end": 480.166,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1NXx5zeEdV",
+   "cid": "32873579346",
+   "videoDuration": 932,
+   "stratum": "presumed-clean-interaction",
+   "order": "0488f808105a5af8d58d7ecf06d5fe2b23a4814c8adae9d18cca9643c8245314",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 24.852,
+     "end": 30.657,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 923.831,
+     "end": 931.28,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV19aUeBuERx",
+   "cid": "34287848482",
+   "videoDuration": 314,
+   "stratum": "presumed-clean-interaction",
+   "order": "04c855ca250393079f0b5e6eb5ccdccdc588544a52973a6cc1b5d49e887e4695",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 304.967,
+     "end": 313.469,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 304.123,
+     "end": 313.441,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 284.447,
+     "end": 294.889,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1mUCxBoEjy",
+   "cid": "33972227966",
+   "videoDuration": 1024,
+   "stratum": "presumed-clean-interaction",
+   "order": "04dca130f886689d47c13a0bb3f9cc8c34e29eb5e105841a6d4a0af56f1edd62",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 29.85,
+     "end": 33.248,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 1016.553,
+     "end": 1023.8,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1GuCWYMEs1",
+   "cid": "27560512701",
+   "videoDuration": 360.29,
+   "stratum": "presumed-clean-interaction",
+   "order": "052f43a67b2290fcf7ef3f6d710874665e9080a0290c06d5c7da223c7e8fb996",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 276.445,
+     "end": 324.97,
+     "category": "filler",
+     "state": "live"
+    },
+    {
+     "start": 348.88,
+     "end": 360.29,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 20.165,
+     "end": 25.415,
+     "category": "intro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1nfgmzyEAF",
+   "cid": "30789010596",
+   "videoDuration": 5317.101,
+   "stratum": "presumed-clean-interaction",
+   "order": "056428d9f2149877af3947e458141a3fea1fba53e6b7f4024a796802d7522573",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 1346.333,
+     "end": 1433.042,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 2784.583,
+     "end": 2872.958,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 4319.208,
+     "end": 5317.101,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 1562.375,
+     "end": 1651.875,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 55.667,
+     "end": 146.542,
+     "category": "intro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1ANrTBtEtF",
+   "cid": "35280850902",
+   "videoDuration": 389.65,
+   "stratum": "presumed-clean-interaction",
+   "order": "059e6b7e7889fc96fea299f5d64e52cc95a549c499543b2f11faa88a48e9ccd2",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 379.839,
+     "end": 389.65,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 375.747,
+     "end": 379.839,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 5.119,
+     "end": 7.099,
+     "category": "intro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1SRFfegExM",
+   "cid": "28172681791",
+   "videoDuration": 916,
+   "stratum": "presumed-clean-interaction",
+   "order": "05be63c54692c4ab2513634caea7f0dba93b4fb5a5064698db259c39dcc01098",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 432.976,
+     "end": 489.42,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 901.749,
+     "end": 915.233,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 0,
+     "end": 20.045,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 851.92,
+     "end": 899.782,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1R3zeBnEEf",
+   "cid": "35629566719",
+   "videoDuration": 1521.82,
+   "stratum": "presumed-clean-interaction",
+   "order": "0605e5ef26d453563e3c4c24cd45fba6061cffdf081d5829e6eb0f8d10640af3",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 47.514,
+     "end": 83.321,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 47.806,
+     "end": 83.36,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 175.322,
+     "end": 177.035,
+     "category": "filler",
+     "state": "live"
+    },
+    {
+     "start": 1470.651,
+     "end": 1521.981,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1hS55zjEXn",
+   "cid": "29871441146",
+   "videoDuration": 929,
+   "stratum": "presumed-clean-interaction",
+   "order": "0612a4c14ae6477e3372fadad0368e95403336ea133f46a16ec1def3ce54fcc9",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 622.672,
+     "end": 645.888,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 927.485,
+     "end": 928.866,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1qbbWzQEAo",
+   "cid": "31715363424",
+   "videoDuration": 593.066,
+   "stratum": "presumed-clean-interaction",
+   "order": "067ca1ec28dc181790e5e8f431fdf6ae03d321940fbe6b0cc7881f20e0dff335",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 10.814,
+     "end": 14.115,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 578.564,
+     "end": 582.135,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 582.135,
+     "end": 593.066,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1WxeBzUEft",
+   "cid": "31893163851",
+   "videoDuration": 603,
+   "stratum": "presumed-clean-interaction",
+   "order": "0790c34eda0eead82171b32c75a47b7a46322df62b4b4b3510b80b448e796729",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 595.17,
+     "end": 602.45,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 250.028,
+     "end": 260.105,
+     "category": "intro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1FJkJB8E53",
+   "cid": "35509505683",
+   "videoDuration": 726,
+   "stratum": "presumed-clean-interaction",
+   "order": "07a267980faa95eff91947c5935cf3eb5a7132e21ccce1ac7bd20fe85152451f",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 696.518,
+     "end": 725.821,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 705.621,
+     "end": 725.821,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 55.626,
+     "end": 60.859,
+     "category": "intro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV11T4y1h73B",
+   "cid": "575312487",
+   "videoDuration": 342,
+   "stratum": "presumed-clean-interaction",
+   "order": "07f0a61a337e543b269a453586c3438bfd293daa3d8dc81357cf9f35d5ec9364",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 306.767,
+     "end": 322.233,
+     "category": "preview",
+     "state": "live"
+    },
+    {
+     "start": 0,
+     "end": 18.7,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 322.233,
+     "end": 341.909,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 0.678145,
+     "end": 19.100666,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 321.7,
+     "end": 341.821,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 312.2,
+     "end": 321.7,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV16E6jB1EiU",
+   "cid": "35661545580",
+   "videoDuration": 1854,
+   "stratum": "presumed-clean-interaction",
+   "order": "07f55648d7a4984e6765469e2d07a4f413c33b4bfdd72cc6e261feed98dd62aa",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 26.545,
+     "end": 36.544,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 591.796,
+     "end": 612.209,
+     "category": "preview",
+     "state": "live"
+    },
+    {
+     "start": 1841.676,
+     "end": 1854,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1KEaG6hEYk",
+   "cid": "42268625669",
+   "videoDuration": 971,
+   "stratum": "presumed-clean-interaction",
+   "order": "0822e1c3cceab41535c3166d7cbb5dbb4a00091d4dade65621a9c9bf522b3846",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 20.435,
+     "end": 27.778,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 956.593,
+     "end": 961.975,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 961.975,
+     "end": 970.525,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 30.69,
+     "end": 34.744,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 951.53,
+     "end": 955.782,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1tjJVzmE8g",
+   "cid": "30025714832",
+   "videoDuration": 945,
+   "stratum": "presumed-clean-interaction",
+   "order": "0857a9dd5de1c7494bc6d701eb2aebdf2cd9cd4c6b3ba893722dc40cf9dbfb2d",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 23.819,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 889.813,
+     "end": 935.756,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 938.036,
+     "end": 944.433,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 373.769,
+     "end": 443.771,
+     "category": "intro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1icCRBpEmN",
+   "cid": "34043922606",
+   "videoDuration": 495,
+   "stratum": "presumed-clean-interaction",
+   "order": "087387811714dc228d4ad40188ce913eb06b9e6be230a7cc584425e671fb4846",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 491.271,
+     "end": 494.087,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 12.335,
+     "end": 31.7,
+     "category": "filler",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1B14y1L72G",
+   "cid": "864112046",
+   "videoDuration": 477,
+   "stratum": "presumed-clean-interaction",
+   "order": "088dff2404eb321ea16242eed885ed911d9d7c984922d922243ac4a7585f5725",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 471.274,
+     "end": 476.181,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 40.339,
+     "end": 48.042,
+     "category": "intro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1A1qPYJEfQ",
+   "cid": "27259242095",
+   "videoDuration": 487.721,
+   "stratum": "presumed-clean-interaction",
+   "order": "089c930c2234c1147ccce867422c0988e2b3462e152146d588c8e4db5e07b9f6",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 465.3,
+     "end": 487.713,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 0,
+     "end": 8.513,
+     "category": "intro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1Hq8bz1E8K",
+   "cid": "31298618605",
+   "videoDuration": 454,
+   "stratum": "presumed-clean-interaction",
+   "order": "08a360e2089b005d9f8762b35f9cf1b40a76de400627fa87a4d843d787801a55",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 7.633,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 439.565,
+     "end": 453.233,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1iP411o7Nw",
+   "cid": "1063554567",
+   "videoDuration": 2090.026,
+   "stratum": "presumed-clean-interaction",
+   "order": "08a63a76dcaf8be0721631b7de002d76ad5190b4da93d00674b32ac1e8a7519e",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 29.035,
+     "end": 34.795,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 1966.936,
+     "end": 1974.864,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1gU5Y6SEoJ",
+   "cid": "38343806358",
+   "videoDuration": 767,
+   "stratum": "presumed-clean-interaction",
+   "order": "08c1bb0c8d7a69a2ff65f5be26fe5f184bbda5a130c9432d3865ddc4ca3ac1c1",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 4.127,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 34.166,
+     "end": 47.811,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1FvMozNECQ",
+   "cid": "31005737224",
+   "videoDuration": 1169.066,
+   "stratum": "presumed-clean-interaction",
+   "order": "08e7872373157846c45e12210057bc4e4fb7bef9546eb6555fc96758f15f740e",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 1163.613,
+     "end": 1165.922,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 1162.41,
+     "end": 1169.066,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 10.897,
+     "end": 13.68,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1Eshmz8Eec",
+   "cid": "32021810360",
+   "videoDuration": 1011,
+   "stratum": "presumed-clean-interaction",
+   "order": "08ed52773c726f1529b5cc1c19c268bcf728d863831adc90d36a467bf9477f3e",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 993.22,
+     "end": 1010.421,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 0,
+     "end": 16.789,
+     "category": "preview",
+     "state": "live"
+    },
+    {
+     "start": 20.917,
+     "end": 31.368,
+     "category": "intro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1hackzsErq",
+   "cid": "36647929734",
+   "videoDuration": 639,
+   "stratum": "presumed-clean-interaction",
+   "order": "090c86e19b0aa4d6bc59a733168c7a53a409ba9e0aa845ab3f1f1bd98702ab09",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 151.931,
+     "end": 165.256,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 620.841,
+     "end": 638.56,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1ZRWtzQEPS",
+   "cid": "33189724185",
+   "videoDuration": 661,
+   "stratum": "presumed-clean-interaction",
+   "order": "093a70dcdbac7f3bc43eb0005587b4c38bedf7650b407735df1202f2b6323dd6",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 642.908,
+     "end": 647.093,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 651.877,
+     "end": 660.881,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1ohKVzcEU8",
+   "cid": "30674126228",
+   "videoDuration": 757,
+   "stratum": "presumed-clean-interaction",
+   "order": "093af21820fe455ff6e10939f261205c698626cdf3b670312e218ed66a842d9d",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 749.366,
+     "end": 756.68,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 13.483,
+     "end": 16.866,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1fucXe6EnC",
+   "cid": "27854637436",
+   "videoDuration": 289,
+   "stratum": "presumed-clean-interaction",
+   "order": "0949dc222957aec65b148d33d71015f2a6cf75270e258f21f7989738e0ae53a6",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 7.598,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 257.132,
+     "end": 261.368,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 272.035,
+     "end": 289.401,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1srtD6sEvL",
+   "cid": "41559002874",
+   "videoDuration": 547,
+   "stratum": "presumed-clean-interaction",
+   "order": "09c3b5a1d2e71109bf647268751180451b062b0f57a384bf80e584ce37d34668",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 518.68,
+     "end": 546.1666,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 162.5,
+     "end": 197.608,
+     "category": "intro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1JXDyBpE1W",
+   "cid": "37424726294",
+   "videoDuration": 808,
+   "stratum": "presumed-clean-interaction",
+   "order": "09cd047c26304dd92f4582d03e6a7dd29c0fb08758e517c82596fe1e0c4f06d6",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 782.621,
+     "end": 788.049,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 797.787,
+     "end": 807.941,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1AVAfz8EH9",
+   "cid": "36430286037",
+   "videoDuration": 483,
+   "stratum": "presumed-clean-interaction",
+   "order": "09efce8a7f88db35259f1112072fa6476438bd9d84d3410a3bbf9a4242e40937",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 463.999,
+     "end": 467.733,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 470.858,
+     "end": 482.081,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1raEz6bEw5",
+   "cid": "39043926312",
+   "videoDuration": 959,
+   "stratum": "presumed-clean-interaction",
+   "order": "0a2e14571138f9312c9403b8a5e1a9dc192aa9f03be8f421f2fddc6fef1ebc0b",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 945.68,
+     "end": 950.16,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 953.436,
+     "end": 958.261,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1YjCjYEERD",
+   "cid": "27496023499",
+   "videoDuration": 1944,
+   "stratum": "presumed-clean-interaction",
+   "order": "0a3cdd43d57b1243e1d63ab0a2b815cb15f00899daa735e8499a59c05dfcab24",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 402.11,
+     "end": 417.489,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 1809.729,
+     "end": 1903.5,
+     "category": "preview",
+     "state": "live"
+    },
+    {
+     "start": 1931.015,
+     "end": 1944.101,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 0,
+     "end": 306.094,
+     "category": "preview",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV146eqznEFJ",
+   "cid": "31895981304",
+   "videoDuration": 575,
+   "stratum": "presumed-clean-interaction",
+   "order": "0a6758ec49683e6b56d68d4385e5a46b54c3211df4b9d7611fc700056d81da34",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 11.155,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 425,
+     "end": 574.466,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV18N2WBcEu1",
+   "cid": "34545861152",
+   "videoDuration": 514,
+   "stratum": "presumed-clean-interaction",
+   "order": "0ad5c8e1d17bad96b5f8e591ad923d6465b5246f7d181c73fe1b46356c08ce1b",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 18.433,
+     "category": "preview",
+     "state": "live"
+    },
+    {
+     "start": 18.433,
+     "end": 36.574,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 36.574,
+     "end": 52.47,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV18b8gzuEut",
+   "cid": "31318478570",
+   "videoDuration": 1265,
+   "stratum": "presumed-clean-interaction",
+   "order": "0b5d75dc0c7263dfd9fc3c70082537431baacfbf7fa6774a630641526f9ccc42",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 1242.082,
+     "end": 1265.1595,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 0.669,
+     "end": 84.469,
+     "category": "intro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1xtsEzVEZb",
+   "cid": "33352256161",
+   "videoDuration": 436.783,
+   "stratum": "presumed-clean-interaction",
+   "order": "0bb2b65f531d12210dde6c9c7c718d324a42d941599e3c7558136d6d4e10bb00",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 424.026,
+     "end": 426.377,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 426.377,
+     "end": 436.783,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV11GZTB6Eby",
+   "cid": "36101884418",
+   "videoDuration": 1256,
+   "stratum": "presumed-clean-interaction",
+   "order": "0c18f7f63a4ed7241f881811214cc5712ca341156d9663d8a4475bada40f4a7f",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 19.376,
+     "category": "preview",
+     "state": "live"
+    },
+    {
+     "start": 19.628,
+     "end": 57.36,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 755.571,
+     "end": 758.146,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 1216.622,
+     "end": 1222.539,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1zGkUY7Egn",
+   "cid": "27445365580",
+   "videoDuration": 326,
+   "stratum": "presumed-clean-interaction",
+   "order": "0c54e7a5e818f88f6efa74dd4027a20b92383e48e36537b811e28d5d7a0fb274",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 21.178,
+     "end": 31.335,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 315.115,
+     "end": 319.875,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1fZ421v75q",
+   "cid": "1493616569",
+   "videoDuration": 503,
+   "stratum": "presumed-clean-interaction",
+   "order": "0c762eea386df3851b85d6752b421b715cc0ae51cd0f9d111e3932afdcc21c71",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 3.54,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 487.22,
+     "end": 502.4,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1zfSbBuEb8",
+   "cid": "34460405652",
+   "videoDuration": 254,
+   "stratum": "presumed-clean-interaction",
+   "order": "0c7e96d6035af7f0577baf9bd94d76e28a4747eeb799680bcbacd75ab8eeb7a6",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 8.59,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 34.431,
+     "end": 36.77,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 251.021,
+     "end": 253.747,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV15KBcBQExK",
+   "cid": "34842673497",
+   "videoDuration": 1011,
+   "stratum": "presumed-clean-interaction",
+   "order": "0cb56b3c1b9301bd8513e1c195b3b000b104e65da4f41aca1cc8bf1ad5e254dd",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 21.272,
+     "end": 24.805,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 1003.235,
+     "end": 1010.92,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV11Yu2zUEdY",
+   "cid": "31124816127",
+   "videoDuration": 506.699,
+   "stratum": "presumed-clean-interaction",
+   "order": "0cd27e334eff0feec485d15033f62f5a2cf71c5eb5544f422cb117b6bc588036",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 496.29,
+     "end": 506.699,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 14.077,
+     "end": 15.899,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 494.312,
+     "end": 496.29,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1KLTyziEEg",
+   "cid": "30371349481",
+   "videoDuration": 1726.666,
+   "stratum": "presumed-clean-interaction",
+   "order": "0d12f7cfb387965ecdfea8e26b8f3ad6c8705714be0991d2c66e31af15ee385a",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 820.628,
+     "end": 831.733,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 31.105,
+     "end": 47.803,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1Y9J6zTEnk",
+   "cid": "30076110685",
+   "videoDuration": 1044,
+   "stratum": "presumed-clean-interaction",
+   "order": "0d62bcfc406efbd11d0fddcfc1153bd0ea670c4feba8098db5841375005b0fb1",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 413.544,
+     "end": 429.499,
+     "category": "filler",
+     "state": "live"
+    },
+    {
+     "start": 0,
+     "end": 5.996,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 1037.125,
+     "end": 1043.541,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1eAJVz4EdD",
+   "cid": "30027810446",
+   "videoDuration": 2164,
+   "stratum": "presumed-clean-interaction",
+   "order": "0d85c84b6bee04adde1a0ba11c03287bd4e70d88bca304319528548fadd5495e",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 9.7,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 48.1,
+     "end": 57.8,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 2144.65,
+     "end": 2146.75,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 2149.2,
+     "end": 2163.271,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1tC4y1R7kw",
+   "cid": "1360369247",
+   "videoDuration": 1627.797,
+   "stratum": "presumed-clean-interaction",
+   "order": "0da254f979edb5b1f154b15e683e41577d47309eacbe1f3999c913d85cb1df4c",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 35.56,
+     "end": 51.335,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 1604.091,
+     "end": 1627.9237,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1Gt7pz5EQ5",
+   "cid": "30232219283",
+   "videoDuration": 651,
+   "stratum": "presumed-clean-interaction",
+   "order": "0dd223b9a65a5a71af18b28a239eaa73761975e8a31f5c8721d7e9de742b4672",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 176.186,
+     "end": 194.06,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 622.447,
+     "end": 650.298,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1G1hbzPEHu",
+   "cid": "31443583237",
+   "videoDuration": 621,
+   "stratum": "presumed-clean-interaction",
+   "order": "0de9a0fab7e8ea947f395e709587f596552858fe130f799ce30c9c1a57f3a634",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 9.604,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 18.465,
+     "end": 23.811,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1MoZAYyEDT",
+   "cid": "29131604463",
+   "videoDuration": 552,
+   "stratum": "presumed-clean-interaction",
+   "order": "0e303ff9be1b91dcddba6198286da82764353d71b0e6c945f4dae28b964e16d5",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 545.162,
+     "end": 551.433,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 0,
+     "end": 31.447,
+     "category": "preview",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1r3411i711",
+   "cid": "403140165",
+   "videoDuration": 967,
+   "stratum": "presumed-clean-interaction",
+   "order": "0e585ffd5dc23c74d2278d00336986f16acf612afc3ba05b8897f2ece76fe4dc",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 922.87,
+     "end": 966.061,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 945.806,
+     "end": 966.061,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1JezTBDEJj",
+   "cid": "35567439202",
+   "videoDuration": 562,
+   "stratum": "presumed-clean-interaction",
+   "order": "0e9b50ef9c588c1ee54c639f2c19aba3b01ef8d28aca34d1b3b31ee60e20b6ad",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 5.815,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 557.892,
+     "end": 561.533,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1Y4421U7bS",
+   "cid": "1606592338",
+   "videoDuration": 327.818,
+   "stratum": "presumed-clean-interaction",
+   "order": "0ea1932c7b077f1a98231f69c38c343acde344b06889067d525050de4b4b5f42",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 316.386,
+     "end": 327.749,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 37.769,
+     "end": 44.062,
+     "category": "intro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV14y1AYzEAk",
+   "cid": "26436043280",
+   "videoDuration": 797,
+   "stratum": "presumed-clean-interaction",
+   "order": "0eb194c59466b3f9888ca5ad865b36698b53aa16e522941dc9c152289d78da0e",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 769.132,
+     "end": 775.773,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 786.585,
+     "end": 796.561,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV16CXTBDEck",
+   "cid": "25987911858",
+   "videoDuration": 602,
+   "stratum": "presumed-clean-interaction",
+   "order": "0eb9155a5906e2a1513641865523f777f3ef8c367c1c5574b666fc12c2a45d73",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 578.19,
+     "end": 582.527,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 586.111,
+     "end": 601.301,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1SFW1zWEqS",
+   "cid": "33235730661",
+   "videoDuration": 1972,
+   "stratum": "presumed-clean-interaction",
+   "order": "0eda7b39669a8b7a9d371127a2ff37166d5eeb74320ffdc196c0b44d87656a4c",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 100,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 663.966,
+     "end": 758.469,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 758.469,
+     "end": 1972,
+     "category": "padding",
+     "state": "live"
+    },
+    {
+     "start": 758.933,
+     "end": 1971.679,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1kpMXzoEZx",
+   "cid": "30993876081",
+   "videoDuration": 432,
+   "stratum": "presumed-clean-interaction",
+   "order": "0f417e61787dfdd2eaa321625b64504ffa2a99298af474f1e5f3eb03de3d7a95",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 7.444,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 418.216,
+     "end": 431.9,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1STLU6oEk1",
+   "cid": "38474089515",
+   "videoDuration": 1967.2,
+   "stratum": "presumed-clean-interaction",
+   "order": "0f66a56da6f9c388b6c2921b995c1227f04a9ca6de9f689a1d1d3e32b22ab9dd",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 1934.13,
+     "end": 1967.2,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 1924.755,
+     "end": 1932.076,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1DbWzzuEoK",
+   "cid": "33130416573",
+   "videoDuration": 1026,
+   "stratum": "presumed-clean-interaction",
+   "order": "10112f0d5173738a4ac94c0ac69b13d024005c1257358c39652e1f81803694b2",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 987.713,
+     "end": 991.586,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 1016.486,
+     "end": 1025.501,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV17oi9B6E9a",
+   "cid": "35260402430",
+   "videoDuration": 524,
+   "stratum": "presumed-clean-interaction",
+   "order": "101cd80e53ec1c8d8cf88bf7d414fb0c3bc6252bc499969794090fd6c33bff50",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 117.904,
+     "end": 121.139,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 521.206,
+     "end": 523.933,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 63.862,
+     "end": 66.477,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1XLkuBHE2c",
+   "cid": "35484339196",
+   "videoDuration": 185,
+   "stratum": "presumed-clean-interaction",
+   "order": "105b42fd82a0688b8b09526855077f42e22ad786c910e32db699f2d6ae1b22e7",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 3.073,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 180.195,
+     "end": 184.699,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1v94y1a7sk",
+   "cid": "1279897303",
+   "videoDuration": 839,
+   "stratum": "presumed-clean-interaction",
+   "order": "107bf5bf3409cffcd6fb6e672caf83f02b5b864c7b1a760130c6e1070fd8ff80",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 816.886,
+     "end": 820.133,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 829.254,
+     "end": 838,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 85.098,
+     "end": 108.97,
+     "category": "filler",
+     "state": "live"
+    },
+    {
+     "start": 108.97,
+     "end": 132.089,
+     "category": "intro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1tFZABAEXD",
+   "cid": "36089692843",
+   "videoDuration": 1206,
+   "stratum": "presumed-clean-interaction",
+   "order": "10c9f09d568b7cfb17dd27627b502fcac99cf5950879b249bdf0d083f282dec8",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 927.531,
+     "end": 930.906,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 1191.256,
+     "end": 1192.708,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 1192.708,
+     "end": 1205.0535,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1NoaHziEz1",
+   "cid": "32095275499",
+   "videoDuration": 287,
+   "stratum": "presumed-clean-interaction",
+   "order": "110af6c42520ec62a111779d19717324da46b4f8462129220c79eb3e2528ec57",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 283.879,
+     "end": 286.333,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 0,
+     "end": 2.677,
+     "category": "preview",
+     "state": "live"
+    },
+    {
+     "start": 2.677,
+     "end": 9.244,
+     "category": "intro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1Za4y1h7gS",
+   "cid": "211646369",
+   "videoDuration": 1874.007,
+   "stratum": "presumed-clean-interaction",
+   "order": "11237183fc6e46dce8bb28fa9acd1ad943abda98ce7df90ce7f4324f48903a05",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 10.072,
+     "end": 91.673,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 0,
+     "end": 10.072,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1rSoLBWEYi",
+   "cid": "37789110087",
+   "videoDuration": 916,
+   "stratum": "presumed-clean-interaction",
+   "order": "117d1d6cd64a1431a9e36ec4a4f71a9b1dca718453453ab7ee9f968af1c2505f",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 890.503,
+     "end": 894.795,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 905.328,
+     "end": 915.961,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1qNL16hEzR",
+   "cid": "38464062073",
+   "videoDuration": 1582,
+   "stratum": "presumed-clean-interaction",
+   "order": "118d584a3bdc6a3ffbb623964db766e322035885df977da0600843b33f0492dd",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 33.786,
+     "end": 41.034,
+     "category": "preview",
+     "state": "live"
+    },
+    {
+     "start": 1573.5,
+     "end": 1574.941,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1RA9uBSEVv",
+   "cid": "37208525183",
+   "videoDuration": 180,
+   "stratum": "presumed-clean-interaction",
+   "order": "11e5b53e27aa7b6f6c500938a86d732538b91e8d9fb3239e4bbdb6dfb635451c",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 7.126,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 169.626,
+     "end": 179.049,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1A2jx6REyn",
+   "cid": "39281690628",
+   "videoDuration": 1285,
+   "stratum": "presumed-clean-interaction",
+   "order": "122ecd38b50fb56a0f97a1674ff913fd32d89bf442d2a5f1709316e685604817",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 1262.062,
+     "end": 1284.481,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 0,
+     "end": 27.09,
+     "category": "preview",
+     "state": "live"
+    },
+    {
+     "start": 27.09,
+     "end": 37.689,
+     "category": "intro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1mt421A7nt",
+   "cid": "1520795711",
+   "videoDuration": 251.092,
+   "stratum": "presumed-clean-interaction",
+   "order": "1273b4deecd4746e397f52423b85cd3e072eed717dc350707ed57742273b6256",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 203.854,
+     "end": 221.488,
+     "category": "filler",
+     "state": "live"
+    },
+    {
+     "start": 227.954,
+     "end": 234.154,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 221.454,
+     "end": 227.954,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1Sf2RBWEjH",
+   "cid": "34554250979",
+   "videoDuration": 611,
+   "stratum": "presumed-clean-interaction",
+   "order": "12ff42d21c2b1d64300ca25836cdd1c47acf51ca4919ef485866c07b56bb1e2a",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 589.873,
+     "end": 592.984,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 602.063,
+     "end": 610.561,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1szveBtEGc",
+   "cid": "35085353881",
+   "videoDuration": 2868.198,
+   "stratum": "presumed-clean-interaction",
+   "order": "131018e901a7cc3a1046f0a1e8df1ac7a43bf757863efb6a309027abecca9274",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0.832,
+     "end": 67.103,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 2794.294,
+     "end": 2868.198,
+     "category": "filler",
+     "state": "live"
+    },
+    {
+     "start": 2789.158,
+     "end": 2794.294,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1iL73zXE7t",
+   "cid": "30263738512",
+   "videoDuration": 527,
+   "stratum": "presumed-clean-interaction",
+   "order": "13128aa2f1f8a8e88ad59c9ca9966ffdfbbaae9be78adee2baaea175d5d844a1",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 7.7,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 513.995,
+     "end": 526.366,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1wa4BzFEkq",
+   "cid": "33097712985",
+   "videoDuration": 231,
+   "stratum": "presumed-clean-interaction",
+   "order": "133c0033e35910d43fe01911b93dbe3bf22bb434928ff351bbce77b2b474fdd6",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 212.172,
+     "end": 217.977,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 217.661,
+     "end": 230,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 0,
+     "end": 20.456,
+     "category": "filler",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1FFVg6cEZt",
+   "cid": "38716049730",
+   "videoDuration": 1288,
+   "stratum": "presumed-clean-interaction",
+   "order": "138c5b87b75a9c31abd4277b9e893fee2c63390b5254d251bd833100617dac7c",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 1257.017,
+     "end": 1260.506,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 1261.893,
+     "end": 1264.453,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 1268.002,
+     "end": 1287.9275,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1yH4y1W7BG",
+   "cid": "1471473765",
+   "videoDuration": 963,
+   "stratum": "presumed-clean-interaction",
+   "order": "1391cf847adbb99209acf4c5f9a93fdbfdd86a90d310d381163d247a92ac7f31",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 11.71,
+     "end": 15.417,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 866.78,
+     "end": 875.287,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 949.306,
+     "end": 962.294,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 376.068,
+     "end": 383.639,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1snpFzEEpN",
+   "cid": "32382259136",
+   "videoDuration": 675,
+   "stratum": "presumed-clean-interaction",
+   "order": "13b79ac9cc7b0a23a1cca62f88a8b83cef7235ad040829e574a10428c60e2639",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 11.276,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 18.354,
+     "end": 26.133,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 671.323,
+     "end": 674.533,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1Mp4JzWE3y",
+   "cid": "32968936041",
+   "videoDuration": 263,
+   "stratum": "presumed-clean-interaction",
+   "order": "13ebfed8c286173ee3e670f83a25db4d9e9d243a455bad7c7202ee19e41c8d4f",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 8.699,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 255.389,
+     "end": 262.12985,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1ru8h6aEG4",
+   "cid": "41195931761",
+   "videoDuration": 606,
+   "stratum": "presumed-clean-interaction",
+   "order": "13f4766c9f07330c1ba4b838c771cd74377b39a8db6759e113a7306c6fcf313c",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 579.49,
+     "end": 584.879,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 590.352,
+     "end": 605.781,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1m2ZUBtEEL",
+   "cid": "36135635537",
+   "videoDuration": 930,
+   "stratum": "presumed-clean-interaction",
+   "order": "13fd5e0afc993cafd016789bd35b58e1bbfc3b173b2a8d99f55b9b12cc2a5ca9",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 36.671,
+     "end": 94.781,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 0,
+     "end": 13.515,
+     "category": "intro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV13G72zkErQ",
+   "cid": "30280648828",
+   "videoDuration": 2751,
+   "stratum": "presumed-clean-interaction",
+   "order": "142abec07d4377b890f33883fe62f31092a0e2b153bff2bf4a25134090dca6ba",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 34.481,
+     "end": 43.491,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 2728.617,
+     "end": 2735.148,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 2735.148,
+     "end": 2750.074,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV16L411g7o5",
+   "cid": "432632023",
+   "videoDuration": 1520.362,
+   "stratum": "presumed-clean-interaction",
+   "order": "1430ef283e683d5896be0bc5e518153822ad374a34bde31b07c1efe5b15285e3",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 4.093,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 4.093,
+     "end": 50.687,
+     "category": "preview",
+     "state": "live"
+    },
+    {
+     "start": 50.687,
+     "end": 57.758,
+     "category": "intro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1YEVDzJEoW",
+   "cid": "29874915711",
+   "videoDuration": 222,
+   "stratum": "presumed-clean-interaction",
+   "order": "149677c5d17ae89da67a3335f7a5ee3732f8d495e0773d7d20e45c4a2130563f",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 7.674,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 208.835,
+     "end": 221.133,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1wGzkBXEsd",
+   "cid": "35578120425",
+   "videoDuration": 2106.733,
+   "stratum": "presumed-clean-interaction",
+   "order": "15228fa92fd56d77b556f3b057927d967e2d584c520ddc65d5926adff6347b7f",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 29.633,
+     "end": 42.333,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 42.333,
+     "end": 57.267,
+     "category": "intro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV16mFCzgE8t",
+   "cid": "35882405449",
+   "videoDuration": 1366,
+   "stratum": "presumed-clean-interaction",
+   "order": "152f092d7af39f410100ec8425fddff5d3d322ff642a7c7817d8f5173ef9e4cd",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 1355.412,
+     "end": 1365.88,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 43.81,
+     "end": 49.391,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV11q2tY5EwA",
+   "cid": "26254705114",
+   "videoDuration": 680,
+   "stratum": "presumed-clean-interaction",
+   "order": "15303d872e16ae4dc432bf5209e7e9d21eb9e4d68fea8a49656ee2b26c7bae5f",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 22.095,
+     "end": 25.478,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 246.424,
+     "end": 250.393,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 670.868,
+     "end": 679.044,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1Co7KzJE22",
+   "cid": "30250828840",
+   "videoDuration": 2751,
+   "stratum": "presumed-clean-interaction",
+   "order": "15432e0f662384089319c0427f62f9fa610affb44e00c9fa42e5532237a02e9e",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 2728.617,
+     "end": 2735.148,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 2735.148,
+     "end": 2750.074,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 34.481,
+     "end": 43.491,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1sJySBfE9g",
+   "cid": "33495188525",
+   "videoDuration": 601,
+   "stratum": "presumed-clean-interaction",
+   "order": "154e9a8bd36e0388f443533147378f028cfa4257ec2171aac3f0f585a5f3e3c1",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 567.662,
+     "end": 580.953,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 585.73,
+     "end": 600.181,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1oK4JzPEia",
+   "cid": "32968147894",
+   "videoDuration": 302,
+   "stratum": "presumed-clean-interaction",
+   "order": "154ed27a92cab9a8fc051c99c24d02766c610f4d06fc132db74216bf85c625aa",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 275.777,
+     "end": 280.904,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 286.966,
+     "end": 301.001,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1WCxXeyEFL",
+   "cid": "26127106764",
+   "videoDuration": 1264,
+   "stratum": "presumed-clean-interaction",
+   "order": "157af647182e8689d5e0abcd130d0094f05834e4b9208a058f0489e96596c9fd",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 3.823,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 1253.32,
+     "end": 1263.2,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV114421U75X",
+   "cid": "1655227093",
+   "videoDuration": 2663,
+   "stratum": "presumed-clean-interaction",
+   "order": "15be9e5e06c28ba3ced1198276f2e7acc1e11223f6664aba2a568d9a82c8d874",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 2550.228,
+     "end": 2643.816,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 2644.887,
+     "end": 2663,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV19H4y1M7z2",
+   "cid": "1547522866",
+   "videoDuration": 634,
+   "stratum": "presumed-clean-interaction",
+   "order": "15cd53f4a59ca35e47abf8ea8d90b600cc35c173eea8c5d88eec4c71621559f2",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 3.684,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 582.915,
+     "end": 593.909,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 610.016,
+     "end": 633.561,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1wDPKz7EbA",
+   "cid": "36441558942",
+   "videoDuration": 483,
+   "stratum": "presumed-clean-interaction",
+   "order": "1607ca7921845cfb42a90f146415777f5b6b108b8f56c7e769c840e1659da9e1",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 463.999,
+     "end": 467.733,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 470.858,
+     "end": 482.081,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1Rs2MBcEGY",
+   "cid": "33787281600",
+   "videoDuration": 312,
+   "stratum": "presumed-clean-interaction",
+   "order": "16194a95b886e3ba47e6901021c675d6f4fe08e7e86c94b40b5c027f0f65479b",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 7.223,
+     "end": 10.559,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 308.346,
+     "end": 311.6,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1C6FazLEeC",
+   "cid": "35840196950",
+   "videoDuration": 405,
+   "stratum": "presumed-clean-interaction",
+   "order": "161c63026aad5fe6e564eae50cd11e83bf621ac6988dd4bb23e9c84d73dd8ebf",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 24.088,
+     "end": 32.036,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 396.786,
+     "end": 404.7,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1Ks2RBmEjU",
+   "cid": "34553005074",
+   "videoDuration": 741,
+   "stratum": "presumed-clean-interaction",
+   "order": "162f79f51d6db6e4562f98e8678340d6fa4f62f55e9db40ef3586bbea549ea84",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 4.726,
+     "category": "filler",
+     "state": "live"
+    },
+    {
+     "start": 721.767,
+     "end": 728.632,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1zuXpBFE4R",
+   "cid": "36995072627",
+   "videoDuration": 303.166,
+   "stratum": "presumed-clean-interaction",
+   "order": "16a30077df6981802e044355ea5231ddcfb3e375c7f203aec922032dfa97d51d",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 12.814,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 287.131,
+     "end": 303.15,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1opWnzhEPE",
+   "cid": "33161154340",
+   "videoDuration": 776,
+   "stratum": "presumed-clean-interaction",
+   "order": "16c5dcdc9be2cb39b5cb46889b3dfea8e2ec9abca0c85d594ae4376eb9f3df0e",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 19.212,
+     "category": "preview",
+     "state": "live"
+    },
+    {
+     "start": 771.918,
+     "end": 775.599,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV16PgN63ENk",
+   "cid": "40899774687",
+   "videoDuration": 305,
+   "stratum": "presumed-clean-interaction",
+   "order": "16debe661f48fa7d31066650c73324bad08f7064120e93eea3e12b9caed4e355",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 47.058,
+     "end": 55.382,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 173.093,
+     "end": 185.53,
+     "category": "filler",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1VzHWz8EXy",
+   "cid": "32770623346",
+   "videoDuration": 927,
+   "stratum": "presumed-clean-interaction",
+   "order": "16e219f38a30e48c3dc54cf63cb147bfd6bd7246d9299eb0f30c05052eab7a5e",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 918.751,
+     "end": 926.07965,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 14.987,
+     "end": 18.46,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1N1mqBPEAP",
+   "cid": "34733295454",
+   "videoDuration": 1041.56,
+   "stratum": "presumed-clean-interaction",
+   "order": "171bb278ad0d7674149984d15cc530e1fa5702e82463e6a40fdc5eeb626e7bf2",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 1038.92,
+     "end": 1041.56,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 131.065,
+     "end": 133.521,
+     "category": "intro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV19cGC6yEnJ",
+   "cid": "38641337489",
+   "videoDuration": 842,
+   "stratum": "presumed-clean-interaction",
+   "order": "17220fe0192b97823d15ecf9a7d455e376aef502faecc184fd7c227095479463",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 823.584,
+     "end": 826.661,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 835.887,
+     "end": 841.741,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1QHcfzKEAT",
+   "cid": "36620601223",
+   "videoDuration": 415.166,
+   "stratum": "presumed-clean-interaction",
+   "order": "17410e41211a2e46f7fa26dd550f9a8c08ef10066162b8f87d888936b77fa4b9",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 68.568,
+     "end": 71.009,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 397.379,
+     "end": 405.251,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 405.251,
+     "end": 415.166,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1WwRPY8EUR",
+   "cid": "28721547147",
+   "videoDuration": 266,
+   "stratum": "presumed-clean-interaction",
+   "order": "17607180e885bd767fd8153d5862933a3306f63207d53a1b2f83f06c00827456",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 259.729,
+     "end": 265.697,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 0,
+     "end": 7.222,
+     "category": "preview",
+     "state": "live"
+    },
+    {
+     "start": 7.222,
+     "end": 12.226,
+     "category": "intro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1PK411L7qb",
+   "cid": "173114900",
+   "videoDuration": 375,
+   "stratum": "presumed-clean-interaction",
+   "order": "179193c0746e571cf184897a8dbbbafd74e05924e26fedbfe56052c9acea98e1",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 354.041,
+     "end": 373.701,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 0,
+     "end": 4.395,
+     "category": "intro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV18H4y1c7F3",
+   "cid": "1647319248",
+   "videoDuration": 541,
+   "stratum": "presumed-clean-interaction",
+   "order": "17935d3dcb29eddecf4a38646f4313b77927a2fb0a2ccba0f182b230274166a5",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 36.831,
+     "end": 46.543,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 519.3,
+     "end": 539.999,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 0,
+     "end": 5.283,
+     "category": "intro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1yW4y1N7uh",
+   "cid": "936011576",
+   "videoDuration": 513,
+   "stratum": "presumed-clean-interaction",
+   "order": "18612be5a351ad1e22c4ca7afa52c817df5e9b36612eb629037b78e1b6995137",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 497.725,
+     "end": 512.599,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 189.907,
+     "end": 204.805,
+     "category": "filler",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1GdVGz6EMo",
+   "cid": "29751836743",
+   "videoDuration": 496,
+   "stratum": "presumed-clean-interaction",
+   "order": "19192cdbc11bd47b125845b3c7858f3494ae8362f125e8086d5df216e95b0f20",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 68.3,
+     "end": 82.623,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 437.71,
+     "end": 445.664,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1nfCfYSE5A",
+   "cid": "26322996649",
+   "videoDuration": 291.366,
+   "stratum": "presumed-clean-interaction",
+   "order": "192215f0f4a1fae532bc44e3fc1d215feb6bf3fd916c535b389e7761576f836b",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 283.235,
+     "end": 291.366,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 266.737,
+     "end": 283.235,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1gr4y1976e",
+   "cid": "1252904451",
+   "videoDuration": 1442,
+   "stratum": "presumed-clean-interaction",
+   "order": "19279e83e488239ca164af00ba6d6f4637856d5cdcf5ecd4488d639dee9172a8",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 19.065,
+     "end": 24.612,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 1350.438,
+     "end": 1358.423,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1ZDcSzsEKG",
+   "cid": "36672440515",
+   "videoDuration": 180,
+   "stratum": "presumed-clean-interaction",
+   "order": "196df523fd22e0e373b103ada08926963c8afca902667d288fa869aba78264aa",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 7.105,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 169.852,
+     "end": 179.188,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1d9Nae9ERp",
+   "cid": "28319025793",
+   "videoDuration": 1190,
+   "stratum": "presumed-clean-interaction",
+   "order": "1997972f37a3245bbba17f346d3a695fad72fb80168d9bec226830da3addd98b",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 1167.087,
+     "end": 1190,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 0.003,
+     "end": 40.442,
+     "category": "preview",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV11kgpzEE4t",
+   "cid": "31213815295",
+   "videoDuration": 8853,
+   "stratum": "presumed-clean-interaction",
+   "order": "19afcfba466d74232e7ee370e2fb6b51703376a426940e578a1561ade0acaa17",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 102.902,
+     "category": "preview",
+     "state": "live"
+    },
+    {
+     "start": 102.892,
+     "end": 131.009,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1tXMU66Ep6",
+   "cid": "40639922735",
+   "videoDuration": 864,
+   "stratum": "presumed-clean-interaction",
+   "order": "19b2d3ba19c4481c07b8e7cb5aea5ea19d6457d2aee91402b8f6ada0b09b3338",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 856.322,
+     "end": 863.058,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 75.254,
+     "end": 80.528,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1GWPNeqEkv",
+   "cid": "28518909620",
+   "videoDuration": 889,
+   "stratum": "presumed-clean-interaction",
+   "order": "19d06a72b6f6860ddd08b555d9087b86ae5f5a62619dc6e6eea6af5f17b16c19",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 20.74,
+     "category": "preview",
+     "state": "live"
+    },
+    {
+     "start": 32,
+     "end": 36.454,
+     "category": "preview",
+     "state": "live"
+    },
+    {
+     "start": 20.739,
+     "end": 32.372,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 345.381,
+     "end": 350.058,
+     "category": "preview",
+     "state": "live"
+    },
+    {
+     "start": 869.927,
+     "end": 876.523,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 876.306,
+     "end": 888.921,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1Fd4y1Z7gQ",
+   "cid": "809092378",
+   "videoDuration": 1104.103,
+   "stratum": "presumed-clean-interaction",
+   "order": "19eacafc9abdf1ae82079a2dae75e62f7160334fd1f73f380230714a6b5c80f6",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 9.531,
+     "end": 78.412,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 967.744,
+     "end": 1064.066,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 0,
+     "end": 9.531,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1ZHXNYmE7E",
+   "cid": "28970125341",
+   "videoDuration": 483,
+   "stratum": "presumed-clean-interaction",
+   "order": "1a2aa7be7217eebd14c755cb9cffc4a93ddcd0f7320ee302073116949fe43fd6",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 44.8,
+     "end": 49.485,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 462.735,
+     "end": 482.301,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1vLYEeHEKk",
+   "cid": "500001644840246",
+   "videoDuration": 904,
+   "stratum": "presumed-clean-interaction",
+   "order": "1a36b5c9e14ff11b9203488ccdbd9259daf1b537b5dd6f4beff2739b28c6ec1c",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 19.623,
+     "end": 31.711,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 882.245,
+     "end": 890.069,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1yirUB7EPs",
+   "cid": "35435709393",
+   "videoDuration": 186,
+   "stratum": "presumed-clean-interaction",
+   "order": "1a9a0a3b80bf088d104b12c583449350ed298b302f2092e821015f7bb0c3c7d4",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 1.817,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 178.256,
+     "end": 180.018,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1n4HZziEQd",
+   "cid": "32374720427",
+   "videoDuration": 1276,
+   "stratum": "presumed-clean-interaction",
+   "order": "1ab198636e7240753c8ce5b87522f46e4a03fcb8070439a1edf1e1eb0bb8af2b",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 1214.7,
+     "end": 1246.1,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 1265.1,
+     "end": 1275.48,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1BNmJBqEVn",
+   "cid": "34621031210",
+   "videoDuration": 1227,
+   "stratum": "presumed-clean-interaction",
+   "order": "1aea447012bf8a8aba6aaa7520949ef34986c0d95ce6780a6645bb9e6d6453c1",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 37.047,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 979.038,
+     "end": 983.933,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV14JFseTE45",
+   "cid": "28152760345",
+   "videoDuration": 859,
+   "stratum": "presumed-clean-interaction",
+   "order": "1aece7f107e4be0abd972ee3781b223896515417594d184a84132cb2dc52a2af",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 848.898,
+     "end": 858.661,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 17.799,
+     "end": 29.614,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 840.405,
+     "end": 844.174,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1UDcbesE3L",
+   "cid": "27869120634",
+   "videoDuration": 849,
+   "stratum": "presumed-clean-interaction",
+   "order": "1b498f2feb9d99e0aba69877b4cb027d0522c939e0024a3c6cd0eeda77f1c358",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 831.544,
+     "end": 835.178,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 839.307,
+     "end": 848.541,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1BY411x786",
+   "cid": "549646808",
+   "videoDuration": 1016,
+   "stratum": "presumed-clean-interaction",
+   "order": "1b898bad983c28bfdc2c0f890ecd8226f2de78eb70fd98f6bce189af9f23070e",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 1010.482,
+     "end": 1015.44,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 0,
+     "end": 2.451,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 599.9,
+     "end": 601.775,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1mLxuzWEyn",
+   "cid": "32856015950",
+   "videoDuration": 523,
+   "stratum": "presumed-clean-interaction",
+   "order": "1b92be7d3b9bf03c022b854797197ae5c224f9c0d9b459b5ba6a7edccff22876",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 11.163,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 424.537,
+     "end": 522.2,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1EyE1zREy1",
+   "cid": "29974922457",
+   "videoDuration": 945,
+   "stratum": "presumed-clean-interaction",
+   "order": "1b9594e99e2c007aa59fbcf4df248ad34b0da9a56f89dc5d30fab8496e1708b0",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 876.298,
+     "end": 932.084,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 934.177,
+     "end": 944.6,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 0,
+     "end": 21.448,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 403.641,
+     "end": 471.47,
+     "category": "intro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1G8oSBKEnQ",
+   "cid": "37811717922",
+   "videoDuration": 916,
+   "stratum": "presumed-clean-interaction",
+   "order": "1ba14b4f1c5ac50f4400d3cbe36a27b6f5695146a6f8e73177fcabec2edf0d78",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 890.503,
+     "end": 894.795,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 905.328,
+     "end": 915.961,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1Rf421i7yz",
+   "cid": "1662687518",
+   "videoDuration": 469.056,
+   "stratum": "presumed-clean-interaction",
+   "order": "1baeaf2a1263d07d2c8d35c512660aa5a44374defbe2ac6f137f838f8aef0a8c",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 463.284,
+     "end": 469.033,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 454.122,
+     "end": 463.284,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1KnNu6EExM",
+   "cid": "39882458764",
+   "videoDuration": 212,
+   "stratum": "presumed-clean-interaction",
+   "order": "1bb72e69b718190bfc6a109c241b8745d97022c8774c6836adff8c0257b48f6f",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 10,
+     "end": 25,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 5,
+     "end": 15,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV19mGo6SE8a",
+   "cid": "38608372911",
+   "videoDuration": 3927,
+   "stratum": "presumed-clean-interaction",
+   "order": "1bccc6ad4bdd3f2bd6df577bad6b38a81c6485e78700e2720970be67ad03a2a2",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 3877.647,
+     "end": 3911.613,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 3866.097,
+     "end": 3873.015,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV18E421A7Zx",
+   "cid": "1613792779",
+   "videoDuration": 417.783,
+   "stratum": "presumed-clean-interaction",
+   "order": "1bf3675b478721ff9ff30c50140b44a0b75c59e9c2d1b27057ad8e75f823f1c2",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 4.913,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 373.274,
+     "end": 375.706,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 65.399,
+     "end": 70.777,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1G9UWB5EL2",
+   "cid": "34186202385",
+   "videoDuration": 585,
+   "stratum": "presumed-clean-interaction",
+   "order": "1c2704c60344d8e4d01798536a19371a30ddf4f89474084472fa1ddadb0a5225",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 12.841,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 570.282,
+     "end": 584.554,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1ujcWe5E9R",
+   "cid": "27801813992",
+   "videoDuration": 332,
+   "stratum": "presumed-clean-interaction",
+   "order": "1c880053b17b34328aa7eeb7b724a9d7bd6669c832c915fccf253a62ada95a30",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 319.83,
+     "end": 326.929,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 111.233,
+     "end": 117.709,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 16.06,
+     "end": 28.546,
+     "category": "intro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1NXTQ65E1m",
+   "cid": "39699549488",
+   "videoDuration": 812,
+   "stratum": "presumed-clean-interaction",
+   "order": "1caa74174848ebb46b622ac2f49a83f70983fc7df9cbf752c2f4cf24d7c944f0",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 793.52,
+     "end": 800.535,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 805.805,
+     "end": 811.901,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV136x5zkEa4",
+   "cid": "32875218036",
+   "videoDuration": 1082,
+   "stratum": "presumed-clean-interaction",
+   "order": "1cac6c648256dab9662034ab79996815027957eb192bc62e24a0df8a1a1bed6c",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 15.022,
+     "category": "preview",
+     "state": "live"
+    },
+    {
+     "start": 415.908,
+     "end": 419.463,
+     "category": "filler",
+     "state": "live"
+    },
+    {
+     "start": 869.312,
+     "end": 876.414,
+     "category": "filler",
+     "state": "live"
+    },
+    {
+     "start": 791.674,
+     "end": 798.535,
+     "category": "filler",
+     "state": "live"
+    },
+    {
+     "start": 286.372,
+     "end": 293.372,
+     "category": "filler",
+     "state": "live"
+    },
+    {
+     "start": 1063.267,
+     "end": 1066.534,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 306.905,
+     "end": 312.133,
+     "category": "filler",
+     "state": "live"
+    },
+    {
+     "start": 462.584,
+     "end": 464.357,
+     "category": "filler",
+     "state": "live"
+    },
+    {
+     "start": 0,
+     "end": 1.372,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 1060.444,
+     "end": 1081.2448,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 431.943,
+     "end": 437.291,
+     "category": "filler",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1bC4y1T7nm",
+   "cid": "1383900541",
+   "videoDuration": 972.208,
+   "stratum": "presumed-clean-interaction",
+   "order": "1ccdfba7467a41a0c55e84608543d6b63d86db57b51794d4f80829bb3e7105a5",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 9.34,
+     "category": "preview",
+     "state": "live"
+    },
+    {
+     "start": 951.321,
+     "end": 972.208,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV146h8zxEAx",
+   "cid": "31440308062",
+   "videoDuration": 352,
+   "stratum": "presumed-clean-interaction",
+   "order": "1ccf03ab33513a3a3c78932b2f48ca97ad96b9ee174cfe83e4b23bf3e10acc3c",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 10.767,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 341.682,
+     "end": 351.8,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1tyxoe8EjE",
+   "cid": "26130580993",
+   "videoDuration": 438,
+   "stratum": "presumed-clean-interaction",
+   "order": "1d44031250cea3765680f110d48f2fdf8d35b4789fefb5c80ee0b735f5676f80",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 124.901,
+     "end": 126.143,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 244.489,
+     "end": 245.703,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 257.485,
+     "end": 262.828,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1hYYyz5Enn",
+   "cid": "31778932783",
+   "videoDuration": 300.001,
+   "stratum": "presumed-clean-interaction",
+   "order": "1d45289715071dd85ef69a48d5c07a7a3da4aebcd286034a75a711eb4b8357c5",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 216.133,
+     "end": 220.833,
+     "category": "filler",
+     "state": "live"
+    },
+    {
+     "start": 235.167,
+     "end": 237.967,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1nBK2zvErm",
+   "cid": "30740971644",
+   "videoDuration": 1024,
+   "stratum": "presumed-clean-interaction",
+   "order": "1d5da081214f15ff51cf466a7032eafa06db429d2afb26091de93eef206aa2a0",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 1002.879,
+     "end": 1007.255,
+     "category": "filler",
+     "state": "live"
+    },
+    {
+     "start": 1007.255,
+     "end": 1015.533,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1rM9nYiEoV",
+   "cid": "28690350357",
+   "videoDuration": 347.647,
+   "stratum": "presumed-clean-interaction",
+   "order": "1da32009128ae65b3f61cf496872a653dcf8b9fc679dc9dc59a154b803dbecad",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 27.354,
+     "end": 43.048,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 0,
+     "end": 25.853,
+     "category": "preview",
+     "state": "live"
+    },
+    {
+     "start": 253.532,
+     "end": 308.834,
+     "category": "filler",
+     "state": "live"
+    },
+    {
+     "start": 170.117,
+     "end": 172.119,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 335.543,
+     "end": 347.647,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1Nf55zgEXP",
+   "cid": "29870919607",
+   "videoDuration": 1558,
+   "stratum": "presumed-clean-interaction",
+   "order": "1dd0bf110171679fbaf2f9322add119e3ffe721013c0dcd844de51353299e10f",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 398.97,
+     "end": 405.451,
+     "category": "filler",
+     "state": "live"
+    },
+    {
+     "start": 24.498,
+     "end": 41.553,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 0,
+     "end": 41.553,
+     "category": "preview",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1J3FmznEXp",
+   "cid": "35952593606",
+   "videoDuration": 760.761,
+   "stratum": "presumed-clean-interaction",
+   "order": "1df611ea7e1926ff0f309327b66d76abf85c0e58616a1685bc070d73211d00fa",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 738.729,
+     "end": 746.149,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 751.011,
+     "end": 760.761,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1fT4y1n7RL",
+   "cid": "1405957187",
+   "videoDuration": 702.8,
+   "stratum": "presumed-clean-interaction",
+   "order": "1e05287c14691d7261d0021d4ed0c469d5dd2920df493cdb231a8893816df5e4",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 390.691,
+     "end": 396.795,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 677.505,
+     "end": 683.102,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 49.017,
+     "end": 57.963,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 687.506,
+     "end": 703.041,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV12DP1egERt",
+   "cid": "28229503926",
+   "videoDuration": 785,
+   "stratum": "presumed-clean-interaction",
+   "order": "1e7f6ceca03e71c92a844e9c2ba1638f3b5b9def614a1c650e38d616bc101e19",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 727.31,
+     "end": 769.51,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 253.289,
+     "end": 308.276,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 771.071,
+     "end": 784.766,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 0,
+     "end": 19.161,
+     "category": "intro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1WEFdzmE4L",
+   "cid": "35976972530",
+   "videoDuration": 835,
+   "stratum": "presumed-clean-interaction",
+   "order": "1ef1f53e3a1de832339608af71dfc0e962fc48c563ed2f68ed95875d5bd0a8ed",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 9.781,
+     "end": 16.521,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 824.23,
+     "end": 834.883,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1rBGi6KEnD",
+   "cid": "38552276564",
+   "videoDuration": 709,
+   "stratum": "presumed-clean-interaction",
+   "order": "1f132869a021eed78e4598ff0de23f6d10f720213a258c186c694d49ee69dd9d",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 693.168,
+     "end": 700.005,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 702.194,
+     "end": 708.681,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV11gdUYdEan",
+   "cid": "29356067724",
+   "videoDuration": 2382.785,
+   "stratum": "presumed-clean-interaction",
+   "order": "1f3715b215aeacd7b37bfd7858f895753ee08384908bca511dd4fb4dccbd1ac8",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 10.035,
+     "category": "filler",
+     "state": "live"
+    },
+    {
+     "start": 10.035,
+     "end": 18.019,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1w18cziEQ4",
+   "cid": "31234985252",
+   "videoDuration": 989,
+   "stratum": "presumed-clean-interaction",
+   "order": "1f4b4558f94594b9ac3267c985c864952e3684c064c89e5da40e5890ab9c9c23",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 960.962,
+     "end": 970.944,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 976.415,
+     "end": 988.361,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1Ax416TErx",
+   "cid": "41404858682",
+   "videoDuration": 640,
+   "stratum": "presumed-clean-interaction",
+   "order": "1f525a29ca6da6ef670d5e475c280c48a7a94e97613dfa25efd7e003811f9f58",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 617.956,
+     "end": 622.855,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 628.316,
+     "end": 639.801,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV19dKPekESy",
+   "cid": "28382267086",
+   "videoDuration": 502,
+   "stratum": "presumed-clean-interaction",
+   "order": "1f9c1800eaff173e4676ab05f295b0093622c905198829c2f3930db8e9dab462",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 16.493,
+     "end": 37.547,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 488.47,
+     "end": 496.76,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV16urDBCEug",
+   "cid": "35442459518",
+   "videoDuration": 309,
+   "stratum": "presumed-clean-interaction",
+   "order": "1fa31073ca5f4e94d85cab096dc5b1b032a70d4993e8a9e6be0fcbecb38c4509",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 298.762,
+     "end": 308.133,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 0,
+     "end": 10.463,
+     "category": "intro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1wW1gB2EzJ",
+   "cid": "33566295894",
+   "videoDuration": 961,
+   "stratum": "presumed-clean-interaction",
+   "order": "1fa55bccb8beb54e14dac7ad5840d5d28cd0fa6c3c512c1cfb9fea479ec324e0",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 935.074,
+     "end": 940.605,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 945.697,
+     "end": 960.481,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1aJPsznEaJ",
+   "cid": "36496540582",
+   "videoDuration": 634,
+   "stratum": "presumed-clean-interaction",
+   "order": "1fb6beaa84cd917a10ef80e108154e6a2ae95ed2cce4ea6d8a4a7cade83d52a8",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 628.588,
+     "end": 633.52,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 88.26,
+     "end": 95.126,
+     "category": "intro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV132FHzhE4T",
+   "cid": "35886204915",
+   "videoDuration": 299.316,
+   "stratum": "presumed-clean-interaction",
+   "order": "20631144335eeb86c78c5e8b650047d09ac2b9541c9f533da080b47349753934",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 285.85,
+     "end": 299.316,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 0,
+     "end": 51.8,
+     "category": "preview",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1en4AzSEjQ",
+   "cid": "32996589818",
+   "videoDuration": 186,
+   "stratum": "presumed-clean-interaction",
+   "order": "20662bda15f4ef05bec5dc51788e152342e7e2f2059e9c597eb45393ef04a9c2",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 5.864,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 181.563,
+     "end": 185.233,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV18HZ7B5E1P",
+   "cid": "36060136426",
+   "videoDuration": 204,
+   "stratum": "presumed-clean-interaction",
+   "order": "206cfa2e4d904ee5cd24d367cb6c80fc5c2c2201b965f43d90507fd692759c78",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 7.129,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 194.217,
+     "end": 203.22081,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV144421U7aX",
+   "cid": "1614324382",
+   "videoDuration": 1123,
+   "stratum": "presumed-clean-interaction",
+   "order": "2071f1902d18d7b7919c422805295e9a186d1f0d0fd5d0e1d45bbf3707e7fdd0",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 999.379,
+     "end": 1007.833,
+     "category": "filler",
+     "state": "live"
+    },
+    {
+     "start": 55.747,
+     "end": 80.485,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1w5abzEEJG",
+   "cid": "32179879985",
+   "videoDuration": 326,
+   "stratum": "presumed-clean-interaction",
+   "order": "20720dcdb8125322904307d41138d3910fe678af513679498f5e2fea0f02b269",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 3.779,
+     "category": "preview",
+     "state": "live"
+    },
+    {
+     "start": 319.019,
+     "end": 321.299,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1G975zsEnb",
+   "cid": "30215441335",
+   "videoDuration": 655,
+   "stratum": "presumed-clean-interaction",
+   "order": "20757ec222329704d43efb50a06f8ee519bae6a5ea10d166b0d960dcd728bb64",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 45.331,
+     "end": 48.433,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 316.641,
+     "end": 328.519,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 647.628,
+     "end": 654.381,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV136Lq6vE93",
+   "cid": "38448464530",
+   "videoDuration": 186.581,
+   "stratum": "presumed-clean-interaction",
+   "order": "20818b4f72dc6de484fd50f0a46ab7b4089c46b19f2d577f7ed84d47aa71a1cd",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 15.003,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 166.729,
+     "end": 168.762,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1MfCRBCEb6",
+   "cid": "34049952145",
+   "videoDuration": 1114,
+   "stratum": "presumed-clean-interaction",
+   "order": "209f1bf7fe0bda1ac78ec5f65f855a6b98393f066c6c21817674bcc510567039",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 1073.147,
+     "end": 1077.976,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 1103.292,
+     "end": 1113.321,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1Gi4y1c7KE",
+   "cid": "281654389",
+   "videoDuration": 1161,
+   "stratum": "presumed-clean-interaction",
+   "order": "21081964e338fc89fe8dcfd192d7b71aaac1e692091a85ff4ffea704ce36a994",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 4.718589,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 1148.6344,
+     "end": 1157.5924,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1PBy5BfEva",
+   "cid": "34095367315",
+   "videoDuration": 658,
+   "stratum": "presumed-clean-interaction",
+   "order": "213456a90c6b0436a07650ed00c376d64cbfa9ee0a37011b9ba4448e09226e4d",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 636.606,
+     "end": 641.277,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 645.957,
+     "end": 657.561,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1PF41187y3",
+   "cid": "451858824",
+   "videoDuration": 3058,
+   "stratum": "presumed-clean-interaction",
+   "order": "2161977c7f9d92c577959e1aafc5b1d64d50b53282f56f2fd671bac4b2a318a4",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 22.159,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 61.143,
+     "end": 90.006,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 1167.155,
+     "end": 1177.404,
+     "category": "filler",
+     "state": "live"
+    },
+    {
+     "start": 3030.6572,
+     "end": 3044.9463,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 3044.8462,
+     "end": 3057.501,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1aan1zDEsq",
+   "cid": "32939378164",
+   "videoDuration": 641.7,
+   "stratum": "presumed-clean-interaction",
+   "order": "216933d4c0ec494a95238b128118b25ff70d88ab97a4675f6a704a9718d2190e",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 629.36,
+     "end": 638.252,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 638.51,
+     "end": 641.7,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1m5CYY9EB1",
+   "cid": "27529711419",
+   "videoDuration": 203,
+   "stratum": "presumed-clean-interaction",
+   "order": "21b3a655883b93e9c73b5e2e5acc1299284d175401f2a1d1a1905341ba75c184",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 183.784,
+     "end": 187.643,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 8.978783,
+     "end": 14.627174,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 192.40915,
+     "end": 202.061,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1V6y2YMEEF",
+   "cid": "26453213808",
+   "videoDuration": 706,
+   "stratum": "presumed-clean-interaction",
+   "order": "21ce6d545b821a130f98bc76d65ec41fee3c35b5e3847009b0ffcb8fb25dbb5f",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 679.49,
+     "end": 684.388,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 694.233,
+     "end": 705.341,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1rq4y1k7SH",
+   "cid": "485389214",
+   "videoDuration": 832,
+   "stratum": "presumed-clean-interaction",
+   "order": "21d71ffa4942412413a8a946f902711ad0c59c38e8640d72fe92aa77e4eb59bf",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 818.96,
+     "end": 832,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 812.073,
+     "end": 818.96,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1yi42167zh",
+   "cid": "1628310834",
+   "videoDuration": 386,
+   "stratum": "presumed-clean-interaction",
+   "order": "21ed64074ba9e83009aedcfb933dd7f79a027e95ab5f4e95292c92ce93b48e77",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 366.872,
+     "end": 372.562,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 375.13,
+     "end": 384.936,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 0,
+     "end": 16.894,
+     "category": "preview",
+     "state": "live"
+    },
+    {
+     "start": 16.112,
+     "end": 28.79,
+     "category": "intro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV11cnCzPE7K",
+   "cid": "32731565260",
+   "videoDuration": 775,
+   "stratum": "presumed-clean-interaction",
+   "order": "22040713cb71aac6e9f8b8f4ad5ce0667874138cac551f211b519762f37f5032",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 756.561,
+     "end": 759.735,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 763.456,
+     "end": 774.083,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 12.753,
+     "end": 15.761,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1m541197Wq",
+   "cid": "720162545",
+   "videoDuration": 1191,
+   "stratum": "presumed-clean-interaction",
+   "order": "221199fae21d93d84d84968f2653f59e76e5b3dfd7676dde3c865be4ecaf3a51",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 19.245,
+     "end": 21.389,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 937.641,
+     "end": 945.61,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1GnFnz8EAq",
+   "cid": "35878537739",
+   "videoDuration": 512,
+   "stratum": "presumed-clean-interaction",
+   "order": "225128bfb282c5a57304d8d82f6f19238488d2aa932e5e2494ee6a8d968515c1",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 497.846,
+     "end": 498.58,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 506.936,
+     "end": 511.3675,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 0,
+     "end": 1.952,
+     "category": "intro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1PecszcEgu",
+   "cid": "35981492379",
+   "videoDuration": 1548,
+   "stratum": "presumed-clean-interaction",
+   "order": "22697639534a1aa7496006178e502e4dd8de7ffce4e8c8ca36229bdccd227d36",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 47.495,
+     "end": 76.199,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 1495.106,
+     "end": 1547.491,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV16sBQBrEm2",
+   "cid": "34975319095",
+   "videoDuration": 550,
+   "stratum": "presumed-clean-interaction",
+   "order": "22760f94e63ec3ff7e68ace23781c783620472fbf60e9c7e62cc21db1da88b0d",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 19.486,
+     "end": 36.737,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 536.073,
+     "end": 541.889,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 524.445,
+     "end": 530.149,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 24.5,
+     "end": 35.5,
+     "category": "intro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1ADEK6MEt6",
+   "cid": "38945032238",
+   "videoDuration": 938,
+   "stratum": "presumed-clean-interaction",
+   "order": "228750309eb3728e3d1137df57977f1fa0f31363a6d07b81a21b96eb22dc0bd0",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 925.544,
+     "end": 929.708,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 8.933,
+     "end": 23.644,
+     "category": "intro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1Jb4y1p7ct",
+   "cid": "552266800",
+   "videoDuration": 362.367,
+   "stratum": "presumed-clean-interaction",
+   "order": "22bb2100bc2ee265907b74a040b45f8379f5c3f71aec48567f2b5f649523f415",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 51.394,
+     "category": "preview",
+     "state": "live"
+    },
+    {
+     "start": 51.591,
+     "end": 61.685,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1fb4y1L7eH",
+   "cid": "1358966746",
+   "videoDuration": 610,
+   "stratum": "presumed-clean-interaction",
+   "order": "22d56edd7bb54fbdcc18923efd2b44640f2c3f6c6a7d48881df0556149b8c1ae",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 21.095,
+     "category": "preview",
+     "state": "live"
+    },
+    {
+     "start": 21.095,
+     "end": 23.386,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 593.018,
+     "end": 603.716,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 603.7156,
+     "end": 609.641,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1DBbyzKESs",
+   "cid": "31260083658",
+   "videoDuration": 861,
+   "stratum": "presumed-clean-interaction",
+   "order": "22da2bd21ff24b413798791460b8d041a82da8c4c23191772ce1bf15d039fd2b",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 855.671,
+     "end": 860.299,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 0,
+     "end": 3.123,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 48.133,
+     "end": 52.756,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 844.673,
+     "end": 852.038,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV12oUKBEEfe",
+   "cid": "34213791064",
+   "videoDuration": 631,
+   "stratum": "presumed-clean-interaction",
+   "order": "231070173cf224668f8e63ceb769d0700f6dd60a481779f7327ced0823be0902",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 604.727,
+     "end": 607.877,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 618.615,
+     "end": 630.601,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV13hMcz8EU3",
+   "cid": "30455170536",
+   "videoDuration": 818.48,
+   "stratum": "presumed-clean-interaction",
+   "order": "2318746bd682a8cbc5b3a1f496b06a152040a0fc02ca8fa32054ab3502266631",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 2.889,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 814.916,
+     "end": 818.48,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 802.344,
+     "end": 806.573,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV12qbPzyEb2",
+   "cid": "31605129311",
+   "videoDuration": 397,
+   "stratum": "presumed-clean-interaction",
+   "order": "231c3364bdc30d6adf0d66b7b6c6f97b80f726533ea05c61d32856843e77a328",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 8.402,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 391.092,
+     "end": 396.183,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1QPcEzxEQp",
+   "cid": "36039492034",
+   "videoDuration": 224,
+   "stratum": "presumed-clean-interaction",
+   "order": "23245f477788c8b873399d579a378cd9733316fa865f4e455b9264d79cfc190c",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 5.93,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 219.849,
+     "end": 223.499,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1MJhpe7EqR",
+   "cid": "1618861411",
+   "videoDuration": 2857.446,
+   "stratum": "presumed-clean-interaction",
+   "order": "235c7ce0d2fb82a19e91208b14f1bb53cbaf0fac827384649f6e7a3943eb2f3f",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 93.956,
+     "end": 134.656,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 1206.123,
+     "end": 1211.523,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1CceUz1Ei4",
+   "cid": "31982356818",
+   "videoDuration": 631,
+   "stratum": "presumed-clean-interaction",
+   "order": "23bae8f585da8123455ed80144f096df9ff70ce2c39fcbf967a99ee953da8066",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 605.76,
+     "end": 616.356,
+     "category": "preview",
+     "state": "live"
+    },
+    {
+     "start": 616.356,
+     "end": 619,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 622.2,
+     "end": 630.041,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1tLNozTEpC",
+   "cid": "30585326279",
+   "videoDuration": 494,
+   "stratum": "presumed-clean-interaction",
+   "order": "23cdb1ea3ed4064463d70f53604ffdfa2253fd56918d18f8ebcc28c4e7ca340c",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 6.639,
+     "category": "preview",
+     "state": "live"
+    },
+    {
+     "start": 6.639,
+     "end": 83.368,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 83.368,
+     "end": 86.075,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV11XmXBCEBJ",
+   "cid": "34713897152",
+   "videoDuration": 527,
+   "stratum": "presumed-clean-interaction",
+   "order": "24195d4199a8580786032fcf19cb43e175aabea0ed5c3030cfec34bf73dfc629",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 34.414,
+     "end": 50.106,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 0,
+     "end": 16.274,
+     "category": "preview",
+     "state": "live"
+    },
+    {
+     "start": 16.274,
+     "end": 34.414,
+     "category": "intro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1w9HQz9EDW",
+   "cid": "32293585428",
+   "videoDuration": 509.12,
+   "stratum": "presumed-clean-interaction",
+   "order": "242b2b5078d16fe3ca7fa8e8153e44d42485afd91600e80f30c893238fd1fd86",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 14.833,
+     "end": 18.1,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 3.7,
+     "end": 8.7,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 18.1,
+     "end": 32.7,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1oTEwzcExa",
+   "cid": "29945367069",
+   "videoDuration": 644,
+   "stratum": "presumed-clean-interaction",
+   "order": "243afd6e3b31e1bfd7c35a1bf458868bbaeda4c3cf6d90a601b8485b88d90ce6",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 639.555,
+     "end": 643.233,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 0,
+     "end": 4.612,
+     "category": "preview",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV12KC5BoEAU",
+   "cid": "34015675524",
+   "videoDuration": 602,
+   "stratum": "presumed-clean-interaction",
+   "order": "2474d62d564afc50d2da4b4ee324810bf89ba2498f19816580d20609101d14e4",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 566.083,
+     "end": 574.792,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 589.17,
+     "end": 601.661,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV14fYXzbEd5",
+   "cid": "31855217863",
+   "videoDuration": 883,
+   "stratum": "presumed-clean-interaction",
+   "order": "249f1d166781ea4068e91f734503f566e633d9b5aedd88b0a2d9cf7f3195330a",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 23.942,
+     "end": 27.427,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 874.931,
+     "end": 882.04,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1WLkkBhEkc",
+   "cid": "33918946170",
+   "videoDuration": 846,
+   "stratum": "presumed-clean-interaction",
+   "order": "24b9627da142f460773538bca9153d1f74353e39bb3e50b32d2a1de3ab3f515e",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 36.25,
+     "end": 43.7,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 148,
+     "end": 154.84,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 826.4,
+     "end": 831.4,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 835,
+     "end": 845.2719,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV18k4y137bM",
+   "cid": "1213194260",
+   "videoDuration": 487.295,
+   "stratum": "presumed-clean-interaction",
+   "order": "24c369da1e064d26198f7e0bbb0165cf1e17665a247e7d2782b089eb5e4df45c",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 9.356,
+     "end": 20.831,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 211.115,
+     "end": 219.754,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1dngozhEaw",
+   "cid": "30753165151",
+   "videoDuration": 1876,
+   "stratum": "presumed-clean-interaction",
+   "order": "24ce27fd5c741eb352f8fcfe750f24709fb6cd53a93954e0f16cdc37a69bd6df",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 1873.533,
+     "end": 1875.466,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 0,
+     "end": 8.649,
+     "category": "intro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV13Yaf6qEzm",
+   "cid": "42346547420",
+   "videoDuration": 743,
+   "stratum": "presumed-clean-interaction",
+   "order": "24ef878b7d7ca90f938b9b3a0a8bc49a788077087d1a6760b640ead958237b8e",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 2.397,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 730.9,
+     "end": 732.913,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 735.757,
+     "end": 742.727,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1NGPdz4ERy",
+   "cid": "36584427300",
+   "videoDuration": 918,
+   "stratum": "presumed-clean-interaction",
+   "order": "2518b305369535622284add57c8189090fc487fa81a3780d671332180cfd365f",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 881.886,
+     "end": 887.698,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 908.265,
+     "end": 917.941,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV13eraByELD",
+   "cid": "35334391329",
+   "videoDuration": 298.701,
+   "stratum": "presumed-clean-interaction",
+   "order": "257971b51eb912db177411c521a4bc52e946c8e5f3e711a84ba71071dccb7fff",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 289.833,
+     "end": 292.562,
+     "category": "padding",
+     "state": "live"
+    },
+    {
+     "start": 292.562,
+     "end": 298.701,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 0,
+     "end": 9.312,
+     "category": "intro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1UFzgB6E6a",
+   "cid": "35569403432",
+   "videoDuration": 1066,
+   "stratum": "presumed-clean-interaction",
+   "order": "25940dae9466ba1696175d3f571ba76b3fb31630967a93b6346750775aca70b6",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 55.042,
+     "end": 97.645,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 86.64,
+     "end": 95.488,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 991.597,
+     "end": 1063.361,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1nsWizLE63",
+   "cid": "33115865745",
+   "videoDuration": 487,
+   "stratum": "presumed-clean-interaction",
+   "order": "25d94b2123988a59e6e788a24d577a3183bfc1294755f3de67eb3d4619ff1f72",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 484.832,
+     "end": 486.433,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 0,
+     "end": 15.635,
+     "category": "preview",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1Q89hBrEbg",
+   "cid": "37993055021",
+   "videoDuration": 591,
+   "stratum": "presumed-clean-interaction",
+   "order": "263c539b902a28563c68c4b63ecd4e37697f762cb2dfaa19bbcc3e0eb1566a3c",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 560.368,
+     "end": 574.28,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 578.669,
+     "end": 590.941,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1Mje7zNEnZ",
+   "cid": "31908499080",
+   "videoDuration": 463,
+   "stratum": "presumed-clean-interaction",
+   "order": "2651344e9b0cf82018573df1893de00377056b367c66dda168ab982b22d48223",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 7.661,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 449.195,
+     "end": 462.466,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1PuUoBsECf",
+   "cid": "34349516019",
+   "videoDuration": 269,
+   "stratum": "presumed-clean-interaction",
+   "order": "2671ba65e125c46c8c66b70a71f95dacae2be32b2ec5666bed64b52665931bd8",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 13.134,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 253.838,
+     "end": 268.184,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV14XtSzME7H",
+   "cid": "31631347278",
+   "videoDuration": 748,
+   "stratum": "presumed-clean-interaction",
+   "order": "2671bc52f396cdc4221e470a37744ae59da7fd8c4d6e8ec8b06586bb47be7770",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 29.565,
+     "end": 36.194,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 721.863,
+     "end": 727.21,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 36.194,
+     "end": 60.504,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 729.505,
+     "end": 747.12,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1qyfJBcEFE",
+   "cid": "36197958116",
+   "videoDuration": 448.399,
+   "stratum": "presumed-clean-interaction",
+   "order": "2684a4870a69581501597aa194aa75d7671b7ce4140ccda2c2766033ff15a68b",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 30.302,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 60.977,
+     "end": 74.548,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 361.776,
+     "end": 368.145,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 371.2,
+     "end": 441.066,
+     "category": "padding",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1bSeszRE8J",
+   "cid": "31927044405",
+   "videoDuration": 1051,
+   "stratum": "presumed-clean-interaction",
+   "order": "26cb0ff33108cf4771a089e9083bb85854558a7da6c9528ea2bcee61d6ede600",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 11.135,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 895.487,
+     "end": 1050.3,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1DRrHBJECJ",
+   "cid": "35382233435",
+   "videoDuration": 227,
+   "stratum": "presumed-clean-interaction",
+   "order": "26fa6522812e44c32bced43c9ad8a20a5c982e6bdb699317770d8281d31906a7",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 8.438,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 219.903,
+     "end": 226.51,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1rQQzBrEAC",
+   "cid": "36937796511",
+   "videoDuration": 1006,
+   "stratum": "presumed-clean-interaction",
+   "order": "270bed2ea3be6556d696ead632fc0c5b596cf14691db27156060e830eee95b9c",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 69.367,
+     "end": 72.871,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 316.408,
+     "end": 320.687,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 463.611,
+     "end": 467.969,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 730.565,
+     "end": 734.63,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 978.2,
+     "end": 985.08,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 989.9,
+     "end": 1006.279,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 0,
+     "end": 9.669,
+     "category": "intro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1gu41177vu",
+   "cid": "1239389531",
+   "videoDuration": 843,
+   "stratum": "presumed-clean-interaction",
+   "order": "27119288b66d162600f726ea981d44cf7ef7233a7ef556554be5d4e30cd6ff08",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 692.181,
+     "end": 701.156,
+     "category": "filler",
+     "state": "live"
+    },
+    {
+     "start": 821.672,
+     "end": 842.341,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV12z4y1E7Xf",
+   "cid": "1189781743",
+   "videoDuration": 413,
+   "stratum": "presumed-clean-interaction",
+   "order": "274643179f13bb54d7682227aa6d5f6b0e165418a3a4620b745ab59bee70d808",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 381.689,
+     "end": 387.227,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 392.332,
+     "end": 412.441,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1QYVpzKE8S",
+   "cid": "29824060236",
+   "videoDuration": 593.788,
+   "stratum": "presumed-clean-interaction",
+   "order": "2755ec3059c0712a7656513f25941a1f2ae4d0e96209b24cba70b1ac947b0a1d",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 443.733,
+     "end": 593.788,
+     "category": "filler",
+     "state": "live"
+    },
+    {
+     "start": 0,
+     "end": 9.9,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1fX4y1a7DC",
+   "cid": "1196859144",
+   "videoDuration": 1030,
+   "stratum": "presumed-clean-interaction",
+   "order": "2767391c495004943b736c17ef7ab4658f16a8937e08348243daa1eaa4e23c43",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 4.529,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 1009.268,
+     "end": 1029.261,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 1014.682,
+     "end": 1029.261,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV16aMCzfEmG",
+   "cid": "30485974351",
+   "videoDuration": 1048,
+   "stratum": "presumed-clean-interaction",
+   "order": "276954e6104cbbe0e3a784e1fa39dd9cdd89e47cb3635c625d3ac292fb7045c8",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 1037,
+     "end": 1047.733,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 0,
+     "end": 7.101,
+     "category": "intro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1VyyUYVEMq",
+   "cid": "26455706821",
+   "videoDuration": 1215.615,
+   "stratum": "presumed-clean-interaction",
+   "order": "277953534b819a07c7b7c5c87a6dec0c6846d9c4fa9a0989c36a0c9cf1e87dff",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 10.641,
+     "end": 20.262,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 1209.257,
+     "end": 1215.552,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1rQ4y1V7oB",
+   "cid": "1359041713",
+   "videoDuration": 815,
+   "stratum": "presumed-clean-interaction",
+   "order": "27844225a0766c6aca0430bb135069b18397bf6d2b98d8d42c9ac1d2108461cd",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 7.119,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 7.119,
+     "end": 19.895,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1tpbCztEaA",
+   "cid": "31253924834",
+   "videoDuration": 260,
+   "stratum": "presumed-clean-interaction",
+   "order": "279ad8a437ea100603d8de98ff4aefffa8b50f0593ee35516abf1cce89a1f268",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 9.602,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 252.485,
+     "end": 259.233,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV16QkoBAEtj",
+   "cid": "33876280997",
+   "videoDuration": 1229,
+   "stratum": "presumed-clean-interaction",
+   "order": "27a4bf68eb9217a396560062dabf1c45cb0d7c982797f1f05b206f7ff6044c22",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 154.78,
+     "end": 159.994,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 303.643,
+     "end": 308.898,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 83.587,
+     "end": 90.759,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 152.419,
+     "end": 154.78,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 331.31,
+     "end": 334.138,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 342.656,
+     "end": 351.804,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 579.749,
+     "end": 585.077,
+     "category": "intro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV19yFcz3E1D",
+   "cid": "35825126533",
+   "videoDuration": 225.399,
+   "stratum": "presumed-clean-interaction",
+   "order": "27ca307228130effae98117158c3d159ef95fcedd95e92a291fc7b4ce686d5fd",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 36.333,
+     "end": 46.667,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 126.8,
+     "end": 130.633,
+     "category": "filler",
+     "state": "live"
+    },
+    {
+     "start": 205.633,
+     "end": 212.167,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 220.7,
+     "end": 225.399,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1KYf2BWEBw",
+   "cid": "36261724528",
+   "videoDuration": 678,
+   "stratum": "presumed-clean-interaction",
+   "order": "27d9937aeeaf25f8364a617a633c09c3589b18a09f002a83f085e16a14eafb2a",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 659.526,
+     "end": 664.182,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 667.448,
+     "end": 677.881,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1SFW1zWEqS",
+   "cid": "33235796436",
+   "videoDuration": 2065,
+   "stratum": "presumed-clean-interaction",
+   "order": "27e3f557c6842ba1926744a1ecd76bd71b74b85dcfa6bf3f3772fdfe18dec06e",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 851.177,
+     "end": 2065,
+     "category": "padding",
+     "state": "live"
+    },
+    {
+     "start": 0,
+     "end": 100,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 760.21,
+     "end": 851.177,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 851,
+     "end": 2064.4,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1WEJnz8E3V",
+   "cid": "30088236870",
+   "videoDuration": 1035,
+   "stratum": "presumed-clean-interaction",
+   "order": "27ecf396e6a5e016660a89f93cf906300261f667c9103bfa816903e2817d0472",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 1013.171,
+     "end": 1018.953,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 1008.488,
+     "end": 1034.901,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 0,
+     "end": 5.484,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 1025.724,
+     "end": 1029.9,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV12udNYqEBW",
+   "cid": "29320481027",
+   "videoDuration": 878,
+   "stratum": "presumed-clean-interaction",
+   "order": "27f787854f113dfd83e17fd112545f130a60ebc37cd597fe8727610c9f70d933",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 343.57,
+     "end": 403.686,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 0,
+     "end": 22.868,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 814.422,
+     "end": 863.643,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 865.25,
+     "end": 877.9,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1WC36zvExG",
+   "cid": "30893476939",
+   "videoDuration": 1515,
+   "stratum": "presumed-clean-interaction",
+   "order": "280b5705f8a136851f3f0af622a1bb8398113854d68ac535fc96ed92af88b4a7",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 1.365,
+     "end": 111.237,
+     "category": "preview",
+     "state": "live"
+    },
+    {
+     "start": 104,
+     "end": 109.8,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 1484.037,
+     "end": 1493.204,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 1493.171,
+     "end": 1514.361,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1Ekm7BeEEf",
+   "cid": "34694496580",
+   "videoDuration": 268,
+   "stratum": "presumed-clean-interaction",
+   "order": "2810776c386f80ca975565e0963271f19c1f1fe92acd2833e410e047f911935d",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 260.609,
+     "end": 267.4,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 0,
+     "end": 10.704,
+     "category": "intro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1XG5j6uEx6",
+   "cid": "38231934794",
+   "videoDuration": 1070,
+   "stratum": "presumed-clean-interaction",
+   "order": "281ed75b0a8e2366726c11af003f23c48df71ba00cbe9b594bad89fb612a6eaa",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 1055.793,
+     "end": 1060.662,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 1063.884,
+     "end": 1069.841,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1PuyuB5EQM",
+   "cid": "34147864246",
+   "videoDuration": 427,
+   "stratum": "presumed-clean-interaction",
+   "order": "28409b61dcaaf5dd3a367faa588bfd40017beeff0f86e06f5ae7b80695eed180",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 52.409,
+     "end": 56.431,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 0,
+     "end": 9.382,
+     "category": "preview",
+     "state": "live"
+    },
+    {
+     "start": 417.944,
+     "end": 421.981,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 415.299,
+     "end": 416.587,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1HHu1zME1z",
+   "cid": "31129470643",
+   "videoDuration": 345,
+   "stratum": "presumed-clean-interaction",
+   "order": "284fccc54e1432e7d41ffd2430ecbdda3083447f05fb72626beee0bf66d71ede",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 76.078,
+     "end": 83.116,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 74.219,
+     "end": 76.111,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 26.546,
+     "end": 29.026,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1tPFQzrEaw",
+   "cid": "35964849782",
+   "videoDuration": 736,
+   "stratum": "presumed-clean-interaction",
+   "order": "28c1a14ed290bbd4d37d7a2618416a1af4f7db093c5bb10c214517328332a5f5",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 732.443,
+     "end": 735.366,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 23.71,
+     "end": 27.119,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 0,
+     "end": 9.537,
+     "category": "intro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV18Zq6BxEWf",
+   "cid": "34867580923",
+   "videoDuration": 698,
+   "stratum": "presumed-clean-interaction",
+   "order": "28c676db09aa638719f02168dfcb0557424e0180428b1c463abbeab857da2b2e",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 5.812,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 693.344,
+     "end": 697.133,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1k4btzzEuE",
+   "cid": "31726374450",
+   "videoDuration": 603,
+   "stratum": "presumed-clean-interaction",
+   "order": "28d4a3d9a5fa3edca0373138fe2627f7642ba2d4c6e2f34a9757438dfe68c2e8",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 453.322,
+     "end": 602.999,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 0,
+     "end": 11.26,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1DKN3z1EWr",
+   "cid": "36550674675",
+   "videoDuration": 673,
+   "stratum": "presumed-clean-interaction",
+   "order": "29fc74fa26dd42a99d9b612baaae2ad77336b05aaffdef9653df7ccfc7c0f3ba",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 3.363,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 662.1,
+     "end": 672.939,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV14YaFzkE9P",
+   "cid": "32104451934",
+   "videoDuration": 675,
+   "stratum": "presumed-clean-interaction",
+   "order": "2a021a7f1da7f20c9ae1687f1ea05caef03ae7d4f4a7262f7a3623fdd4c1c9e2",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 11.1,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 483,
+     "end": 674.533,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1hFN8zYEpp",
+   "cid": "30529621921",
+   "videoDuration": 225,
+   "stratum": "presumed-clean-interaction",
+   "order": "2a02428a73b19249177aaad53a27b48a478ce2da7325cdc3cf0c4e8cac3e17a0",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 10.095,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 217.953,
+     "end": 224.42062,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1sNNSeHEbM",
+   "cid": "28296872580",
+   "videoDuration": 587,
+   "stratum": "presumed-clean-interaction",
+   "order": "2a269e5c8fc11ff2a167e424245bc8e40faa400870a7284677ca054b5c99c3a2",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 3.114,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 93.529,
+     "end": 97.698,
+     "category": "filler",
+     "state": "live"
+    },
+    {
+     "start": 121.776,
+     "end": 127.477,
+     "category": "filler",
+     "state": "live"
+    },
+    {
+     "start": 203.413,
+     "end": 324.282,
+     "category": "filler",
+     "state": "live"
+    },
+    {
+     "start": 4.532,
+     "end": 10.946,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 566.484,
+     "end": 586.641,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1sYcwzaEFE",
+   "cid": "35914186761",
+   "videoDuration": 541,
+   "stratum": "presumed-clean-interaction",
+   "order": "2a27dc4c7d82af5701536dc68f19cdad3975b5dbaca80a0b77917bf3a2f475ee",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 514.578,
+     "end": 524.146,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 525.543,
+     "end": 540.467,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1xz4y1B7ED",
+   "cid": "1147650884",
+   "videoDuration": 465,
+   "stratum": "presumed-clean-interaction",
+   "order": "2a5d6891769967e48bbd51567452ade54dcfddb10738f6e2a8106840834f4f5c",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 444.191,
+     "end": 464.221,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 437.943,
+     "end": 441.124,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 0,
+     "end": 17.796,
+     "category": "preview",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1XD1xBVEfu",
+   "cid": "33731382510",
+   "videoDuration": 692,
+   "stratum": "presumed-clean-interaction",
+   "order": "2a7925d9f3587bd475f958ffe12a8d10a2d777cd19e705cb5b6f4e2f1443dcd4",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 670.68,
+     "end": 681.991,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 686.306,
+     "end": 691.241,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV115gS6GEcK",
+   "cid": "40218330991",
+   "videoDuration": 356.667,
+   "stratum": "presumed-clean-interaction",
+   "order": "2a7a9c4f1c44675b1eb3f6b7ed4306194a670b4592ab8f120d51dd51ba67520f",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 353.234,
+     "end": 356.667,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 349.532,
+     "end": 353.233,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1WVULBzECL",
+   "cid": "34165296081",
+   "videoDuration": 550,
+   "stratum": "presumed-clean-interaction",
+   "order": "2aacb9f86cab3b0ad0d6128110b5d14c11c656cd32c6488dbb6d4bd34999f0f1",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 10.116,
+     "end": 11.312,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 545.327,
+     "end": 549.133,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV17XVtzZEHn",
+   "cid": "29830284611",
+   "videoDuration": 496.266,
+   "stratum": "presumed-clean-interaction",
+   "order": "2abc5826423ee642de633b1ce4397b4345b27838de8830a4fcad92dfb9c3572a",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 479.006,
+     "end": 484.581,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 486.286,
+     "end": 496.266,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1yNgn6dEM7",
+   "cid": "40868515231",
+   "videoDuration": 197.899,
+   "stratum": "presumed-clean-interaction",
+   "order": "2ad1bf81ee1c5a73db5f91974b410762e4758a4dd54a79617bd4a6daf61bacf3",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 194.233,
+     "end": 197.899,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 157.1,
+     "end": 194.233,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1D4AEztE2p",
+   "cid": "36833136496",
+   "videoDuration": 608.633,
+   "stratum": "presumed-clean-interaction",
+   "order": "2aebbcc68253c8809ad3091d6c311a961a215e9d0bdd26ebbcea1db64586371c",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 596.539,
+     "end": 598.712,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 598.712,
+     "end": 608.633,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 50.224,
+     "end": 52.922,
+     "category": "intro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV13uZZYKEH3",
+   "cid": "29234106006",
+   "videoDuration": 547,
+   "stratum": "presumed-clean-interaction",
+   "order": "2b5dfdb936619af1f0455b735dfe482c5f74ebc16a7feeb2e6e11a344910902e",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 8,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 529.343,
+     "end": 546.366,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1Yucaz8EYM",
+   "cid": "35999122395",
+   "videoDuration": 674,
+   "stratum": "presumed-clean-interaction",
+   "order": "2b92d5bfdeaa67124c97365e9bc673f629db5a768079d18662db4fd20654b3ad",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 43.201,
+     "end": 54.3,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 668.49,
+     "end": 674.201,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 642.4,
+     "end": 666.6,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1rY4y127K9",
+   "cid": "1026441300",
+   "videoDuration": 647,
+   "stratum": "presumed-clean-interaction",
+   "order": "2ba1b8f7030c7b5e6a05a327901c0ff9907caa188eae2caad7a059332662976f",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 621.557,
+     "end": 630.334,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 630.2553,
+     "end": 645.981,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1vY411T7L4",
+   "cid": "752975778",
+   "videoDuration": 367,
+   "stratum": "presumed-clean-interaction",
+   "order": "2babd9d3d8e8291025cd508a064656d2a0bc8ef751adeba9c69c1e167efcd25e",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 26.64,
+     "end": 33.16,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 361.533,
+     "end": 366.56,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1BSQcBbEVK",
+   "cid": "37393007996",
+   "videoDuration": 332.733,
+   "stratum": "presumed-clean-interaction",
+   "order": "2c100e8617cd8645f12bf864c31ab43329f33c27131ce18c04388ef4c32b3ba2",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 7.254,
+     "end": 26.559,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 272.583,
+     "end": 332.733,
+     "category": "padding",
+     "state": "live"
+    },
+    {
+     "start": 259.5,
+     "end": 272.653,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1RjTazjEvS",
+   "cid": "30400908283",
+   "videoDuration": 1678,
+   "stratum": "presumed-clean-interaction",
+   "order": "2c36870a8273b9c1900514955604a0b2850e7c9c76b64a4bceb6e7dae7c45db6",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 1654.656,
+     "end": 1661.846,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 1654.656,
+     "end": 1677.441,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 0,
+     "end": 9.4,
+     "category": "intro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1KC5KzEERS",
+   "cid": "29855450173",
+   "videoDuration": 1038,
+   "stratum": "presumed-clean-interaction",
+   "order": "2c646213dc023331993bfdd6a8774610f20ea8a31d51b3bc641d9079c3ad4a88",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 23.88,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 328.318,
+     "end": 382.934,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 0,
+     "end": 30.26,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 0,
+     "end": 30.15,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 1026.005,
+     "end": 1037,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 975.304,
+     "end": 1023.942,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 0,
+     "end": 30.17,
+     "category": "intro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1Si42167cg",
+   "cid": "1663475825",
+   "videoDuration": 1192,
+   "stratum": "presumed-clean-interaction",
+   "order": "2caec7b49972b0b91d4f79b046139b822d50ea4db8741e8e41783b94a79508cb",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 930.371,
+     "end": 934.302,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 0,
+     "end": 5,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1MQC6YkETx",
+   "cid": "27548519902",
+   "videoDuration": 1051,
+   "stratum": "presumed-clean-interaction",
+   "order": "2cb68683ef80f86ddc46f2d5b6ea34ee3adb477255fb21f0ee7c1a048566ef14",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 19.501,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 358.499,
+     "end": 394.51,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 330.168,
+     "end": 340.638,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 1005.989,
+     "end": 1035.596,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 1037.824,
+     "end": 1051,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1BqiFB9EQ3",
+   "cid": "35141192959",
+   "videoDuration": 483,
+   "stratum": "presumed-clean-interaction",
+   "order": "2ccd9efa3b3cc601e85c668aebe3a5e44233e5b078e761b7ca8a572d1856fc52",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 472.239,
+     "end": 482.733,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 11.605,
+     "end": 13.165,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1JFNm67EXs",
+   "cid": "39914242340",
+   "videoDuration": 858,
+   "stratum": "presumed-clean-interaction",
+   "order": "2cfeeac9f28724e48277ccb17a4e42ab4aa7b7d92ef813eb431c360ba5e20b4e",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 61.693,
+     "end": 66.887,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 848.338,
+     "end": 858.241,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 21.85,
+     "end": 26.85,
+     "category": "intro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1WUejzWEeL",
+   "cid": "31908825003",
+   "videoDuration": 963,
+   "stratum": "presumed-clean-interaction",
+   "order": "2d08b313e1fe19cadd150fb84276daf1530c2ef33de53620ebec3fe7feb81734",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 11.155,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 812.04,
+     "end": 962.533,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1YWBHYnEVR",
+   "cid": "26942769760",
+   "videoDuration": 979.788,
+   "stratum": "presumed-clean-interaction",
+   "order": "2d27cb6ed2ad4b5d082052fb0512260551ca729508462a89d820bef9451d9636",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 58.496,
+     "end": 73.408,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 0,
+     "end": 58.496,
+     "category": "filler",
+     "state": "live"
+    },
+    {
+     "start": 293.619,
+     "end": 307.612,
+     "category": "filler",
+     "state": "live"
+    },
+    {
+     "start": 383.582,
+     "end": 389.43,
+     "category": "filler",
+     "state": "live"
+    },
+    {
+     "start": 503.591,
+     "end": 506.898,
+     "category": "filler",
+     "state": "live"
+    },
+    {
+     "start": 573.567,
+     "end": 579.424,
+     "category": "filler",
+     "state": "live"
+    },
+    {
+     "start": 579.424,
+     "end": 627.807,
+     "category": "filler",
+     "state": "live"
+    },
+    {
+     "start": 702.505,
+     "end": 727.816,
+     "category": "filler",
+     "state": "live"
+    },
+    {
+     "start": 795.249,
+     "end": 797.633,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 827.534,
+     "end": 837.059,
+     "category": "filler",
+     "state": "live"
+    },
+    {
+     "start": 838.301,
+     "end": 850.3,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 850.88,
+     "end": 979.719,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 631.928,
+     "end": 634.428,
+     "category": "intro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1oLiKBAExR",
+   "cid": "35093282949",
+   "videoDuration": 520,
+   "stratum": "presumed-clean-interaction",
+   "order": "2d73b9dcdf0516d99d6f40935d3a70fb0859cd31b25a09675e94bb6edd502f80",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 170.988,
+     "end": 179.49,
+     "category": "filler",
+     "state": "live"
+    },
+    {
+     "start": 514.507,
+     "end": 520.309,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV16AqdBEEVn",
+   "cid": "34829239947",
+   "videoDuration": 836,
+   "stratum": "presumed-clean-interaction",
+   "order": "2d768e208a53b399db8e4188b81915225e9a66acd60d979a7f8cfc764b2ba68b",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 22.897,
+     "end": 27.19,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 833.377,
+     "end": 835.933,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 0,
+     "end": 8.979,
+     "category": "intro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1aSybBmEMG",
+   "cid": "33517208247",
+   "videoDuration": 972,
+   "stratum": "presumed-clean-interaction",
+   "order": "2de5283bc7c926f80a7417f05f8794989dd0ca952d525d4f6a17c616a209a53e",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 3.171,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 966.57,
+     "end": 971.001,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 959.808,
+     "end": 962.615,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1Fw411g72G",
+   "cid": "1399214449",
+   "videoDuration": 242,
+   "stratum": "presumed-clean-interaction",
+   "order": "2dfa449ee2c1d2f1e1e18fb49bd10314b17e4e0d6406d7ff4dbdc9ba5fc40f84",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 6.668,
+     "end": 15.505,
+     "category": "filler",
+     "state": "live"
+    },
+    {
+     "start": 232.186,
+     "end": 238.152,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1U7411j79U",
+   "cid": "153233538",
+   "videoDuration": 389,
+   "stratum": "presumed-clean-interaction",
+   "order": "2e1a9af6abc12b456710ae21a4471e647a02336d65e780fc9fe23f15de47f7de",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 9,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 362.735,
+     "end": 374.085,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 374.085,
+     "end": 389,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1ScSgBKEdW",
+   "cid": "34313735660",
+   "videoDuration": 1426,
+   "stratum": "presumed-clean-interaction",
+   "order": "2e6ff0ef193a509639b12c905792988120c27c48e450aec404b65be071a3e8c0",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 850.862,
+     "end": 1314.319,
+     "category": "filler",
+     "state": "live"
+    },
+    {
+     "start": 0,
+     "end": 3.986,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 1405.535,
+     "end": 1424.296,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 1402.464,
+     "end": 1424.301,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1yrRsYWEoa",
+   "cid": "28764146634",
+   "videoDuration": 1059,
+   "stratum": "presumed-clean-interaction",
+   "order": "2e75b7e664a2166e2a7e46d20754ecd9fefca3f7c8aeb698a07dd195af7a773f",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 947.563,
+     "end": 955.886,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 1032.019,
+     "end": 1058.421,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 0,
+     "end": 5.229,
+     "category": "intro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1SDcbesENs",
+   "cid": "27869055977",
+   "videoDuration": 849,
+   "stratum": "presumed-clean-interaction",
+   "order": "2e980fe0b36310f82f8c752966d6ea1d138a7808c1ed03dfb5314ef56af44d60",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 831.544,
+     "end": 835.178,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 839.307,
+     "end": 848.541,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1tGVS6sE69",
+   "cid": "38746394158",
+   "videoDuration": 554.73334,
+   "stratum": "presumed-clean-interaction",
+   "order": "2ec6199ffdab263a02254c9efcc21d9de6d54a8e6869a2ef3a464fdca30ba7fc",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 476.2,
+     "end": 481.445,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 548.842,
+     "end": 554.73334,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1aM4m1277v",
+   "cid": "1612843298",
+   "videoDuration": 680,
+   "stratum": "presumed-clean-interaction",
+   "order": "2f07b80d396b00af8e8474e2de927d2d01f1a99ea52dced3725b710f5f6c6c04",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 661.511,
+     "end": 672.092,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 674.099,
+     "end": 679.0048,
+     "category": "filler",
+     "state": "live"
+    },
+    {
+     "start": 15.59,
+     "end": 19.136,
+     "category": "intro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1hfo9YHELp",
+   "cid": "29164244922",
+   "videoDuration": 373.636,
+   "stratum": "presumed-clean-interaction",
+   "order": "2f60c77b751c13587f7e0528c3406b6b0227b3fec8c4398ee513a18b1932bc42",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 41.879,
+     "end": 48.848,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 365.773,
+     "end": 373.632,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 224.411,
+     "end": 232.211,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 42,
+     "end": 48.833,
+     "category": "intro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1LLsYeuEqR",
+   "cid": "25985158301",
+   "videoDuration": 1362,
+   "stratum": "presumed-clean-interaction",
+   "order": "2fd011c36b889629d5cda524e017baf188efa90becb96e78250b3a3ac02a77d2",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 4.697,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 1345.327,
+     "end": 1349.572,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1Zi4BzxEix",
+   "cid": "33099353150",
+   "videoDuration": 1344,
+   "stratum": "presumed-clean-interaction",
+   "order": "3051b4b281ea39ff0230aea2aaaf2cd717e31df30661e73f4a6d616fcae6b962",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 1313.624,
+     "end": 1317.201,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 1335.472,
+     "end": 1343.781,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1ufDiBjEqX",
+   "cid": "37318757010",
+   "videoDuration": 665,
+   "stratum": "presumed-clean-interaction",
+   "order": "30b6a1bba025028678218bd3114a223b0536661fa783f95eec322bc830fc25f5",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 633.607,
+     "end": 639.68,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 651.051,
+     "end": 664.981,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1ceBvBhEa2",
+   "cid": "35000946325",
+   "videoDuration": 621,
+   "stratum": "presumed-clean-interaction",
+   "order": "30c8cc09f3c6ebfe53625baef14ff11a5f3229f32287c5d7109762f25e3fc1a2",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 601.826,
+     "end": 609.443,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 612.656,
+     "end": 620.661,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1j3QvBWEm3",
+   "cid": "37495115036",
+   "videoDuration": 1686,
+   "stratum": "presumed-clean-interaction",
+   "order": "30d55820be1513fefafdb95428dcafcafb80c24d2d828d22d30864e0713451f8",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 22.183,
+     "category": "preview",
+     "state": "live"
+    },
+    {
+     "start": 1670.237,
+     "end": 1679.898,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1Rz421R7gj",
+   "cid": "1442493485",
+   "videoDuration": 550.4215,
+   "stratum": "presumed-clean-interaction",
+   "order": "31aa9a2d0e56db231aa8605aceb5cbdca091575eadaa1596c0576d1e14d88edf",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 529.221,
+     "end": 534.128,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 529.221,
+     "end": 550.399,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 0,
+     "end": 10.867,
+     "category": "filler",
+     "state": "live"
+    },
+    {
+     "start": 338.73,
+     "end": 354.455,
+     "category": "filler",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1GYZ2B8Ej8",
+   "cid": "36127834799",
+   "videoDuration": 284.815,
+   "stratum": "presumed-clean-interaction",
+   "order": "31e72b6d75124bc2ad7864e4e9af0b45a7a3fe87773396ec5fb5631d4294a686",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 266.167,
+     "end": 271.25,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 0,
+     "end": 8.292,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 8.292,
+     "end": 36.458,
+     "category": "preview",
+     "state": "live"
+    },
+    {
+     "start": 271.25,
+     "end": 284.815,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV13orgBJEPF",
+   "cid": "35291860037",
+   "videoDuration": 3167,
+   "stratum": "presumed-clean-interaction",
+   "order": "32060cd8e8400eb6a82d6925eb1170b49233a7a3b4660eadcf37f20fb0919199",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 2.366,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 419.731,
+     "end": 422.28,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 743.95,
+     "end": 764.75,
+     "category": "filler",
+     "state": "live"
+    },
+    {
+     "start": 1367.234,
+     "end": 1371.899,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 2910.308,
+     "end": 2913.295,
+     "category": "filler",
+     "state": "live"
+    },
+    {
+     "start": 3156.055,
+     "end": 3164.505,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1JSAEzkE3P",
+   "cid": "36832085445",
+   "videoDuration": 263,
+   "stratum": "presumed-clean-interaction",
+   "order": "3233a90af550c9b5f9f1080734367775d40d66261f688aa7ce9caed6c546f12d",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 229.52,
+     "end": 233.8,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 238.889,
+     "end": 256,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1SqYse8EHv",
+   "cid": "500001642237588",
+   "videoDuration": 760,
+   "stratum": "presumed-clean-interaction",
+   "order": "32508af3a5df45f26bc2f825f07f2ba8a664cd22851474db4f1d23d4b326441e",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 79.76,
+     "end": 82.144,
+     "category": "intro",
+     "state": "live"
+    },
+    {
+     "start": 741.075,
+     "end": 749.785,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1JzVdz3Etz",
+   "cid": "29888480945",
+   "videoDuration": 5757,
+   "stratum": "presumed-clean-interaction",
+   "order": "32785ede1a058b34619a507d67c4c551011e82f28f3f8ea07ed0c9d625c09d22",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 2966.342,
+     "end": 2988.703,
+     "category": "filler",
+     "state": "live"
+    },
+    {
+     "start": 4325.457,
+     "end": 4331.018,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 5718.567,
+     "end": 5755.981,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1EG411M7Lh",
+   "cid": "916272606",
+   "videoDuration": 587.2324,
+   "stratum": "presumed-clean-interaction",
+   "order": "32900acd82459aa81ddb303041a3e83408a73e0270bce3c7d1052b0c0381c8c3",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 14.789,
+     "category": "preview",
+     "state": "live"
+    },
+    {
+     "start": 574.956,
+     "end": 587.2324,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1cN411e7UM",
+   "cid": "1203472383",
+   "videoDuration": 1146,
+   "stratum": "presumed-clean-interaction",
+   "order": "32bd66a9ef2dd5212515c163c0a99a970b1bba6c85d074915c6995782c48cc62",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 0,
+     "end": 4.893,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 4.893,
+     "end": 34.848,
+     "category": "intro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1YWSiBjEZ2",
+   "cid": "34388052250",
+   "videoDuration": 1249.081,
+   "stratum": "presumed-clean-interaction",
+   "order": "32cbdfe5a05d35cc52189f4e720d7bcba5c53e927641ca24a33bf72640aab833",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 1199.399,
+     "end": 1214.299,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 1214.299,
+     "end": 1249.081,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1vjESz8Eeu",
+   "cid": "30031679181",
+   "videoDuration": 239,
+   "stratum": "presumed-clean-interaction",
+   "order": "32dc932c9be800b8c101449ced5589ff04c39b4a1e8cd58fd66ef28e7cb4b650",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 218.039,
+     "end": 219.795,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 229.938,
+     "end": 238.081,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 228.15,
+     "end": 229.938,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1kE5M6AE8V",
+   "cid": "38277087504",
+   "videoDuration": 482,
+   "stratum": "presumed-clean-interaction",
+   "order": "32de6abea22eb276b32a97c8eb2fa9e939b2d5577b28a527d2f6926d9ec973ce",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 303.701,
+     "end": 309.1,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 475.798,
+     "end": 481.341,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV16y4y1v78h",
+   "cid": "263699869",
+   "videoDuration": 1184,
+   "stratum": "presumed-clean-interaction",
+   "order": "32fcddc9c29a9bcdbc394a8581846831b9363bcb4812c68e2e26185b0ac5be73",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 425.513,
+     "end": 432.719,
+     "category": "filler",
+     "state": "live"
+    },
+    {
+     "start": 549.847,
+     "end": 553.269,
+     "category": "filler",
+     "state": "live"
+    },
+    {
+     "start": 1129.863,
+     "end": 1136.947,
+     "category": "interaction",
+     "state": "live"
+    },
+    {
+     "start": 1136.945,
+     "end": 1173.594,
+     "category": "outro",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  },
+  {
+   "bvid": "BV1uRUpYLEdP",
+   "cid": "26826377379",
+   "videoDuration": 700,
+   "stratum": "presumed-clean-interaction",
+   "order": "33150a7bd2f65bb7f42b1607fa4214f495c279457305cbe4c5cd4273028620c3",
+   "references": [],
+   "otherZones": [
+    {
+     "start": 633.214,
+     "end": 682.61,
+     "category": "filler",
+     "state": "live"
+    },
+    {
+     "start": 682.61,
+     "end": 699.25,
+     "category": "outro",
+     "state": "live"
+    },
+    {
+     "start": 363.734,
+     "end": 375.713,
+     "category": "filler",
+     "state": "live"
+    },
+    {
+     "start": 0,
+     "end": 5.159,
+     "category": "filler",
+     "state": "live"
+    },
+    {
+     "start": 431.773,
+     "end": 433.144,
+     "category": "interaction",
+     "state": "live"
+    }
+   ],
+   "fullVideoLabels": []
+  }
+ ]
+}
