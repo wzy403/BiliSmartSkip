@@ -67,8 +67,13 @@ function attachSkipper(segment) {
   log('attachSkipper:', { segmentCount: segments.length });
   currentAdSkipHandler = () => {
     const t = currentVideo.currentTime;
-    const active = segments.find(item => t >= item.start && t < item.end);
-    const prompt = prompts.find(item => t >= item.start && t < item.end) || null;
+    // A player moving on to the next video empties its element and reports 0:00
+    // before the page names that video. With no media loaded, no interval of
+    // the previous video applies, even one that starts at zero.
+    const within = list => currentVideo.readyState === 0 ? undefined
+      : list.find(item => t >= item.start && t < item.end);
+    const active = within(segments);
+    const prompt = within(prompts) || null;
     // A visit is one stay inside an ad, and each visit offers its button once
     // (isBtnAdd stays set after that button expires or is used). A new visit
     // starts when the viewer enters or leaves an ad, or is still inside it
