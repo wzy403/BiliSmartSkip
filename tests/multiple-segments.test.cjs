@@ -177,6 +177,30 @@ test('an explicit return remains contrary end evidence when subtitle continuity 
   assert.deepEqual(h.video.seeks, [], 'a typed destination cannot carry the viewer past the speaker\'s own return');
 });
 
+test('a sponsor passage the viewers confirmed ranks with their jumps; one still to be confirmed ranks last', () => {
+  const h = createHarness();
+  const passage = confirmed => from('subtitles', 70, 118, { requiresConfirmation: !confirmed, reason: 'sponsor-passage' });
+  const sponsorBreak = from('segment-detector', 80, 112, { requiresConfirmation: true });
+  const shape = proposals => plain(h.context.reconcileSegments(proposals))
+    .map(segment => [segment.start, segment.end, segment.source, segment.requiresConfirmation]);
+  assert.deepEqual(shape([sponsorBreak, passage(true)]), [[70, 118, 'subtitles', false]]);
+  assert.deepEqual(shape([sponsorBreak, passage(false)]), [[80, 112, 'segment-detector', true]]);
+});
+
+test('a spoken return at the second the viewers typed restores it to a jump the transcript had placed', () => {
+  const h = createHarness();
+  const spoken = from('segment-detector', 70, 95, { requiresConfirmation: true, boundaryEvidence: { end: { kind: 'explicit-return' } } });
+  // The viewers typed `destination`; the transcript put the end of the jump at 104.
+  const placed = destination => from('danmaku-time', 70, 104, { boundaryEvidence: { end: { kind: 'last-passage-line', time: 104, destination } } });
+  const [agreeing, ...rest] = h.context.reconcileSegments([placed(96), spoken]);
+  assert.deepEqual(rest, []);
+  assert.deepEqual([agreeing.start, agreeing.end, agreeing.source, agreeing.requiresConfirmation], [70, 96, 'danmaku-time', false]);
+  // Typed elsewhere, the jump still ends past the speaker's return: the conflict stands.
+  const [conflicting] = h.context.reconcileSegments([placed(180), spoken]);
+  assert.deepEqual([conflicting.end, conflicting.source, conflicting.requiresConfirmation, conflicting.reason],
+    [95, 'segment-detector', true, 'cross-source-boundary-conflict']);
+});
+
 test('a spoken return only overrides a destination that lands beyond it; results never overlap', () => {
   const h = createHarness();
   const spoken = (start, end) => from('segment-detector', start, end,

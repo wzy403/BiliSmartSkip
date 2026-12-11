@@ -129,12 +129,34 @@ test('a passage is offered from its first line to its last, never taken on the t
 });
 
 test('a passage in which no link, price or sponsor is ever named needs more evidence', () => {
-  // Four lines of product talk: enough with an offer among them, not without.
-  assert.deepEqual(detect([...story(200, 20), ...talk(240, 4), ...story(248, 20)]), []);
-  assert.equal(detect([...story(200, 20), ...talk(240, 3), line(246, '按摩仪现在下单还有专属优惠券'), ...story(248, 20)]).length, 1);
+  // Twelve seconds of product talk in four lines gather 28: above what a
+  // passage needs (20), below what one without a commercial phrase needs (30).
+  const slow = from => Array.from({ length: 4 }, (_, index) => line(from + 3 * index, '这款按摩仪力度大还能热敷续航也长', 3));
+  assert.ok(MODEL.passage.minScore < 28 && 28 < MODEL.passage.plainScore);
+  assert.deepEqual(detect([...story(200, 20), ...slow(240), ...story(252, 20)]), []);
+  assert.equal(detect([...story(200, 20), ...slow(240), ...story(252, 20)], [], { ...MODEL, passage: { ...MODEL.passage, plainScore: 0 } }).length, 1,
+    'the same lines are a passage once the extra requirement is lifted');
+  // With an offer in its last line the same stretch is one (21 + 3, and a commercial phrase).
+  const offered = [...slow(240).slice(0, 3), line(249, '按摩仪现在下单还有专属优惠券', 3)];
+  const [withOffer, ...rest] = detect([...story(200, 20), ...offered, ...story(252, 20)]);
+  assert.deepEqual(rest, []);
+  assert.deepEqual([withOffer.start, withOffer.end, withOffer.reason], [240, 252, 'sponsor-passage']);
+  assert.ok(withOffer.decisiveCount > 0 && withOffer.passageScore < MODEL.passage.plainScore);
   // Six lines read like a pitch strongly enough on their own.
   const [segment] = detect([...story(200, 20), ...talk(240, 6), ...story(252, 20)]);
   assert.deepEqual([segment.start, segment.end, segment.decisiveCount + segment.strongCount], [240, 252, 0]);
+});
+
+test('commercial phrases the table takes for the video\'s own talk are not a block; ones it takes for a pitch still are', () => {
+  // Too few lines for a passage either way; the phrase rule alone would call both a dense recap.
+  const ownTalk = [line(240, '那场战役的历史里商人喊点击评论区链接领取优惠券'), line(242, '战役历史上的摊贩也说现在下单还送运费险')];
+  const pitch = [line(240, '按摩仪点击评论区链接领取优惠券'), line(242, '按摩仪现在下单还送运费险')];
+  const { passage, ...phrasesOnly } = MODEL;
+  assert.equal(detect([...story(200, 20), ...ownTalk, ...story(244, 20)], [], phrasesOnly).length, 1, 'the phrase rule by itself marks it');
+  assert.deepEqual(detect([...story(200, 20), ...ownTalk, ...story(244, 20)]), []);
+  const [block, ...rest] = detect([...story(200, 20), ...pitch, ...story(244, 20)]);
+  assert.deepEqual(rest, []);
+  assert.deepEqual([block.start, block.end, block.reason, block.requiresConfirmation], [240, 244, 'commercial-subtitle-block', true]);
 });
 
 test('a table that carries no passage rule reads no passage', () => {
@@ -157,9 +179,28 @@ test('a passage that repeats its offer and that viewers called an ad is skipped 
   // One offer is not a repeated one.
   const once = [...story(200, 20), ...talk(240, 6), line(252, '按摩仪现在下单还有专属优惠券'), ...talk(254, 2), ...story(258, 20)];
   assert.equal(detect(once, [comment(243, '恰饭了')])[0].requiresConfirmation, true);
+  // Two offers and a reaction, but little else that reads like a pitch.
+  const thin = [...story(200, 20), ...Array.from({ length: 3 }, (_, index) => line(240 + 3 * index, '这款按摩仪力度大还能热敷续航也长', 3)),
+    line(249, '按摩仪现在下单还有专属优惠券', 3), line(252, '按摩仪点击评论区链接领取优惠券', 3), ...story(256, 20)];
+  const [weak] = detect(thin, [comment(243, '恰饭了')]);
+  assert.ok(weak.reason === 'sponsor-passage' && weak.decisiveCount >= 2 && weak.adReactionCount >= 1 && weak.passageScore < MODEL.passage.trustScore);
+  assert.equal(weak.requiresConfirmation, true);
   // Nothing in the opening seconds is taken unprompted.
   const opening = detect([...read(4), ...story(20, 40)], [comment(6, '恰饭了')]);
   assert.equal(opening[0].requiresConfirmation, true);
+});
+
+test('where the table reads a passage, a wider block of commercial phrases around it adds nothing', () => {
+  // An offer made in passing a few lines before the read: the phrase rule ties it to the read's own offers.
+  const subtitles = [...story(180, 17), line(214, '点击评论区链接领取优惠券'), ...story(216, 2), ...talk(220, 6),
+    line(232, '按摩仪现在下单还有专属优惠券'), line(234, '按摩仪点击评论区链接领取优惠券'), ...story(236, 20)];
+  const { passage, ...phrasesOnly } = MODEL;
+  const [block] = detect(subtitles, [], phrasesOnly);
+  assert.deepEqual([block.start, block.end, block.reason], [214, 236, 'commercial-subtitle-block'], 'the phrase rule alone runs from the first offer');
+  const [segment, ...rest] = detect(subtitles);
+  assert.deepEqual(rest, []);
+  assert.deepEqual([segment.start, segment.end, segment.reason], [220, 236, 'sponsor-passage']);
+  assert.ok(segment.support < block.support, 'not because the passage counts more phrases');
 });
 
 test('a jump the viewers named is placed by the passage it agrees with', () => {
@@ -189,12 +230,12 @@ test('a passage that begins a little after the comment puts the start on the lin
 });
 
 test('a passage that only begins long after the first comment missed the lead-in: the comment keeps the start', () => {
-  // Twenty seconds of soft lead-in the table does not recognise, then the read.
-  const leadIn = Array.from({ length: 10 }, (_, index) => line(220 + 2 * index, '说起来最近我的肩膀一直不太舒服'));
-  const subtitles = [...story(180, 20), ...leadIn, ...read(240), ...story(256, 20)];
+  // Twenty seconds of lead-in that the table takes for the video itself, then the read.
+  const subtitles = [...story(180, 30), ...read(240), ...story(256, 20)];
+  assert.ok(240 - 220 > signals.LIMITS.lateStartSeconds);
   const [segment] = detect(subtitles, [comment(221, '空降 4:16')]);
   assert.equal(segment.source, 'danmaku-time');
-  assert.equal(segment.start, 220, 'the line being spoken when the viewer commented');
+  assert.equal(segment.start, 220, 'the line being spoken when the viewer commented, not one midway to the passage');
   assert.equal(segment.end, 256);
 });
 
@@ -206,6 +247,23 @@ test('a destination one viewer named yields to the passage; one that several nam
   assert.equal(several.end, 268);
   assert.equal(several.boundaryEvidence.end.kind, 'danmaku-destination');
   assert.equal(several.start, 240, 'the start is still the passage\'s');
+  // ...unless viewers are heard arriving where the passage ends.
+  const [landed] = detect(subtitles, [comment(242, '空降 4:28'), comment(244, '空降4:28'), comment(256.4, '感谢指路的课代表'), comment(257, '欢迎回来')]);
+  assert.deepEqual([landed.source, landed.end, landed.boundaryEvidence.end.kind, landed.boundaryEvidence.end.destination], ['danmaku-time', 256, 'danmaku-arrival', 268]);
+});
+
+test('moving the start towards the passage never leaves a jump shorter than a jump can be', () => {
+  // Two viewers name 4:11 while the line that starts at 4:00 is spoken; the table hears the pitch from 4:04.
+  const subtitles = [...story(200, 22), ...talk(244, 8), ...story(260, 20)];
+  const [segment] = detect(subtitles, [comment(240.2, '空降 4:11'), comment(240.9, '空降4:11')]);
+  assert.equal(segment.source, 'danmaku-time');
+  assert.equal(segment.end, 251, 'a destination two viewers named stands');
+  // The line midway between comment and passage (4:02) would leave nine seconds.
+  assert.equal(segment.start, 240);
+  assert.ok(segment.end - segment.start >= signals.LIMITS.minSeconds);
+  // With a later destination the same comments do move to the midway line.
+  const [longer] = detect(subtitles, [comment(240.2, '空降 4:20'), comment(240.9, '空降4:20')]);
+  assert.deepEqual([longer.start, longer.end, longer.boundaryEvidence.start.kind], [242, 260, 'between-comment-and-passage']);
 });
 
 test('a jump with no passage under it is left as the viewers gave it', () => {
