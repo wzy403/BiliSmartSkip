@@ -104,7 +104,7 @@ git checkout test-branch
 node run-tests.cjs master
 ```
 
-`scr/pitch-model.js` 由 `test-branch` 上的 `eval/train-pitch-model.cjs` 根据已审核视频的字幕生成；修改 `ad-signals.js` 的特征提取后需要重新生成。评测方法和当前成绩见该分支的 `eval/README.md`。
+修改 `ad-signals.js` 的特征提取后需要重新生成 `scr/pitch-model.js`。评测方法见该分支的 `eval/README.md`。
 
 ## 反馈与贡献
 

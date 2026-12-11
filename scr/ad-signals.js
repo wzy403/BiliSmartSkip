@@ -12,19 +12,27 @@
   const LIMITS = Object.freeze({
     // Viewer comments naming a jump destination
     minSeconds: 10, maxSeconds: 300,   // plausible length of one jump over a sponsor read
+    usualSeconds: 120,                 // ...and nineteen in twenty community-marked reads are shorter than this
     destinationTolerance: 3,           // comments this close name the same destination
     pressTolerance: 20,                // ...and a count of key presses is this imprecise
     pairGapSeconds: 12,                // two comments further apart: the first was posted in anticipation
+    landingSeconds: 40,                // thanks that name a second are typed within this long after it
     reactionLeadSeconds: 6,            // "恭喜接广" this soon before the first timestamp marks the start
     reactionSeconds: 60,               // reactions count as support only near the start of the jump
-    introSeconds: 60,                  // a jump this early needs evidence that it skips an ad, not an intro
-    openingSeconds: 30, openingMaxSeconds: 120, // ...and one this early is never taken unprompted
+    introSeconds: 60,                  // a jump this early is only offered, unless something says it skips an ad, not an intro
+    openingSeconds: 30, openingMaxSeconds: 120, // ...and one this early needs that to be offered at all, and is never taken unprompted
     breaksPerVideo: 3,                 // more jump targets than this read as a table of contents
     // Commercial passages in the transcript
     anchorGapSeconds: 30,              // commercial phrases this close belong to one read
     growBackSeconds: 240, growForwardSeconds: 45,
     wrapSeconds: 1.5,                  // rows this close may be one wrapped sentence
-    minBlockSeconds: 8, signOffSeconds: 45, creditBodyScore: 2
+    minBlockSeconds: 8, signOffSeconds: 45, creditBodyScore: 2,
+    // Sponsor passages read out of the transcript by the table
+    silenceSeconds: 20,                // a pause this long ends a passage
+    typicalSpeechSeconds: 180,         // speech needed before a video's typical line says anything about its subject
+    lateStartSeconds: 12,              // a passage beginning later than this after the viewers' first comment missed the lead-in
+    namedDestination: 2,               // a destination this many viewers named stands against the transcript
+    trustedPassage: Object.freeze({ decisive: 2, reactions: 1 }) // commercial phrases and viewer reactions a passage needs to be skipped unprompted
   });
   const overlaps = (a, b) => Math.max(a.start, b.start) < Math.min(a.end, b.end);
 
@@ -71,10 +79,34 @@
     }
     return null;
   }
+  // "353", "0353": to get past the comment filter viewers write a destination
+  // with no separator and dress it up ("我是1047号驱逐舰", "412是个好瞄准镜",
+  // "前方216国道"). On its own such a number is a price, a score or a model
+  // far more often than a time, so it never names a destination by itself: it
+  // is one more witness for a second somebody else named, or an instruction
+  // once viewers thank it by name on landing ("感谢1047号驱逐舰", "412是个好
+  // 瞄准镜" again). Chants, laughter and round sums are never times.
+  const BARE = /(?<![\d.:：∶;；])(\d{1,2})([0-5]\d)(?![\d.:：∶;；])/g;
+  const NOT_A_TIME = /^(?:(\d)\1+|2333?|\d{1,2}00)$/;
+  const PRAISE = /\d{3,4}.{0,6}?是(?:一)?(?:个|款|架|台|辆|艘|把|位|只|条|道|名)?好/;
+  function bareNumbers(text) {
+    const seconds = [];
+    for (const match of text.matchAll(BARE)) if (!NOT_A_TIME.test(match[0])) seconds.push(match[1] * 60 + +match[2]);
+    return seconds;
+  }
   // One press of the right arrow key seeks five seconds in the web player.
   // "左右各10次" and "方向键左5下" are not that.
   const ARROW_PRESSES = /(?<!左)(?:向右|右方向键?|右键|右边|右|→|方向键右|按右)[^\d左]{0,3}?(\d{1,2})\s*(?:下|次)/;
-  const JUMP = /空降|跳伞|跳过|跳转|跳到|跳至|快进到?|指路|传送|直达|折跃|跃迁|降落|工程|认证|省流|正片|进度条|拖到|拉到|广告结束|广告完|恰饭结束|我是.{0,8}(?:君|郎|侠|喵)|不用谢|不谢|无需谢/;
+  // Viewers also leave the arrow out: "按18下", "电脑17下". A few presses,
+  // presses inside a longer remark and a report of what somebody did ("我按了
+  // 19下") are something else.
+  const KEY_PRESSES = /^.{0,6}(?:按|摁|快进|键盘|电脑端?|pc端?)[^\d左了]{0,4}?(\d{1,2})\s*下.{0,3}$/i;
+  const MIN_PRESSES = 4;
+  // "跳跃时间吧！绯红之王" borrows a character who skips time.
+  const JUMP = /空降|跳伞|跳过|跳转|跳到|跳至|跳跃时间|快进到?|指路|传送|直达|折跃|跃迁|降落|工程|认证|省流|正片|进度条|拖到|拉到|广告结束|广告完|恰饭结束|绯红之王|我是.{0,8}(?:君|郎|侠|喵)|不用谢|不谢|无需谢/;
+  // "我是1分30秒仙人": whoever posts the destination introduces themselves,
+  // under any title, directly before the time.
+  const SELF = /我是第?$/;
   // "不要跳过 2:00", "这不是广告" tell viewers to stay. A bare 不 does not:
   // "7.20工程真不错" is an ordinary instruction, and so is one that ends in a
   // courtesy ("3分35不用谢"). 别 inside 特别/识别 is not a prohibition.
@@ -83,18 +115,19 @@
   const STAY = new RegExp(`(?:${DONT}).{0,3}(?:跳|空降|传送|指路|快进|拖|拉)|(?:不是|并非|没有?).{0,4}(?:广告|恰饭|推广|赞助|商单)`);
   const THANKS = /感谢|谢谢|多谢|谢了|蟹蟹|thank/i;
   // Thanks addressed to whoever pointed the way, as opposed to thanks in general.
-  const GUIDE = /空降|跳伞|指路|带路|课代表|省流|工程|[君郎侠]$/;
+  const GUIDE = /空降|跳伞|指路|带路|课代表|省流|工程|指挥部|绯红之王|[君郎侠]$/;
   const RETURNED = /欢迎回来|安全着陆|成功着陆|空降成功|跳伞成功|降落成功|已跳过|广告结束|广告完了|恰饭结束|正片开始/;
   // A unit glued to the digits makes it a date, price or score, not a playback time.
   const NOT_PLAYBACK = /\d\s*(?:年|月|日|号|点|时|元|块|亿|万|千|度|岁|米|公里|斤|克|寸|倍|折|%|％|w|k|g|cm|mm)|(?:年|月|日|号)\s*\d|[¥￥$]|比分|赔率|[-+]\s*\d/i;
-  const AD_WORD = /广告|广子|恰饭|接广|商单|金主|甲方|赞助|硬广|软广|带货|植入|(?:接|恰|是|这|的)推广|推广(?:位|来了|时间)/;
+  const AD_WORD = /广告|广子|恰饭|接广|商单|金主|甲方|谢甲|赞助|硬广|软广|带货|植入|让(?:他|她|[Uu][Pp]主?)恰|(?:接|恰|是|这|的)推广|推广(?:位|来了|时间)/;
   const AD_DENIED = /(?:没|无|不是|不算|没有|居然没|竟然没|哪有|没接|非|拒绝|不含)(?:任何)?(?:广告|广子|恰饭|推广|赞助|商单)|以为.{0,8}(?:广告|广子|恰饭)|(?:广告|广子)(?:呢|吗|在哪|里|中|上)|是不是|可能/;
 
   function readComment(comment) {
     const time = comment?.time, text = tidy(comment?.textContent);
     if (!Number.isFinite(time) || time < 0 || !text || text.length > 40) return null;
     const read = { time, text, adReaction: AD_WORD.test(text) && !AD_DENIED.test(text) };
-    const thanks = THANKS.test(text), presses = text.match(ARROW_PRESSES);
+    const thanks = THANKS.test(text), keys = text.match(KEY_PRESSES);
+    const presses = text.match(ARROW_PRESSES) || (keys?.[1] >= MIN_PRESSES ? keys : null);
     if (presses) {
       const wait = text.match(/等\s*(\d{1,2})\s*秒/);
       if (thanks) read.arrival = { time };
@@ -104,6 +137,17 @@
     const clock = parseClock(text);
     if (!clock) {
       if ((thanks && GUIDE.test(text)) || RETURNED.test(text)) read.arrival = { time };
+      const numbers = bareNumbers(text);
+      if (!numbers.length) return read;
+      read.numbers = numbers;
+      // "感谢353号机长", "353是个好工程": typed on landing, it names where the
+      // jump ended. Thanks typed anywhere else say nothing about a number, and
+      // praise is also how viewers talk about a model ("A320是架好飞机").
+      const landed = numbers.find(seconds => time >= seconds - 5 && time <= seconds + LIMITS.landingSeconds);
+      if (landed !== undefined && (thanks || PRAISE.test(text))) read.arrival = { time, destination: landed, bare: true, thanks };
+      if (!thanks && !read.arrival && !STAY.test(text.replace(COURTESY, ' '))) {
+        read.witnesses = numbers.map(destination => ({ time, destination }));
+      }
       return read;
     }
     // "感谢 3分10秒侠" is posted on arrival: it confirms a destination, it is
@@ -111,7 +155,7 @@
     if (thanks && time >= clock.seconds - 5) { read.arrival = { time, destination: clock.seconds }; return read; }
     // Telling viewers to stay is no witness for the jump.
     if (STAY.test(text.replace(COURTESY, ' '))) return read;
-    const cue = text.match(JUMP);
+    const cue = text.match(JUMP) || text.slice(0, text.indexOf(clock.reference)).match(SELF);
     // Thanking "9.10" from further back names a guide, not a place to go.
     if (thanks && !cue) return read;
     // A decimal is a clock only when it stands alone or carries a jump cue,
@@ -119,21 +163,32 @@
     const decimal = clock.kind === 'decimal';
     if ((decimal || !cue) && NOT_PLAYBACK.test(text)) return read;
     if (decimal && !cue && !/^\D{0,2}\d{1,2}\s*[.．,，·]\s*\d{2}\D{0,2}$/.test(text)) return read;
-    read.pointer = { time, destination: clock.seconds, kind: clock.kind, cue: cue ? cue[0] : null };
+    read.pointer = { time, destination: clock.seconds, kind: clock.kind, cue: cue ? cue[0] : null,
+      // "5:30" and nothing else: not a remark about the video, only where to go.
+      alone: !text.replace(clock.reference, '').replace(/[^\p{L}\p{N}]/gu, '') };
     return read;
   }
 
   function collectSignals(danmaku) {
-    const pointers = [], arrivals = [], adReactions = [];
+    const pointers = [], arrivals = [], adReactions = [], witnesses = [], mentions = [];
     for (const comment of Array.isArray(danmaku) ? danmaku : []) {
       const read = readComment(comment);
       if (!read) continue;
+      for (const seconds of read.numbers || []) mentions.push({ time: read.time, seconds });
       if (read.pointer) pointers.push({ ...read.pointer, text: read.text });
+      for (const witness of read.witnesses || []) witnesses.push({ ...witness, kind: 'bare', cue: null, text: read.text });
       if (read.arrival) arrivals.push(read.arrival);
       if (read.adReaction) adReactions.push({ time: read.time, text: read.text });
     }
+    // A number that also turns up where it could neither send anyone ahead nor
+    // thank a guide is what the video is about ("A320", "G502", "2025年"), and
+    // none of its mentions is a time.
+    const topical = new Set(mentions.filter(({ time, seconds }) => time < seconds - LIMITS.maxSeconds
+      || time > seconds + LIMITS.landingSeconds).map(mention => mention.seconds));
+    const meant = item => !topical.has(item.destination);
     const byTime = (a, b) => a.time - b.time;
-    return { pointers: pointers.sort(byTime), arrivals: arrivals.sort(byTime), adReactions: adReactions.sort(byTime) };
+    return { pointers: pointers.sort(byTime), arrivals: arrivals.filter(arrival => !arrival.bare || meant(arrival)).sort(byTime),
+      adReactions: adReactions.sort(byTime), witnesses: witnesses.filter(meant).sort(byTime) };
   }
 
   // A count of key presses lands within a few presses of the destination; every
@@ -162,8 +217,15 @@
     return { start, burst: true };
   }
   function pointerClusters(signals, duration) {
-    const valid = signals.pointers.filter(p => p.destination - p.time >= LIMITS.minSeconds
-      && p.destination - p.time <= LIMITS.maxSeconds && p.destination <= duration + 2)
+    const plausible = p => p.destination - p.time >= LIMITS.minSeconds
+      && p.destination - p.time <= LIMITS.maxSeconds && p.destination <= duration + 2;
+    // A bare number that viewers go on to thank by name was an instruction
+    // after all ("643是我的学号", then "感谢643学号同学").
+    const thanked = witness => signals.arrivals.some(arrival => arrival.destination !== undefined && arrival.thanks !== false
+      && Math.abs(arrival.destination - witness.destination) <= LIMITS.destinationTolerance
+      && arrival.time >= witness.destination - 5 && arrival.time <= witness.destination + LIMITS.landingSeconds);
+    const witnesses = (signals.witnesses || []).filter(plausible);
+    const valid = [...signals.pointers.filter(plausible), ...witnesses.filter(thanked).map(witness => ({ ...witness, cue: '感谢' }))]
       .sort((a, b) => a.destination - b.destination);
     const group = (pointers, tolerance) => {
       const groups = [];
@@ -184,6 +246,16 @@
         .sort((a, b) => Math.abs(a[0].destination - pointer.destination) - Math.abs(b[0].destination - pointer.destination))[0];
       if (near) near.push(pointer); else loose.push(pointer);
     }
+    // A bare number that lands on a second viewers named around the same time
+    // is one more of them; the same words twice are one witness.
+    for (const members of groups) {
+      const named = members.filter(exact);
+      for (const witness of witnesses) {
+        if (named.some(member => Math.abs(member.destination - witness.destination) <= LIMITS.destinationTolerance)
+          && named.some(member => Math.abs(member.time - witness.time) <= LIMITS.reactionSeconds)
+          && !members.some(member => member.text === witness.text)) members.push(witness);
+      }
+    }
     groups.push(...group(loose, LIMITS.pressTolerance / 2));
     return groups.map(members => {
       const named = members.filter(exact), votes = new Map();
@@ -196,10 +268,11 @@
       if (!usable.length) return null;
       const { start, burst } = startFromComments(usable);
       const arrivals = signals.arrivals.filter(arrival => arrival.destination !== undefined
-        ? Math.abs(arrival.destination - end) <= 4 && arrival.time >= end - 5 && arrival.time <= end + 40
+        ? Math.abs(arrival.destination - end) <= 4 && arrival.time >= end - 5 && arrival.time <= end + LIMITS.landingSeconds
         : arrival.time >= end - 2 && arrival.time <= end + 10).length;
       return { start, end, burst, count: members.length, arrivals,
         cues: [...new Set(members.filter(p => p.cue).map(p => p.cue))], cueCount: members.filter(p => p.cue).length,
+        aloneCount: members.filter(p => p.alone).length,
         references: members.slice(0, 6).map(p => ({ time: p.time, text: p.text.slice(0, 60) })) };
     }).filter(Boolean);
   }
@@ -266,23 +339,31 @@
       for (let i = 0; i + 2 <= pairs.length; i += 2) weights.set(pairs.slice(i, i + 2), weight * unit);
     }
     for (const [word, weight] of Object.entries(model.words || {})) weights.set(word, weight * unit);
-    const table = { bias: Number(model.bias) || 0, weights };
+    const rule = model.passage && typeof model.passage === 'object' ? model.passage : null;
+    const table = { bias: Number(model.bias) || 0, weights,
+      // How line scores become passages is fitted together with the table,
+      // and is measured in the table's own units.
+      passage: rule && Number.isFinite(rule.switchCost) && rule.switchCost > 0 ? { shift: Number(rule.shift) || 0,
+        clip: Number(rule.clip) || 6, switchCost: rule.switchCost, minScore: Number(rule.minScore) || 0,
+        plainScore: Number(rule.plainScore) || 0, tailFloor: Number.isFinite(rule.tailFloor) ? rule.tailFloor : -Infinity,
+        ownLevel: Number.isFinite(rule.ownLevel) ? rule.ownLevel : Infinity,
+        within: Number(rule.within) || 0, trustScore: Number(rule.trustScore) || Infinity } : null };
     decoded.set(model, table);
     return table;
   }
-  // Positive when a line reads like part of a sponsor pitch. The table's
-  // contribution is clipped so that one unusual line can neither open nor
-  // close a passage on its own; a commercial phrase always counts. Without a
-  // table every other line is neutral-to-negative and passages stay at their
-  // commercial phrases.
-  function pitchScore(text, evidence, table) {
-    let logit = -2;
-    if (table) {
-      logit = table.bias;
-      for (const feature of lineFeatures(text)) logit += table.weights.get(feature) || 0;
-    }
-    return Math.max(-4, Math.min(4, logit)) + 0.3 + (evidence.decisive ? 3 : 0) + (evidence.strong ? 1.5 : 0);
+  // What the table makes of one line: positive when it reads like part of a
+  // sponsor pitch.
+  function lineLogit(text, table) {
+    if (!table) return -2;
+    let logit = table.bias;
+    for (const feature of lineFeatures(text)) logit += table.weights.get(feature) || 0;
+    return logit;
   }
+  // The score that grows a block of commercial phrases outwards. The table's
+  // part is clipped so that one unusual line can neither extend nor cut a
+  // block on its own; a commercial phrase always counts. Without a table
+  // every other line is neutral-to-negative and blocks stay at their phrases.
+  const pitchScore = (logit, evidence) => Math.max(-4, Math.min(4, logit)) + 0.3 + (evidence.decisive ? 3 : 0) + (evidence.strong ? 1.5 : 0);
   function scoreLines(subtitles, duration, model) {
     const table = decodeModel(model);
     return (Array.isArray(subtitles) ? subtitles : []).filter(line => line && Number.isFinite(line.from)
@@ -301,8 +382,53 @@
             evidence.matched.push(...joined.matched.filter(text => !evidence.matched.includes(text) && !alone.matched.includes(text)));
           }
         }
-        return { ...line, index, ...evidence, score: pitchScore(line.content, evidence, table) };
+        const logit = lineLogit(line.content, table);
+        return { ...line, index, ...evidence, logit, score: pitchScore(logit, evidence) };
       });
+  }
+  // The transcript read as a whole: each line is either the video or a sponsor
+  // read, chosen so that the evidence adds up best. A line adds its table
+  // score, clipped so that one odd line neither opens nor closes a passage;
+  // opening and closing a passage costs `switchCost`; a long silence closes
+  // whatever is open. `support` adds evidence from outside the transcript,
+  // line by line. Returns line index ranges with the evidence they gathered.
+  function passages(lines, rule, support = null) {
+    const n = lines.length;
+    if (!rule || !n) return [];
+    // A video about a product reads like a pitch from end to end. A sponsor
+    // read has to stand out from its own video: whatever the typical line
+    // scores above `ownLevel` is taken off every line. A few minutes of
+    // speech are needed to say what is typical; in a short clip the read may
+    // be most of what is said.
+    const spoken = lines.reduce((total, line) => total + line.to - line.from, 0);
+    const typical = spoken >= LIMITS.typicalSpeechSeconds ? lines.map(line => line.logit).sort((a, b) => a - b)[n >> 1] : -Infinity;
+    const level = rule.shift + Math.max(0, typical - rule.ownLevel);
+    const evidence = lines.map((line, index) => Math.max(-rule.clip, Math.min(rule.clip, line.logit)) - level + (support ? support[index] : 0));
+    const half = rule.switchCost / 2;
+    const out = new Float64Array(n), inside = new Float64Array(n), outFromInside = new Uint8Array(n), stayed = new Uint8Array(n);
+    inside[0] = evidence[0] - half;
+    for (let i = 1; i < n; i++) {
+      const silence = lines[i].from - lines[i - 1].to > LIMITS.silenceSeconds, leave = inside[i - 1] - half;
+      if (leave > out[i - 1]) { out[i] = leave; outFromInside[i] = 1; } else out[i] = out[i - 1];
+      const stay = silence ? -Infinity : inside[i - 1], enter = Math.max(out[i - 1], silence ? leave : -Infinity) - half;
+      if (stay >= enter) { inside[i] = stay + evidence[i]; stayed[i] = 1; } else inside[i] = enter + evidence[i];
+    }
+    const found = [];
+    let reading = inside[n - 1] - half > out[n - 1], last = n - 1, score = 0;
+    for (let i = n - 1; i >= 0; i--) {
+      if (!reading) { reading = outFromInside[i] === 1; last = i - 1; score = 0; continue; }
+      score += evidence[i];
+      if (stayed[i]) continue;
+      // A read ends on its call to action; lines after it that the table does
+      // not take for a pitch were only carried along by the ones before.
+      let end = last;
+      while (end > i && lines[end].logit < rule.tailFloor && !lines[end].decisive) score -= evidence[end--];
+      found.push({ first: i, last: end, score });
+      // A passage that opened straight after a silence closed the one before it.
+      reading = i > 0 && lines[i].from - lines[i - 1].to > LIMITS.silenceSeconds && inside[i - 1] - half > out[i - 1];
+      last = i - 1; score = 0;
+    }
+    return found.reverse();
   }
   // Extend while the running pitch score keeps reaching new highs; stop once
   // it has fallen `patience` below zero. Returns the index of the best extent.
@@ -370,12 +496,40 @@
     if (at < 0 || (!lead && cluster.burst)) return { time, kind: 'time-instruction' };
     return { time: lines[at].from, kind: 'subtitle-at-time-instruction' };
   }
-  function pointerProposals(signals, lines, duration) {
+  function pointerProposals(signals, lines, duration, read = [], rule = null) {
     const proposals = [];
     const clusters = pointerClusters(signals, duration);
     for (const cluster of clusters) {
-      const from = proposedStart(cluster, lines, signals), start = from.time, end = cluster.end;
+      const from = proposedStart(cluster, lines, signals);
+      let start = from.time, end = cluster.end, bounds = { start: from.kind, end: 'danmaku-destination' };
       if (end - start < LIMITS.minSeconds) continue;
+      // The table reads a sponsor passage over most of this jump (or the jump
+      // covers most of one): the transcript agrees with the viewers, and says
+      // more exactly where the read lies. A comment is typed a little early or
+      // late, and a destination is sometimes a round figure.
+      const agreed = !!rule && read.some(passage => Math.min(passage.end, end) - Math.max(passage.start, start)
+        >= 0.5 * Math.min(passage.end - passage.start, end - start));
+      const reading = agreed && rule.within > 0 ? readWithin(signals, lines, duration, rule, start, end) : null;
+      if (reading) {
+        // A comment is typed once the ad is under way, and the table hears
+        // the pitch only once the lead-in is over. A passage beginning a
+        // little after the comment puts the start on the line midway between
+        // the two; one beginning well after it missed the lead-in, and the
+        // comment keeps the start. A destination several viewers named
+        // stands, unless they are heard arriving elsewhere.
+        if (reading.landed || cluster.count + cluster.arrivals < LIMITS.namedDestination) {
+          end = reading.end; bounds.end = reading.landed ? 'danmaku-arrival' : 'last-passage-line';
+        }
+        let begin = start, kind = bounds.start;
+        if (reading.start <= start) { begin = reading.start; kind = 'first-passage-line'; }
+        else if (reading.start <= start + LIMITS.lateStartSeconds) {
+          const middle = (start + reading.start) / 2;
+          const between = lines.map(line => line.from).filter(time => time > start && time <= reading.start + 0.01
+            && Math.abs(time - middle) < Math.abs(start - middle) - 0.01).sort((a, b) => Math.abs(a - middle) - Math.abs(b - middle))[0];
+          if (between !== undefined) { begin = between; kind = 'between-comment-and-passage'; }
+        }
+        if (end - begin >= LIMITS.minSeconds) { start = begin; bounds.start = kind; }
+      }
       const body = lines.filter(line => line.from < end && line.to > start);
       const decisive = body.reduce((total, line) => total + line.decisive, 0);
       const strong = body.reduce((total, line) => total + line.strong, 0);
@@ -387,22 +541,26 @@
       // repeated bare timestamp is not several witnesses.
       const support = (cluster.cueCount ? 2 : 0) + Math.min(3, cluster.count - 1) + Math.min(2, cluster.arrivals)
         + Math.min(2, adReactions) + Math.min(3, decisive) + (strong >= 2 ? 1 : 0);
-      // The first minute draws "skip the intro" comments: require a sign of an ad,
-      // and treat a long jump from the opening seconds as navigation.
-      if (cluster.start < LIMITS.introSeconds && adReactions + decisive === 0) continue;
-      const opening = cluster.start < LIMITS.openingSeconds;
-      if (opening && end - start > LIMITS.openingMaxSeconds) continue;
+      // The first minute draws "skip the intro" comments. From the opening
+      // seconds require a sign of an ad, and treat a long jump as navigation;
+      // after them a jump without such a sign is offered, never taken.
+      const opening = cluster.start < LIMITS.openingSeconds, unsigned = adReactions + decisive === 0 && !agreed;
+      if (opening && (unsigned || end - start > LIMITS.openingMaxSeconds)) continue;
+      const intro = cluster.start < LIMITS.introSeconds && unsigned;
       // A transcript that covers the jump and says nothing commercial raises
       // the bar, unless viewers (the instruction itself included: "跳过广告
       // 5:30") call it an ad.
-      const transcriptSilent = body.length >= 2 && decisive + strong === 0 && adReactions === 0;
+      const transcriptSilent = body.length >= 2 && decisive + strong === 0 && adReactions === 0 && !agreed;
       const supported = support >= (transcriptSilent ? 4 : 3) || (cluster.count >= 3 && !opening);
       // Without a transcript one explicit instruction is all a viewer can
-      // offer: keep it visible, but never seek on it unprompted.
-      const unverifiable = cluster.cueCount > 0 && body.length === 0 && !opening;
+      // offer: keep it visible, but never seek on it unprompted. A time posted
+      // with nothing else is an instruction too, when the jump is no longer
+      // than a usual sponsor read.
+      const instructed = cluster.cueCount > 0 || (cluster.aloneCount > 0 && end - start <= LIMITS.usualSeconds);
+      const unverifiable = instructed && body.length === 0 && !opening;
       if (!supported && !unverifiable) continue;
-      const corroborated = cluster.arrivals > 0 || adReactions > 0 || decisive > 0 || cluster.count >= 2;
-      const auto = cluster.cueCount > 0 && corroborated && support >= 3 && !transcriptSilent && !opening;
+      const corroborated = cluster.arrivals > 0 || adReactions > 0 || decisive > 0 || cluster.count >= 2 || agreed;
+      const auto = cluster.cueCount > 0 && corroborated && support >= 3 && !transcriptSilent && !opening && !intro;
       proposals.push({ start, end, source: 'danmaku-time', requiresConfirmation: !auto,
         confidence: auto ? 'high' : 'low',
         reason: cluster.cueCount ? 'explicit-danmaku-skip' : 'corroborated-time-reference',
@@ -410,8 +568,8 @@
         support, referenceCount: cluster.count, explicitCount: cluster.cueCount,
         arrivalCount: cluster.arrivals, adReactionCount: adReactions,
         earlyAdEvidence: cluster.start < LIMITS.introSeconds,
-        boundaryEvidence: { start: { kind: from.kind, time: start, commentTime: cluster.start },
-          end: { kind: 'danmaku-destination', time: end }, timeReferences: cluster.references } });
+        boundaryEvidence: { start: { kind: bounds.start, time: start, commentTime: cluster.start },
+          end: { kind: bounds.end, time: end, destination: cluster.end }, timeReferences: cluster.references } });
     }
     // One video rarely carries more than three sponsor breaks. A longer list of
     // jump targets is a table of contents: leave single comments to the viewer.
@@ -422,21 +580,25 @@
     }
     return proposals;
   }
+  // "感谢 x 分 xx 侠" and "回来了" burst at the exact return to the video: the
+  // end of the subtitle line spoken as they arrive, when viewers were heard
+  // from `since` on. Null when they were not.
+  function landingEnd(signals, lines, since, end) {
+    const arrivals = signals.arrivals.filter(arrival => arrival.time >= since - 2 && arrival.time <= end + 12);
+    const burst = arrivals.find(arrival => arrivals.filter(other => other.time >= arrival.time
+      && other.time <= arrival.time + 5).length >= 2);
+    if (!burst) return null;
+    const target = burst.time - 0.5;
+    return lines.filter(candidate => candidate.to >= since - 0.5 && Math.abs(candidate.to - target) <= 3)
+      .sort((a, b) => Math.abs(a.to - target) - Math.abs(b.to - target))[0]?.to ?? null;
+  }
   function blockProposals(signals, lines, duration) {
     const proposals = [];
     for (const block of commercialBlocks(lines)) {
       const start = lines[block.first].from;
       let end = lines[block.last].to, endKind = 'last-pitch-line';
-      // "感谢 x 分 xx 侠" and "回来了" burst at the exact return to the video.
-      const arrivals = signals.arrivals.filter(arrival => arrival.time >= block.lastAnchorEnd - 2 && arrival.time <= end + 12);
-      const burst = arrivals.find(arrival => arrivals.filter(other => other.time >= arrival.time
-        && other.time <= arrival.time + 5).length >= 2);
-      if (burst) {
-        const target = burst.time - 0.5;
-        const line = lines.filter(candidate => candidate.to >= block.lastAnchorEnd - 0.5 && Math.abs(candidate.to - target) <= 3)
-          .sort((a, b) => Math.abs(a.to - target) - Math.abs(b.to - target))[0];
-        if (line) { end = line.to; endKind = 'danmaku-arrival'; }
-      }
+      const landed = landingEnd(signals, lines, block.lastAnchorEnd, end);
+      if (landed !== null) { end = landed; endKind = 'danmaku-arrival'; }
       end = Math.min(end, duration);
       // One commercial sentence is a credit ("感谢某品牌的赞助"), not a read:
       // require a second commercial line or a clearly pitch-like surrounding.
@@ -456,16 +618,72 @@
     return proposals;
   }
 
+  // Where a passage ends once the viewers are heard: arriving together, they
+  // say where the read stopped, within its last stretch.
+  function passageExtent(signals, lines, duration, passage) {
+    const start = lines[passage.first].from, last = lines[passage.last].to;
+    const landed = landingEnd(signals, lines, Math.max(start + LIMITS.minSeconds, last - LIMITS.pressTolerance), last);
+    return { start, end: Math.min(landed ?? last, duration), landed: landed !== null };
+  }
+  // The transcript read once more with a jump the viewers named counted as
+  // evidence: lines inside it gain, lines just outside it lose. Returns where
+  // the passage then lies, or null when none takes shape there.
+  function readWithin(signals, lines, duration, rule, start, end) {
+    const support = lines.map(line => (line.to > start && line.from < end ? rule.within
+      : line.to > start - LIMITS.anchorGapSeconds && line.from < end + LIMITS.anchorGapSeconds ? -rule.within : 0));
+    const shared = passage => Math.min(lines[passage.last].to, end) - Math.max(lines[passage.first].from, start);
+    const best = passages(lines, rule, support).filter(passage => shared(passage) > 0).sort((a, b) => shared(b) - shared(a))[0];
+    if (!best) return null;
+    const extent = passageExtent(signals, lines, duration, best);
+    return extent.end - extent.start >= LIMITS.minSeconds && extent.end - extent.start <= LIMITS.maxSeconds ? extent : null;
+  }
+
+  // Passages the table reads out of the transcript. Like a block of commercial
+  // phrases, one is shown for the viewer to confirm; it is taken unprompted
+  // only when the viewers said so too.
+  function passageProposals(signals, lines, duration, rule) {
+    if (!rule) return [];
+    const proposals = [], found = passages(lines, rule).filter(passage => passage.score >= rule.minScore);
+    for (const passage of found) {
+      const body = lines.slice(passage.first, passage.last + 1), { start, end, landed } = passageExtent(signals, lines, duration, passage);
+      if (end - start < LIMITS.minSeconds || end - start > LIMITS.maxSeconds) continue;
+      const decisive = body.reduce((total, line) => total + line.decisive, 0), strong = body.reduce((total, line) => total + line.strong, 0);
+      // A stretch that reads like a pitch but never names a link, a price or
+      // a sponsor is as often the video's own subject as a read to skip.
+      if (decisive + strong === 0 && passage.score < rule.plainScore) continue;
+      const reactions = signals.adReactions.filter(reaction => reaction.time >= start - 10 && reaction.time <= Math.min(end, start + 30)).length;
+      // Two families agree: the transcript states the offer more than once,
+      // and viewers called it an ad as it began.
+      const trusted = passage.score >= rule.trustScore && decisive >= LIMITS.trustedPassage.decisive
+        && reactions >= LIMITS.trustedPassage.reactions && start >= LIMITS.openingSeconds;
+      proposals.push({ start, end, source: 'subtitles', requiresConfirmation: !trusted, confidence: trusted ? 'high' : 'low',
+        reason: 'sponsor-passage', matchedKeywords: [...new Set(body.flatMap(line => line.matched))].slice(0, 24),
+        support: decisive * 2 + strong, decisiveCount: decisive, strongCount: strong, adReactionCount: reactions,
+        passageScore: Math.round(passage.score * 10) / 10,
+        boundaryEvidence: { start: { kind: 'first-passage-line', time: start },
+          end: { kind: landed ? 'danmaku-arrival' : 'last-passage-line', time: end } } });
+    }
+    return proposals;
+  }
+
   function detect(input, options = {}) {
     if (!input || !Number.isFinite(input.duration) || input.duration <= 0) return [];
     const signals = collectSignals(input.danmaku), lines = scoreLines(input.subtitles, input.duration, options.model);
     // An explicit, corroborated instruction outranks any number of bare timestamps.
     // When viewers named different seconds, the destination with more witnesses wins.
     const witnesses = proposal => proposal.referenceCount + proposal.arrivalCount;
-    const pointers = pointerProposals(signals, lines, input.duration)
+    // The table reads the whole transcript. The phrase rule still speaks
+    // where the table read no passage (a recap, a sign-off, a read with
+    // little speech in it), unless the table takes those very lines for the
+    // video's own talk; and alone when the table carries no passage rule.
+    const rule = decodeModel(options.model)?.passage, read = passageProposals(signals, lines, input.duration, rule);
+    const ownTalk = block => lines.filter(line => line.from < block.end && line.to > block.start)
+      .reduce((total, line) => total + Math.max(-rule.clip, Math.min(rule.clip, line.logit)), 0) < 0;
+    const pointers = pointerProposals(signals, lines, input.duration, read, rule)
       .sort((a, b) => Number(a.requiresConfirmation) - Number(b.requiresConfirmation) || b.support - a.support
         || witnesses(b) - witnesses(a));
-    const blocks = blockProposals(signals, lines, input.duration).sort((a, b) => b.support - a.support);
+    const blocks = [...read, ...blockProposals(signals, lines, input.duration).filter(block => !read.some(passage => overlaps(passage, block))
+      && !(rule && ownTalk(block)))].sort((a, b) => b.support - a.support);
     const accepted = [];
     for (const proposal of pointers) if (!accepted.some(other => overlaps(other, proposal))) accepted.push(proposal);
     for (const block of blocks) {
@@ -479,5 +697,5 @@
   }
 
   return { LIMITS, parseClock, readComment, collectSignals, pointerClusters, commercialEvidence, lineFeatures,
-    scoreLines, commercialBlocks, detect };
+    scoreLines, commercialBlocks, passages, detect };
 });
